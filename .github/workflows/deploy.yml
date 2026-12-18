@@ -1,5 +1,5 @@
 # One source, deployed automatically.
-#   Pull request  -> build check (no secrets). This is the "site build" check a PR must pass before merge.
+#   Pull request  -> build check "Site build" (no secrets). Branch protection on main requires it to pass.
 #   Merge to main -> build + deploy to Cloudflare Pages project "scsbelt" (www.scsbelt.com)
 #                    + the GitHub Pages backup copy (phy041.github.io/scstech-site/, for mainland visitors).
 name: Build and deploy
@@ -32,8 +32,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check:copy
-      - name: Keep every hashed asset ever shipped (cached pages still point at old names)
-        run: cp -n dist/_astro/* public/_astro/ 2>/dev/null || true
       - name: Page count
         run: echo "pages=$(find dist -name index.html | wc -l)" >> "$GITHUB_STEP_SUMMARY"
 
@@ -52,6 +50,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Keep every hashed asset ever shipped (cached pages still point at old names)
+        run: python3 scripts/carry_assets.py dist https://www.scsbelt.com
       - name: Deploy to Cloudflare Pages (project scsbelt)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -83,6 +83,8 @@ jobs:
       - run: npm ci
       - run: SITE_BASE=/scstech-site/ npm run build
       - run: python3 scripts/ghpages_prefix.py dist && touch dist/.nojekyll
+      - name: Keep every hashed asset ever shipped
+        run: python3 scripts/carry_assets.py dist https://phy041.github.io/scstech-site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
