@@ -8,7 +8,8 @@ English at `/`, Simplified Chinese at `/zh/`. Astro (static output), GSAP + Scro
 ## How a change goes live
 
 1. Open a pull request against `main` (people, or the Canlah SEO GEO Agent).
-2. GitHub Actions runs **Site build** on the PR: `npm ci`, `npm run build`, `npm run check:copy`. A red check means the change would break the site; do not merge it.
+2. GitHub Actions runs **Site build** on the PR: `npm ci`, `npm run build`, `npm run check:copy`. A red check means the change would break the site; `main` is protected and will not accept the merge.
+   Cloudflare Pages (project `scsbelt-preview`, previews only) builds the PR too and comments a preview link (`https://<hash>.scsbelt-preview.pages.dev`). Check the change there before merging. Previews are `noindex` and their enquiry form does not send.
 3. Merge. The same workflow builds again and deploys:
    - **www.scsbelt.com** — Cloudflare Pages project `scsbelt` (≈2 minutes; the job checks that the home, /zh/ and /products/ pages answer 200).
    - **phy041.github.io/scstech-site/** — backup copy for visitors in mainland China (same content, built with base `/scstech-site/`).
