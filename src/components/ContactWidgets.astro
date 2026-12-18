@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../lib/types';
+import { t, href } from '../lib/i18n';
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = t(lang);
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(lang === 'en' ? 'Enquiry from website' : '官网咨询')}`;
+---
+<nav class="mbar" aria-label={lang === 'en' ? 'Quick contact' : '快速联系'} data-mbar>
+  <a class="mbar__q" href={`${href(lang, 'contact/')}#quote`} data-track="cta_quote_mbar"><Icon name="quote" />{ui.quoteShort}</a>
+  {SITE.whatsapp && lang === 'en'
+    ? <a href={SITE.whatsapp} rel="noopener" data-track="click_whatsapp"><Icon name="whatsapp" />{ui.whatsapp}</a>
+    : <a href={`tel:${SITE.mobile.tel}`} data-track="click_tel"><Icon name="phone" />{ui.call}</a>}
+  <a href={mail} data-track="click_email"><Icon name="mail" />{ui.email}</a>
+  <button type="button" data-wechat data-track="open_wechat"><Icon name="wechat" />{ui.wechat}</button>
+</nav>
+
+<dialog class="modal" id="wechat-modal" aria-labelledby="wechat-title" data-wechat-modal>
+  <div class="modal__in">
+    <button class="modal__x" type="button" aria-label={ui.close} data-close><Icon name="x" /></button>
+    <h2 id="wechat-title" class="modal__t">{ui.wechatTitle}</h2>
+    <p class="modal__b">{ui.wechatBody}</p>
+    <div class="modal__qr"><Img k="client-wechat-qr" alt={ui.qrAlt} sizes="220px" ratio="1/1" lang={lang} /></div>
+    <p class="modal__lbl">{ui.wechatIdLabel}</p>
+    <p class="modal__id">{SITE.wechatId}</p>
+    <button class="btn btn--line btn--sm" type="button" data-copy={SITE.wechatId}><Icon name="copy" />{ui.copy}</button>
+  </div>
+</dialog>
+<div class="toast" role="status" aria-live="polite" data-toast data-copied={ui.copied}></div>

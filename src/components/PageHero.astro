@@ -1,0 +1,125 @@
+---
+/**
+ * Interior page hero. Each page family opens differently (src/data/hero.json `layout`):
+ *  split  — product detail: full-viewport, the client's photo full-bleed on the right (60%), dimension lines drawn
+ *           across the real belt (variables only), H1 crossing the image edge
+ *  index  — products hub: full-height belt clip with an indexed list of the four product lines over it
+ *  mosaic — about / quality: the client's own workshop and shipping photos as a full-height mosaic
+ *  bleed  — full-viewport video or still under a scrim, copy bottom-left, lead + CTA on a ruled bar at the bottom edge
+ *  band   — short band for FAQ / legal pages
+ * The CTA pair appears once per hero, on the bottom bar.
+ */
+import type { Lang, PageDef } from '../lib/types';
+import { t, href } from '../lib/i18n';
+import { BY_KEY, urlOf } from '../data/pages/index';
+import HERO from '../data/hero.json';
+import { media } from '../data/media';
+import { CREDITS } from '../data/credits';
+import { CARDS } from '../data/cards';
+import Img from './Img.astro';
+import Vid from './Vid.astro';
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { HERO_SIZES } from '../lib/hero';
+
+type HeroDef = { layout: string; video?: string; img?: string; tag?: boolean; pos?: string; dims?: boolean; ratio?: string; mosaic?: string[]; index?: string[] };
+interface Props { page: PageDef; lang: Lang; showCta?: boolean }
+const { page, lang, showCta = true } = Astro.props;
+const c = page[lang];
+const ui = t(lang);
+const en = lang === 'en';
+const h = (HERO as Record<string, HeroDef>)[page.key];
+const layout = h.layout as 'bleed' | 'split' | 'band' | 'index' | 'mosaic';
+const key = (h.video || h.img)!;
+const m = media(key);
+const crumbs = [{ name: ui.home, url: href(lang, '') }, ...(page.parents ?? []).map((k) => ({ name: BY_KEY[k][lang].nav, url: urlOf(BY_KEY[k], lang) }))];
+const quoteHref = `${href(lang, 'contact/')}${page.productField ? `?product=${page.productField}` : ''}#quote`;
+const cr = CREDITS[key];
+const stockNote = m.kind === 'stock' && m.type === 'img' && cr ? `${ui.stockPhoto}: ${cr.author}, ${cr.license}, ${cr.source}` : undefined;
+const productName = c.nav;
+const dimsW = en ? '<var>W</var> = your cage' : '宽 = 按您的笼子';
+const dimsT = en ? '<var>t</var> — to spec' : '厚 — 按规格';
+const COVER = HERO_SIZES.cover;
+/** alt text for the client's own photos used in the mosaic */
+const ALT: Record<string, { en: string; zh: string; cap?: { en: string; zh: string } }> = {
+  'client-welder-bench': { en: 'Ultrasonic welder units being assembled on a workbench', zh: '工作台上正在组装的超声波焊机', cap: { en: 'Welder units in assembly', zh: '组装中的焊机' } },
+  'client-truck-rolls': { en: 'Flatbed truck loaded with palletised belt rolls', zh: '平板车上码放整齐的带卷', cap: { en: 'Rolls loaded for delivery', zh: '装车待发的带卷' } },
+  'client-container-rolls': { en: 'Container loaded with wrapped belt rolls', zh: '装满缠膜带卷的集装箱', cap: { en: 'Rolls loaded into a container', zh: '装柜的带卷' } },
+  'client-pp-winding': { en: 'White PP manure belt being wound on a winding machine', zh: '收卷机上正在收卷的白色 PP 清粪带', cap: { en: 'PP belt being wound', zh: '正在收卷的 PP 带' } },
+  'client-pp-roll-close': { en: 'Finished roll of white PP manure belt', zh: '打卷完成的白色 PP 清粪带', cap: { en: 'Finished PP roll', zh: '打卷完成的 PP 带' } },
+  'client-pp-in-cages': { en: 'White PP manure belts installed under a multi-tier poultry cage system', zh: '安装在多层鸡笼下的白色 PP 清粪带', cap: { en: 'PP belts installed under the cage', zh: '装在笼底的 PP 带' } },
+  'client-site-install': { en: 'Looking up through a stacked cage with a white manure belt on every tier', zh: '从下往上看层叠笼，每层都有白色清粪带', cap: { en: 'Belts in use on site', zh: '使用现场' } },
+};
+const mosaic = layout === 'mosaic' ? (h.mosaic ?? [key]) : [];
+const index = layout === 'index' ? (h.index ?? []).map((k) => CARDS[k]) : [];
+const hasMedia = layout === 'bleed' || layout === 'band' || layout === 'index';
+---
+<section class:list={['phero', `phero--${layout}`]} data-phero>
+  {hasMedia && (
+    <div class="phero__media">
+      {h.video
+        ? <Vid k={key} alt={c.heroAlt} lang={lang} bg eager hero pos={h.pos} posM={h.pos} tag={h.tag} sizes={COVER} />
+        : <Img k={key} alt={c.heroAlt} lang={lang} bg eager sizes={COVER} pos={h.pos} grade={m.kind === 'client'} tag={h.tag} />}
+      <div class="phero__scrim" aria-hidden="true"></div>
+    </div>
+  )}
+  {layout === 'split' && (
+    <div class:list={['phero__fig', h.dims && 'has-dims']}>
+      <Img k={key} alt={c.heroAlt} lang={lang} eager sizes={HERO_SIZES.split} pos={h.pos} caption={c.heroCaption} credit={stockNote} />
+      {h.dims && (
+        <div class="dims" aria-hidden="true" data-dims>
+          <span class="dims__w"><i></i><b set:html={dimsW} /></span>
+          <span class="dims__t"><i></i><b set:html={dimsT} /></span>
+          <span class="dims__lead"><i></i><b>{productName}</b></span>
+        </div>
+      )}
+    </div>
+  )}
+  {layout === 'mosaic' && (
+    <div class:list={['phero__mosaic', `phero__mosaic--${mosaic.length}`]}>
+      {mosaic.map((k, i) => (
+        <Img k={k} alt={ALT[k]?.[lang] ?? c.heroAlt} lang={lang} eager={i === 0} sizes={i === 0 ? HERO_SIZES.mosaic : '(min-width: 900px) 24vw, 38vw'} caption={ALT[k]?.cap?.[lang]} class="phero__tile" />
+      ))}
+    </div>
+  )}
+  <div class="wrap phero__in">
+    <nav class="crumbs" aria-label={ui.breadcrumb}>
+      <ol>
+        {crumbs.map((b) => <li><a href={b.url}>{b.name}</a></li>)}
+        <li><span aria-current="page">{c.nav}</span></li>
+      </ol>
+    </nav>
+    <div class="phero__grid">
+      <div class="phero__copy">
+        {c.eyebrow && <Eyebrow text={c.eyebrow} />}
+        <h1 class="phero__t" data-rise>{c.h1}</h1>
+      </div>
+      {layout === 'index' && (
+        <ol class="pindex" aria-label={en ? 'Product lines' : '产品线'}>
+          {index.map((x, i) => (
+            <li>
+              <a href={href(lang, x.path)}>
+                <span class="pindex__n num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="pindex__t">{x[lang].title}</span>
+                {x[lang].mat && <span class="pindex__m">{x[lang].mat}</span>}
+                <span class="pindex__go" aria-hidden="true"><Icon name="arrow" /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+    {(c.lead || showCta) && (
+      <div class="phero__bar">
+        {c.lead && <p class="phero__lead">{c.lead}</p>}
+        {showCta && (
+          <div class="phero__cta">
+            <a class="btn btn--signal" href={quoteHref} data-track="cta_quote_hero">{page.productField && c.cta ? ui.quoteThis : ui.quote}<Icon name="arrow" /></a>
+            <button class="btn btn--line" type="button" data-wechat data-track="open_wechat"><Icon name="wechat" />{ui.wechat}</button>
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+  {hasMedia && c.heroCaption && <p class="phero__cap">{c.heroCaption}</p>}
+</section>

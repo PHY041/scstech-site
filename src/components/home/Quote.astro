@@ -1,0 +1,23 @@
+---
+/** Home contact section: headline + one-tap contact. Short lead form under it (2026-12-05). */
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { emph } from '../../lib/emph';
+import Img from '../Img.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Reach from '../Reach.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const Q = HOME[lang].quote;
+---
+<section class="quote" id="quote" aria-labelledby="quote-h">
+  <div class="quote__bg" aria-hidden="true"><Img k="ai-belt-macro-16x9" alt="" bg lang={lang} sizes="100vw" tag={false} /></div>
+  <div class="wrap quote__grid">
+    <div class="quote__head">
+      <Eyebrow text={Q.eyebrow} />
+      <h2 id="quote-h" class="display" set:html={emph(Q.h2, lang)} />
+      <p class="lead">{Q.lead}</p>
+    </div>
+    <Reach lang={lang} class="quote__reach" product="pp" formId="lead-home" />
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../lib/types';
+import { t } from '../lib/i18n';
+import { emph } from '../lib/emph';
+import { HOME } from '../data/pages/homeBlocks';
+import Eyebrow from './Eyebrow.astro';
+import Reach from './Reach.astro';
+import Img from './Img.astro';
+interface Props { lang: Lang; product?: string; pageTitle?: string }
+const { lang, product = '' } = Astro.props;
+const ui = t(lang);
+---
+<section class="ctab" id="quote" aria-labelledby="cta-title" data-cta-band>
+  <div class="ctab__bg" aria-hidden="true"><Img k="ai-belt-macro-16x9" alt="" bg lang={lang} sizes="100vw" tag={false} /></div>
+  <div class="wrap ctab__grid">
+    <div class="ctab__l">
+      <Eyebrow text={HOME[lang].quote.eyebrow} />
+      <h2 id="cta-title" class="h2 ctab__t" set:html={emph(HOME[lang].quote.h2, lang)} />
+      <p class="lead ctab__lead">{ui.ctaBody}</p>
+    </div>
+    <Reach lang={lang} class="ctab__reach" product={product} formId="lead-cta" />
+  </div>
+</section>

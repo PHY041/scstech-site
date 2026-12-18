@@ -1,0 +1,62 @@
+---
+/**
+ * Looping, muted background video with a real <img> poster (the LCP element on heroes).
+ * No src is written into the HTML: src/scripts/media.ts attaches WebM/MP4 sources when the
+ * video comes into view (heroes: after load + idle), plays it, pauses it off-screen, and never
+ * loads it under prefers-reduced-motion or Save-Data. Every loop gets a pause button (WCAG 2.2.2).
+ */
+import { media, srcset, fallbackSrc } from '../data/media';
+import { t } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+
+interface Props {
+  k: string;
+  alt: string;
+  lang?: Lang;
+  sizes?: string;
+  ratio?: string;
+  pos?: string;
+  posM?: string;
+  eager?: boolean;
+  hero?: boolean;
+  caption?: string;
+  fig?: string;
+  tag?: boolean;
+  note?: string;
+  class?: string;
+  bg?: boolean;
+  controls?: boolean;
+}
+const { k, alt, lang = 'en', sizes = '100vw', ratio, pos, posM, eager = false, hero = false, caption, fig, note, bg = false, controls = true } = Astro.props;
+const m = media(k);
+if (m.type !== 'video') throw new Error(`${k} is not a video`);
+const ui = t(lang);
+const tag = Astro.props.tag ?? !!m.tag;
+const fb = fallbackSrc(k);
+const style = [`--ratio:${ratio ?? '16/9'}`, pos && `--pos:${pos}`, posM && `--pos-m:${posM}`].filter(Boolean).join(';');
+const cls = ['media', 'media--video', bg && 'media--bg', Astro.props.class].filter(Boolean).join(' ');
+const noteText = note ?? (tag ? ui.illustration : m.kind === 'stock' ? ui.stockFootage : '');
+---
+<figure class={cls} style={style} data-video data-k={k} data-sizes={(m.sizes ?? [1280]).join(',')} data-hero={hero ? '' : undefined} data-kind={m.kind}>
+  <div class="media__frame">
+    <picture class="media__poster">
+      <source type="image/avif" srcset={srcset(k, 'avif')} sizes={sizes} />
+      <source type="image/webp" srcset={srcset(k, 'webp')} sizes={sizes} />
+      <img src={fb.src} alt={bg ? '' : alt} width={fb.w} height={fb.h} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+    </picture>
+    <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+    {noteText && <span class="mtag" aria-hidden={bg ? 'true' : undefined}>{noteText}</span>}
+    {controls && (
+      <button class="vbtn" type="button" data-vbtn aria-pressed="false" aria-label={ui.pauseVideo} data-l-pause={ui.pauseVideo} data-l-play={ui.playVideo} hidden>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+      </button>
+    )}
+  </div>
+  {!bg && (caption || fig) && (
+    <figcaption>
+      {fig && <span class="fig">{fig}</span>}
+      {caption && <span class="cap">{caption}</span>}
+    </figcaption>
+  )}
+</figure>

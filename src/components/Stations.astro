@@ -1,0 +1,17 @@
+---
+/** Steps on a belt-shaped progress bar (from C): the bar fills with scroll and each stop "welds" red when reached. */
+interface Props { items: { t: string; b: string }[]; class?: string }
+const { items } = Astro.props;
+---
+<div class:list={['stations', Astro.props.class]} data-stations style={`--n:${items.length}`}>
+  <div class="stations__bar" aria-hidden="true"><i class="stations__fill" data-fill></i></div>
+  <ol class="stations__list">
+    {items.map((it, i) => (
+      <li class="station" data-station>
+        <span class="station__dot num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="station__t">{it.t}</h3>
+        <p>{it.b}</p>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -1,0 +1,42 @@
+---
+/** "How the belt works": pinned on desktop (≤ 2.2 screens) with a scrubbed backdrop and the side-elevation
+ * diagram; the three sections light up in turn. Phones / reduced motion: no pin — the diagram sticks while the
+ * three step cards scroll past. */
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { href, t } from '../../lib/i18n';
+import Img from '../Img.astro';
+import Eyebrow from '../Eyebrow.astro';
+import BeltDiagram from '../BeltDiagram.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const H = HOME[lang].how;
+const ui = t(lang);
+---
+<section class="how" data-how aria-labelledby="how-h">
+  <div class="how__pin" data-how-pin>
+    <div class="how__bg" aria-hidden="true" data-how-bg><Img k="ai-lateral-belt-16x9" alt="" bg lang={lang} sizes="100vw" tag={false} /></div>
+    <div class="how__scrim" aria-hidden="true"></div>
+    <div class="wrap how__in">
+      <div class="how__copy">
+        <Eyebrow text={H.eyebrow} />
+        <h2 id="how-h" class="h2 how__t">{H.h2}</h2>
+        <p class="how__lead">{H.lead}</p>
+        <ol class="how__steps" data-how-steps>
+          {H.steps.map((s, i) => (
+            <li class:list={['how__step', i === 0 && 'is-on']} data-step={i + 1}>
+              <p class="how__st"><b class="num">{String(i + 1).padStart(2, '0')}</b><span>{s.t}</span><em>{s.sub}</em></p>
+              <div class="how__specw"><dl class="how__spec">{s.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+            </li>
+          ))}
+        </ol>
+        <p class="how__foot">{H.foot}</p>
+        <a class="link" href={href(lang, 'solutions/layer-cages/')}>{H.link} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="how__fig">
+        <BeltDiagram lang={lang} tone="dark" hi="1" uid="dghome" />
+      </div>
+    </div>
+    <span class="mtag how__tag" aria-hidden="true">{ui.illustration}</span>
+  </div>
+</section>

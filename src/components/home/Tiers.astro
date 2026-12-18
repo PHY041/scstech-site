@@ -1,0 +1,21 @@
+---
+/** Full-bleed proof band (from C): "4 to 12 tiers. Each with its own belt." — FACTS B1 (MARA 2023). */
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { t } from '../../lib/i18n';
+import Img from '../Img.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = HOME[lang].tiers;
+const ui = t(lang);
+---
+<section class="tiers" aria-labelledby="tiers-h">
+  <div class="tiers__media" data-tiers-media><Img k="ai-layer-aisle-16x9" km="ai-layer-aisle-4x5" alt="" bg lang={lang} sizes="100vw" tag={false} /></div>
+  <div class="tiers__scrim" aria-hidden="true"></div>
+  <div class="wrap tiers__in">
+    <h2 id="tiers-h" class="tiers__k"><span>{T.k1}</span> <span>{T.k2}</span></h2>
+    <p class="tiers__line">{T.line}</p>
+    <p class="tiers__src">{T.src}</p>
+  </div>
+  <span class="mtag tiers__tag" aria-hidden="true">{ui.illustration}</span>
+</section>

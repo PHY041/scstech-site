@@ -1,0 +1,163 @@
+---
+/** One spec-sheet section (see Sections.astro). */
+import type { Lang, Section } from '../lib/types';
+import { t, href } from '../lib/i18n';
+import Img from './Img.astro';
+import ProductRows from './ProductRows.astro';
+import BeltDiagram from './BeltDiagram.astro';
+import ExpoCards from './ExpoCards.astro';
+import Stations from './Stations.astro';
+interface Props { s: Section; idx: number; figs: number[]; lang: Lang; product?: string; hi?: string; layout?: string }
+const { s, idx, lang, product, hi = 'all', layout } = Astro.props;
+const ui = t(lang);
+const zhHref = (x: string) => (lang === 'zh' ? x.replace(/href="\/(?!zh\/)/g, 'href="/zh/') : x);
+const linkHref = (h: string) => (lang === 'zh' && !h.startsWith('/zh/') ? '/zh' + h : h);
+const figs = { [idx]: Astro.props.figs } as Record<number, number[]>;
+const figLabel = (i: number) => `${ui.fig} ${i}`;
+const crumbNo = (e?: string) => e;
+/** short copy beside a photo: a 4:3 inset instead of a tall 4:5 frame (no empty column under the text) */
+const textLen = s.type === 'text' ? [...(s.paras ?? []), ...(s.bullets ?? [])].join(' ').replace(/<[^>]+>/g, '').length : 0;
+const figRatio = s.type === 'text' && s.img ? (s.img.ratio ?? (textLen < 520 ? '4/3' : '4/5')) : '4/5';
+---
+{(s.type === 'text' && layout === 'spread' && s.img) && (
+    <section class="ss ss--spread" id={s.id}>
+      <Img k={s.img.img} alt={s.img.alt} caption={s.img.caption} fig={figLabel(figs[idx][0])} lang={lang} ratio="21/9" pos={s.img.pos} sizes="100vw" class="spread__fig" />
+      <div class="spread__copy">
+        {s.eyebrow && <p class="ss__no">{crumbNo(s.eyebrow)}</p>}
+        <h2 class="ss__t spread__t">{s.h2}</h2>
+        <div class="prose" data-reveal>
+          {s.paras?.map((p) => <p set:html={zhHref(p)} />)}
+          {s.bullets && <ul>{s.bullets.map((b) => <li set:html={b} />)}</ul>}
+          {s.link && <p><a class="link" href={linkHref(s.link.href)}>{s.link.label} <span aria-hidden="true">→</span></a></p>}
+        </div>
+      </div>
+    </section>)}
+{(s.type === 'text' && layout !== 'spread') && (
+    <section class:list={['ss', 'ss--text', s.flip && 'ss--flip', !s.img && 'ss--solo', s.img && 'ss--sticky', s.img && figRatio === '4/3' && 'ss--inset']} id={s.id}>
+      <div class="wrap ss__grid">
+        <div class="ss__copy">
+          {s.eyebrow && <p class="ss__no">{crumbNo(s.eyebrow)}</p>}
+          <h2 class="ss__t">{s.h2}</h2>
+          <div class="prose" data-reveal>
+            {s.paras?.map((p) => <p set:html={zhHref(p)} />)}
+            {s.bullets && <ul>{s.bullets.map((b) => <li set:html={b} />)}</ul>}
+            {s.link && <p><a class="link" href={linkHref(s.link.href)}>{s.link.label} <span aria-hidden="true">→</span></a></p>}
+          </div>
+        </div>
+        {s.img && <Img k={s.img.img} alt={s.img.alt} caption={s.img.caption} fig={figLabel(figs[idx][0])} lang={lang} ratio={figRatio} pos={s.img.pos} sizes="(min-width: 960px) 50vw, 100vw" class="ss__fig" />}
+      </div>
+    </section>)}
+{(s.type === 'table') && (
+    <section class="ss ss--table" id={s.id}>
+      <div class="wrap">
+        <div class="ss__head">
+          <div>{s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}<h2 class="ss__t">{s.h2}</h2></div>
+          {s.intro && <p class="ss__intro">{s.intro}</p>}
+        </div>
+        <div class="tbl-wrap" data-reveal>
+          <table class:list={['tbl', s.spec && 'tbl--spec', s.thumbs && 'tbl--nav', `tbl--c${s.head.length}`]}>
+            <thead><tr>{s.thumbs && <td class="tbl__ph"></td>}{s.head.map((h) => <th scope="col">{h || <span class="sr-only">{lang === 'en' ? 'Item' : '项目'}</span>}</th>)}</tr></thead>
+            <tbody>
+              {s.rows.map((r, ri) => <tr>{s.thumbs && <td class="tbl__ph">{s.thumbs[ri] && <Img k={s.thumbs[ri]} alt="" lang={lang} ratio="4/3" sizes="(min-width: 641px) 168px, 100px" tag={false} />}</td>}{r.map((cell, i) => i === 0 ? <th scope="row" data-h={s.head[0] || undefined} set:html={zhHref(cell)} /> : <td data-h={s.head[i] || undefined} set:html={zhHref(cell)} />)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+        {s.spec && <p class="tbl-note">{ui.madeToOrder} <a class="link" href={`${href(lang, 'contact/')}?product=${product ?? ''}#quote`}>{ui.requestDatasheet} <span aria-hidden="true">→</span></a></p>}
+        {s.note && <p class="tbl-note" set:html={s.note} />}
+      </div>
+    </section>)}
+{(s.type === 'callout' || s.type === 'inlinecta') && (
+    <section class:list={['ss', 'ss--callout', s.type === 'callout' && s.tone === 'safety' && 'ss--safety']}>
+      <div class="wrap">
+        <aside class:list={['callout', s.type === 'callout' && s.tone === 'safety' && 'callout--safety']} data-reveal>
+          <p class="callout__k">{s.type === 'callout' && s.tone === 'safety' ? (lang === 'en' ? 'Safety' : '安全') : (lang === 'en' ? 'Note' : '注意')}</p>
+          <div><h3 class="callout__t">{s.title}</h3><p>{s.body}</p></div>
+        </aside>
+      </div>
+    </section>)}
+{(s.type === 'steps') && (
+    <section class="ss ss--steps" id={s.id}>
+      <div class="wrap">
+        <div class="ss__head">
+          <div>{s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}<h2 class="ss__t">{s.h2}</h2></div>
+          {s.intro && <p class="ss__intro">{s.intro}</p>}
+        </div>
+        <Stations items={s.items} />
+      </div>
+    </section>)}
+{(s.type === 'points') && (
+    <section class="ss ss--points" id={s.id}>
+      <div class="wrap ss__grid">
+        <div class="ss__copy">
+          {s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}
+          <h2 class="ss__t">{s.h2}</h2>
+          {s.intro && <p class="ss__intro">{s.intro}</p>}
+        </div>
+        <ol class="points">
+          {s.items.map((it, i) => <li data-reveal><span class="points__n num">{String(i + 1).padStart(2, '0')}</span><h3>{it.t}</h3><p>{it.b}</p></li>)}
+        </ol>
+      </div>
+    </section>)}
+{(s.type === 'gallery') && (
+    <section class="ss ss--gallery" id={s.id}>
+      <div class="wrap">
+        <div class="ss__head">
+          <div>{s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}<h2 class="ss__t">{s.h2}</h2></div>
+          {s.intro && <p class="ss__intro">{s.intro}</p>}
+        </div>
+      </div>
+      <div class:list={['gal', `gal--${Math.min(s.items.length, 6)}`]}>
+        {s.items.map((g, i) => <Img k={g.img} alt={g.alt} caption={g.caption} fig={figLabel(figs[idx][i])} lang={lang} ratio={i === 0 ? '4/5' : '4/5'} sizes={i === 0 ? '(min-width: 900px) 44vw, 82vw' : '(min-width: 900px) 28vw, 82vw'} />)}
+      </div>
+    </section>)}
+{(s.type === 'list') && (
+    <section class:list={['ss', 'ss--list', s.img ? 'ss--fig' : 'ss--band']} id={s.id}>
+      <div class="wrap ss__grid">
+        <div class="ss__copy">
+          {s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}
+          <h2 class="ss__t">{s.h2}</h2>
+          {s.intro && <p class="ss__intro">{s.intro}</p>}
+          {s.img && <ol class="checklist">{s.items.map((it) => <li set:html={it} />)}</ol>}
+        </div>
+        {s.img
+          ? <Img k={s.img.img} alt={s.img.alt} caption={s.img.caption} fig={figLabel(figs[idx][0])} lang={lang} ratio={s.img.ratio ?? '4/5'} pos={s.img.pos} sizes="(min-width: 960px) 46vw, 100vw" class="ss__fig" />
+          : <ol class="checklist checklist--solo">{s.items.map((it) => <li set:html={it} />)}</ol>}
+      </div>
+    </section>)}
+{(s.type === 'cards') && (
+    <section class="ss ss--cards" id={s.id}>
+      <div class="wrap">
+        <div class="ss__head">
+          <div>{s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}<h2 class="ss__t">{s.h2}</h2></div>
+          {s.intro && <p class="ss__intro">{s.intro}</p>}
+        </div>
+        <ProductRows keys={s.keys} lang={lang} />
+        {s.note && <p class="tbl-note">{s.note}</p>}
+      </div>
+    </section>)}
+{(s.type === 'facts') && (
+    <section class="ss ss--facts" id={s.id}>
+      <div class="wrap ss__grid">
+        <div class="ss__copy">{s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}<h2 class="ss__t">{s.h2}</h2></div>
+        <dl class="facts">{s.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </section>)}
+{(s.type === 'diagram') && (
+    <section class="ss ss--diagram" id={s.id}>
+      <div class="wrap ss__grid">
+        <div class="ss__copy">
+          {s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}
+          <h2 class="ss__t">{s.h2}</h2>
+          <p class="ss__intro">{s.body}</p>
+          {s.link && <p><a class="link" href={linkHref(s.link.href)}>{s.link.label} <span aria-hidden="true">→</span></a></p>}
+        </div>
+        <BeltDiagram lang={lang} tone="paper" hi={hi} uid={`dg${idx}`} class="ss__dg" />
+      </div>
+    </section>)}
+{(s.type === 'expos') && (
+    <section class="ss ss--expos" id={s.id}>
+      <div class="wrap">
+        <div class="ss__head"><div>{s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}<h2 class="ss__t">{s.h2}</h2></div></div>
+        <ExpoCards lang={lang} />
+      </div>
+    </section>)}

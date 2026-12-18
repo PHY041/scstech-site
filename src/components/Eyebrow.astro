@@ -1,0 +1,6 @@
+---
+/** Eyebrow label with the weld-dot seam: five ultrasonic weld points that "weld" red as the section enters. */
+interface Props { text: string; class?: string; id?: string }
+const { text, id } = Astro.props;
+---
+<p class:list={['eyebrow', Astro.props.class]} id={id}><span class="seam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>{text}</span></p>

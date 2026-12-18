@@ -1,0 +1,39 @@
+---
+/** FAQ on paper: heading + "ask us directly" on the left, accordion on the right (grid-rows transition). */
+import type { Lang, QA } from '../lib/types';
+import { t } from '../lib/i18n';
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+interface Props { items: QA[]; lang: Lang; title?: string; eyebrow?: string; more?: string; tone?: 'paper' | 'paper-2'; id?: string }
+const { items, lang, title, eyebrow = 'FAQ', more, tone = 'paper-2', id = 'faq' } = Astro.props;
+const ui = t(lang);
+const en = lang === 'en';
+---
+{items.length > 0 && (
+  <section class:list={['sec', 'faqsec', tone]} aria-labelledby={`${id}-h`} id={id}>
+    <div class="wrap faqsec__grid">
+      <div class="faqsec__side">
+        <Eyebrow text={eyebrow} />
+        <h2 id={`${id}-h`} class="h2">{title ?? ui.faqTitle}</h2>
+        {more && <p><a class="link" href={more}>{ui.allQuestions} <span aria-hidden="true">→</span></a></p>}
+        <div class="ask">
+          <p class="ask__t">{en ? 'Ask us directly' : '直接问我们'}</p>
+          <p class="ask__b">{en ? 'Send your cage drawing or question — we reply by email, phone or WeChat.' : '发笼厂图纸或问题过来，邮件、电话、微信都能回。'}</p>
+          <div class="ask__row">
+            <a class="btn btn--line btn--sm" href={`mailto:${SITE.email}`} data-track="click_email"><Icon name="mail" />{ui.email}</a>
+            <button class="btn btn--line btn--sm" type="button" data-wechat data-track="open_wechat"><Icon name="wechat" />{ui.wechat}</button>
+          </div>
+        </div>
+      </div>
+      <div class="acc" data-acc>
+        {items.map((f) => (
+          <details class="acc__i">
+            <summary>{f.q}<i aria-hidden="true"></i></summary>
+            <div class="acc__a"><div><p set:html={f.a} /></div></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

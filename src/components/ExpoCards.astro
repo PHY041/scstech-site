@@ -1,0 +1,20 @@
+---
+/** Typographic trade-show cards (FACTS A15–A17); no stock booth photos. */
+import type { Lang } from '../lib/types';
+import { EXPOS } from '../data/pages/company';
+interface Props { lang: Lang; tone?: 'dark' | 'paper' }
+const { lang, tone = 'paper' } = Astro.props;
+const en = lang === 'en';
+---
+<ul class:list={['expos', `expos--${tone}`]}>
+  {EXPOS[lang].map((x) => (
+    <li class="expo">
+      <p class="expo__when">{x.when}{x.city && <> · {x.city}</>}</p>
+      <h3 class="expo__name">{x.name}</h3>
+      {x.booth
+        ? <p class="expo__meta"><span>{en ? 'Booth' : '展位'}</span><b class="num">{x.booth}</b></p>
+        : <p class="expo__meta"><span>{en ? 'Role' : '身份'}</span><b>{x.role}</b></p>}
+      {x.hall && <p class="expo__hall">{x.hall}</p>}
+    </li>
+  ))}
+</ul>

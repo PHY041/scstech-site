@@ -1,0 +1,116 @@
+{
+ "home": {
+  "layout": "home",
+  "video": "ai-i2v-belt-roller-orange",
+  "tag": true
+ },
+ "products": {
+  "layout": "index",
+  "video": "ai-loop-belt-run",
+  "tag": true,
+  "index": [
+   "pp",
+   "welder",
+   "egg-belts",
+   "accessories"
+  ]
+ },
+ "manure-belts": {
+  "layout": "bleed",
+  "video": "ai-loop-belt-roller",
+  "tag": true
+ },
+ "pp": {
+  "layout": "split",
+  "img": "client-pp-roll-shaft",
+  "dims": true
+ },
+ "pvc": {
+  "layout": "split",
+  "img": "client-pvc-roll",
+  "dims": true,
+  "ratio": "4/5"
+ },
+ "rubber": {
+  "layout": "split",
+  "img": "client-rubber-coil",
+  "dims": true
+ },
+ "lateral": {
+  "layout": "bleed",
+  "img": "ai-lateral-belt-16x9",
+  "tag": true,
+  "pos": "60% 50%"
+ },
+ "inclined": {
+  "layout": "split",
+  "img": "stock-incline-conveyor",
+  "dims": false,
+  "pos": "40% 50%"
+ },
+ "egg-belts": {
+  "layout": "bleed",
+  "video": "ai-loop-egg-glide",
+  "pos": "50% 50%"
+ },
+ "welder": {
+  "layout": "bleed",
+  "video": "ai-i2v-weld-seam",
+  "tag": true,
+  "pos": "62% 50%"
+ },
+ "accessories": {
+  "layout": "bleed",
+  "video": "conveyor-rollers"
+ },
+ "layer-cages": {
+  "layout": "bleed",
+  "img": "ai-layer-aisle-16x9",
+  "tag": true
+ },
+ "broiler-breeder": {
+  "layout": "bleed",
+  "img": "ai-layer-aisle-16x9",
+  "tag": true,
+  "pos": "50% 40%"
+ },
+ "quality": {
+  "layout": "mosaic",
+  "img": "client-pp-roll-close",
+  "mosaic": [
+   "client-pp-roll-close",
+   "client-pp-winding",
+   "client-site-install"
+  ]
+ },
+ "faq": {
+  "layout": "band",
+  "img": "ai-belt-macro-16x9"
+ },
+ "about": {
+  "layout": "mosaic",
+  "img": "client-welder-bench",
+  "mosaic": [
+   "client-welder-bench",
+   "client-truck-rolls",
+   "client-pp-in-cages"
+  ]
+ },
+ "contact": {
+  "layout": "bleed",
+  "img": "client-truck-rolls",
+  "pos": "50% 58%"
+ },
+ "privacy": {
+  "layout": "band",
+  "img": "ai-belt-macro-16x9"
+ },
+ "credits": {
+  "layout": "band",
+  "img": "ai-roll-edge-16x9"
+ },
+ "404": {
+  "layout": "band",
+  "img": "ai-belt-loop-studio-16x9"
+ }
+}

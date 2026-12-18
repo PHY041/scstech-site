@@ -1,0 +1,35 @@
+---
+/**
+ * Interior page body: a paper "spec sheet". Renders the v1 section data (src/data/pages/*.ts) unchanged,
+ * plus page-specific media blocks (src/data/extras.ts). Figures are numbered in reading order.
+ */
+import type { Lang, Section } from '../lib/types';
+import SectionOne from './SectionOne.astro';
+import Extra from './Extra.astro';
+import { EXTRAS } from '../data/extras';
+import { media } from '../data/media';
+interface Props { sections: Section[]; lang: Lang; product?: string; hi?: string; page: string }
+const { sections, lang, product, hi = 'all', page } = Astro.props;
+const extras = EXTRAS[page] ?? [];
+let n = 0;
+/** Layout rhythm: the first text section with a wide image becomes a full-bleed spread (pull statement over the image
+ * corner); other text + image sections keep the copy sticky beside the figure, with a 4:3 inset when the copy is short. */
+let spread = false;
+const layoutOf = (s: Section): string | undefined => {
+  if (s.type !== 'text' || !s.img) return undefined;
+  const m = media(s.img.img);
+  if (!spread && m.w >= m.h * 1.3 && m.w >= 1600) { spread = true; return 'spread'; }
+  return 'sticky';
+};
+const plan = sections.map((s, idx) => {
+  const figs = (s.type === 'text' || s.type === 'list') && s.img ? [++n] : s.type === 'gallery' ? s.items.map(() => ++n) : [];
+  const ex = extras.filter((e) => e.after === idx).map((e) => ({ e, figs: e.type === 'figs' ? e.items.map(() => ++n) : e.type === 'video' ? [++n] : [] }));
+  return { s, idx, figs, ex, layout: layoutOf(s) };
+});
+---
+{plan.map(({ s, idx, figs, ex, layout }) => (
+  <>
+    <SectionOne s={s} idx={idx} figs={figs} lang={lang} product={product} hi={hi} layout={layout} />
+    {ex.map(({ e, figs: f }) => <Extra e={e} figs={f} lang={lang} />)}
+  </>
+))}

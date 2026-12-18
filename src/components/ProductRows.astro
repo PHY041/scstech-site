@@ -1,0 +1,34 @@
+---
+/**
+ * Product links as an editorial index: big type, 1px rules, the product photo revealed on hover / focus
+ * (desktop with a fine pointer). Touch screens and phones show the photo as a thumbnail in each row.
+ * Replaces the repeated image-card grids (hubs, "related products").
+ */
+import type { Lang } from '../lib/types';
+import { CARDS } from '../data/cards';
+import { href } from '../lib/i18n';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+interface Props { keys: string[]; lang: Lang; start?: number }
+const { keys, lang, start = 1 } = Astro.props;
+---
+<ol class="prow">
+  {keys.map((k, i) => {
+    const c = CARDS[k];
+    const d = c[lang];
+    return (
+      <li class="prow__i">
+        <a class="prow__a" href={href(lang, c.path)}>
+          <span class="prow__n num">{String(start + i).padStart(2, '0')}</span>
+          <span class="prow__t">{d.title}</span>
+          <span class="prow__side">
+            {d.mat && <span class="prow__m">{c.swatch && <i class:list={['dot', `dot--${c.swatch}`]} aria-hidden="true"></i>}{d.mat}</span>}
+            <span class="prow__b">{d.body}</span>
+          </span>
+          <span class="prow__go" aria-hidden="true"><Icon name="arrow" /></span>
+        </a>
+        <Img k={c.img} alt="" lang={lang} ratio="4/3" sizes="(min-width: 900px) 340px, 112px" class="prow__img" tag={false} />
+      </li>
+    );
+  })}
+</ol>

@@ -1,0 +1,55 @@
+---
+/**
+ * Responsive still from public/media (AVIF + WebP). The frame crops with object-fit, so pass `ratio`.
+ * grade: apply the shared film grade (client photos on dark surfaces; removed on hover/focus).
+ * km: a second media key for phones (art direction, e.g. a 4:5 crop of a 16:9 scene).
+ */
+import { media, srcset, fallbackSrc } from '../data/media';
+import { t } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+
+interface Props {
+  k: string;
+  alt: string;
+  lang?: Lang;
+  sizes?: string;
+  ratio?: string;
+  pos?: string;
+  eager?: boolean;
+  grade?: boolean;
+  caption?: string;
+  fig?: string;
+  tag?: boolean;
+  credit?: string;
+  km?: string;
+  class?: string;
+  bg?: boolean;
+}
+const { k, alt, lang = 'en', sizes = '(min-width: 1024px) 50vw, 100vw', ratio, pos, eager = false, grade = false, caption, fig, credit, km, bg = false } = Astro.props;
+const m = media(k);
+const ui = t(lang);
+const tag = Astro.props.tag ?? !!m.tag;
+const fb = fallbackSrc(k);
+const cap = caption ?? (fig && m.kind === 'ai' ? ui.illustration : undefined);
+const style = [`--ratio:${ratio ?? `${m.w}/${m.h}`}`, pos && `--pos:${pos}`].filter(Boolean).join(';');
+const cls = ['media', grade && 'media--grade', bg && 'media--bg', Astro.props.class].filter(Boolean).join(' ');
+---
+<figure class={cls} style={style} data-kind={m.kind}>
+  <div class="media__frame">
+    <picture>
+      {km && <source media="(max-width: 700px)" type="image/avif" srcset={srcset(km, 'avif')} sizes="100vw" />}
+      {km && <source media="(max-width: 700px)" type="image/webp" srcset={srcset(km, 'webp')} sizes="100vw" />}
+      <source type="image/avif" srcset={srcset(k, 'avif')} sizes={sizes} />
+      <source type="image/webp" srcset={srcset(k, 'webp')} sizes={sizes} />
+      <img src={fb.src} alt={bg ? '' : alt} width={fb.w} height={fb.h} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+    </picture>
+    {tag && <span class="mtag" aria-hidden={bg ? 'true' : undefined}>{ui.illustration}</span>}
+  </div>
+  {!bg && (cap || fig || credit) && (
+    <figcaption>
+      {fig && <span class="fig">{fig}</span>}
+      {cap && <span class="cap">{cap}</span>}
+      {credit && <span class="credit">{credit}</span>}
+    </figcaption>
+  )}
+</figure>

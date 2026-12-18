@@ -1,0 +1,32 @@
+---
+/** Email / mobile-WeChat / office line, each with a usage hint, tap-to-call/mail and a copy button. */
+import type { Lang } from '../lib/types';
+import { t } from '../lib/i18n';
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; qr?: boolean; class?: string }
+const { lang, qr = true } = Astro.props;
+const ui = t(lang);
+const en = lang === 'en';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(en ? 'Enquiry from website' : '官网咨询')}`;
+---
+<ul class:list={['contacts', Astro.props.class]}>
+  <li>
+    <span class="contacts__k">{ui.email}</span>
+    <a class="contacts__v" href={mail} data-track="click_email">{SITE.email}</a>
+    <span class="contacts__hint">{ui.emailHint}</span>
+    <button class="contacts__copy" type="button" data-copy={SITE.email} aria-label={`${ui.copyHint}: ${SITE.email}`}><Icon name="copy" /></button>
+  </li>
+  <li>
+    <span class="contacts__k">{ui.mobileWechat}</span>
+    <a class="contacts__v" href={`tel:${SITE.mobile.tel}`} data-track="click_tel">{en ? SITE.mobile.display : SITE.mobile.displayZh}</a>
+    <span class="contacts__hint">{ui.mobileHint}{qr && <> · <button class="contacts__qr" type="button" data-wechat data-track="open_wechat">{ui.showQr}</button></>}</span>
+    <button class="contacts__copy" type="button" data-copy={SITE.wechatId} aria-label={`${ui.copyHint}: ${SITE.wechatId}`}><Icon name="copy" /></button>
+  </li>
+  <li>
+    <span class="contacts__k">{ui.tel}</span>
+    <a class="contacts__v" href={`tel:${SITE.office.tel}`} data-track="click_tel">{en ? SITE.office.display : SITE.office.displayZh}</a>
+    <span class="contacts__hint">{ui.telHint}</span>
+    <button class="contacts__copy" type="button" data-copy={SITE.office.display} aria-label={`${ui.copyHint}: ${SITE.office.display}`}><Icon name="copy" /></button>
+  </li>
+</ul>

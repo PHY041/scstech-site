@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import '../styles/ui.css';
+import '../styles/pages.css';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found · 页面不存在 | SCS</title><meta name="robots" content="noindex" />
+  <meta name="description" content="This page does not exist. 您要找的页面不存在。" />
+  <meta name="theme-color" content="#0d0f12" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="nf">
+  <div class="nf__media" aria-hidden="true"><Img k="ai-belt-loop-studio-16x9" alt="" bg eager sizes="100vw" tag={false} /></div>
+  <main class="wrap nf__in">
+    <p class="eyebrow"><span class="seam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>404</span></p>
+    <h1 class="display nf__t">This page fell off <em>the belt.</em></h1>
+    <p class="nf__zh" lang="zh-CN">这一页从带子上掉下去了。</p>
+    <p class="lead">The page you asked for isn’t here. <span lang="zh-CN">您要找的页面不在这里。</span></p>
+    <div class="nf__row" id="nf-actions">
+      <a class="btn btn--signal" href="/contact/#quote" data-en>Contact us<Icon name="arrow" /></a>
+      <a class="btn btn--line" href="/zh/contact/#quote" data-zh lang="zh-CN">联系我们</a>
+      <a class="btn btn--line" href="/">Home</a>
+      <a class="btn btn--line" href="/zh/" lang="zh-CN">中文首页</a>
+      <a class="btn btn--line" href="/products/">Products</a>
+    </div>
+    <script is:inline>
+      // Missing /zh/ address: lead with the Chinese quote button.
+      if (location.pathname.indexOf('/zh/') === 0) { var r = document.getElementById('nf-actions'), z = r.querySelector('[data-zh]'), e = r.querySelector('[data-en]'); z.className = 'btn btn--signal'; e.className = 'btn btn--line'; r.insertBefore(z, e); document.documentElement.lang = 'zh-CN'; }
+    </script>
+  </main>
+</body>
+</html>

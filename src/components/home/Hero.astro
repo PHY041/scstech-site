@@ -1,0 +1,47 @@
+---
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { home } from '../../data/pages/home';
+import { t, href } from '../../lib/i18n';
+import { emph } from '../../lib/emph';
+import Vid from '../Vid.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Icon from '../Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const H = HOME[lang];
+const c = home[lang];
+const ui = t(lang);
+---
+<section class="hero" data-hero aria-labelledby="hero-h">
+  <div class="hero__media" data-hero-media>
+    <Vid k="ai-i2v-belt-roller-orange" alt={c.heroAlt} lang={lang} bg eager hero pos="62% 50%" posM="70% 50%" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" controls={false} tag={false} />
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <Eyebrow text={H.eyebrow} class="hero__eyebrow" />
+    <h1 id="hero-h" class="hero__t">
+      {H.h1Lines.map((l) => <span class="ln"><span set:html={emph(l, lang) + (lang === 'en' ? ' ' : '')} /></span>)}
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__lead">{c.lead}</p>
+      <div class="hero__cta">
+        <a class="btn btn--signal btn--lg" href="#quote" data-track="cta_quote_hero">{ui.quote}<Icon name="arrow" /></a>
+        <button class="btn btn--line btn--lg" type="button" data-wechat data-track="open_wechat"><Icon name="wechat" />{H.ctaSecondary}</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero__ctl">
+  <span class="mtag" aria-hidden="true">{ui.illustration}</span>
+  <button class="vbtn" type="button" data-vbtn-for="hero" aria-pressed="false" aria-label={ui.pauseVideo} data-l-pause={ui.pauseVideo} data-l-play={ui.playVideo} hidden>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+  </button>
+  </div>
+  <div class="ticker" aria-label={lang === 'en' ? 'Product lines' : '产品'}>
+    <div class="ticker__track" data-ticker>
+      <ul>{H.ticker.map((x) => <li>{x}</li>)}</ul>
+      <ul aria-hidden="true">{H.ticker.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </div>
+</section>

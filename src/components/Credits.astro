@@ -1,0 +1,58 @@
+---
+/** /credits/: every published media file, grouped by origin (src/data/media.json + src/data/credits.ts). */
+import type { Lang } from '../lib/types';
+import { MEDIA } from '../data/media';
+import { CREDITS, AI_SUBJECT, aiTool } from '../data/credits';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const keys = Object.keys(MEDIA);
+const stock = keys.filter((k) => MEDIA[k].kind === 'stock');
+const aiAll = keys.filter((k) => MEDIA[k].kind === 'ai');
+// one row per subject + type + method (16:9 and 4:5 crops of the same render are one item)
+const seen = new Set<string>();
+const ai = aiAll.filter((k) => { const id = `${AI_SUBJECT[k]?.en ?? k}|${MEDIA[k].type}|${aiTool(k, 'en')}`; if (seen.has(id)) return false; seen.add(id); return true; });
+const client = keys.filter((k) => MEDIA[k].kind === 'client');
+const missing = stock.filter((k) => !CREDITS[k]);
+if (missing.length) throw new Error(`No credit entry for: ${missing.join(', ')}`);
+const typeLabel = (k: string) => (MEDIA[k].type === 'video' ? (en ? 'Video' : '视频') : (en ? 'Photo' : '照片'));
+---
+<section class="ss ss--credits">
+  <div class="wrap">
+    <div class="ss__head"><div><p class="ss__no">01</p><h2 class="ss__t">{en ? 'Stock footage and photos' : '素材视频和图库照片'}</h2></div>
+      <p class="ss__intro">{en ? 'Used under each platform’s licence. Captions on the site describe them in generic terms; they do not show SCS premises, products or customers.' : '按各平台许可使用。站内说明只按通用场景描述，不代表星华兴的厂房、产品或客户。'}</p></div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--c5">
+        <thead><tr><th scope="col">{en ? 'Item' : '内容'}</th><th scope="col">{en ? 'Type' : '类型'}</th><th scope="col">{en ? 'Author' : '作者'}</th><th scope="col">{en ? 'Source' : '来源'}</th><th scope="col">{en ? 'Licence' : '许可'}</th></tr></thead>
+        <tbody>
+          {stock.map((k) => { const c = CREDITS[k]; return (
+            <tr><th scope="row" data-h={en ? 'Item' : '内容'}><a href={c.url} rel="noopener">{c.title}</a></th><td data-h={en ? 'Type' : '类型'}>{typeLabel(k)}</td><td data-h={en ? 'Author' : '作者'}>{c.author}</td><td data-h={en ? 'Source' : '来源'}>{c.source}</td><td data-h={en ? 'Licence' : '许可'}><a href={c.licenseUrl} rel="noopener">{c.license}</a></td></tr>
+          ); })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="ss ss--credits">
+  <div class="wrap">
+    <div class="ss__head"><div><p class="ss__no">02</p><h2 class="ss__t">{en ? 'AI-generated images and clips' : 'AI 生成的图片和视频'}</h2></div>
+      <p class="ss__intro">{en ? 'Generated for this website. Scenes of houses, halls and people’s hands are marked “Illustration” wherever they appear and are never captioned as SCS’s factory, stock, shipments or customers.' : '为本网站生成。鸡舍、厂房和人手等场景在站内均标注“示意图”，从不说成星华兴的工厂、库存、发货或客户。'}</p></div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--c3">
+        <thead><tr><th scope="col">{en ? 'Shows' : '画面'}</th><th scope="col">{en ? 'Type' : '类型'}</th><th scope="col">{en ? 'How it was made' : '制作方式'}</th></tr></thead>
+        <tbody>
+          {ai.map((k) => <tr><th scope="row" data-h={en ? 'Shows' : '画面'}>{AI_SUBJECT[k]?.[lang] ?? k}</th><td data-h={en ? 'Type' : '类型'}>{typeLabel(k)}</td><td data-h={en ? 'How it was made' : '制作方式'}>{aiTool(k, lang)}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="ss ss--credits">
+  <div class="wrap ss__grid">
+    <div class="ss__copy"><p class="ss__no">03</p><h2 class="ss__t">{en ? 'SCS’s own photos' : '星华兴自有照片'}</h2></div>
+    <div class="prose">
+      <p>{en ? `${client.length - 1} product, workshop and site photos (and the WeChat QR code) are SCS’s own, supplied from the company’s website and social accounts. Some are cropped to remove overlaid captions or watermarks.` : `${client.length - 1} 张产品、车间和现场照片（以及微信二维码）为星华兴自有，来自公司官网和社交账号；部分照片裁掉了叠加的文字或水印。`}</p>
+      <p>{en ? 'Fonts: Archivo and Instrument Serif (SIL Open Font License 1.1). Motion: GSAP and Lenis.' : '字体：Archivo、Instrument Serif（SIL Open Font License 1.1）。动效：GSAP、Lenis。'}</p>
+    </div>
+  </div>
+</section>

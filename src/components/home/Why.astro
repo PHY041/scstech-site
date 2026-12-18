@@ -1,0 +1,40 @@
+---
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { href, t } from '../../lib/i18n';
+import { emph } from '../../lib/emph';
+import Img from '../Img.astro';
+import Vid from '../Vid.astro';
+import Eyebrow from '../Eyebrow.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const W = HOME[lang].why;
+const J = HOME[lang].weld;
+const ui = t(lang);
+---
+<section class="sec why" aria-labelledby="why-h">
+  <div class="wrap why__grid">
+    <div class="why__head">
+      <Eyebrow text={W.eyebrow} />
+      <h2 id="why-h" class="h2" set:html={emph(W.h2, lang)} />
+    </div>
+    <ol class="why__list">
+      {W.items.map((it, i) => (
+        <li data-reveal><span class="why__n num">{String(i + 1).padStart(2, '0')}</span><h3>{it.t}</h3><p>{it.b}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+<section class="weld" aria-labelledby="weld-h">
+  <div class="weld__media" data-weld-media><Vid k="ai-i2v-weld-seam" alt={J.note} lang={lang} bg pos="58% 50%" posM="62% 50%" tag={false} /></div>
+  <div class="weld__scrim" aria-hidden="true"></div>
+  <div class="wrap weld__in">
+    <div class="weld__copy">
+      <h2 id="weld-h" class="weld__q" set:html={emph(J.q, lang)} />
+      <p class="weld__b">{J.b}</p>
+      <a class="link" href={href(lang, 'products/ultrasonic-welder/')}>{J.link} <span aria-hidden="true">→</span></a>
+    </div>
+    <Img k="client-welder-bench" alt={lang === 'en' ? 'Ultrasonic welder units being assembled on a workbench' : '工作台上正在组装的超声波焊机'} caption={J.cap} fig={`${ui.fig} 06`} lang={lang} ratio="4/5" grade sizes="(min-width: 900px) 30vw, 80vw" class="weld__card" />
+  </div>
+  <span class="mtag weld__tag" aria-hidden="true">{ui.illustration} · {J.note}</span>
+</section>

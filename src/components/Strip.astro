@@ -1,0 +1,20 @@
+---
+/** Horizontal strip of the client's own photos (large: ≥62vh on desktop, 78vw on phones; swipe / scroll-snap).
+ * On desktop the strip travels sideways as the section passes (src/scripts/motion.ts), without pinning. */
+import type { Lang } from '../lib/types';
+import { HOME } from '../data/pages/homeBlocks';
+import { t } from '../lib/i18n';
+import Img from './Img.astro';
+interface Props { lang: Lang; tone?: 'dark' | 'paper'; offset?: number }
+const { lang, tone = 'dark', offset = 8 } = Astro.props;
+const ui = t(lang);
+const items = HOME[lang].shop.items;
+const ratios = ['4/5', '4/3', '4/3', '3/4', '3/4'];
+---
+<div class:list={['strip', `strip--${tone}`]} data-strip>
+  <div class="strip__track" data-strip-track>
+    {items.map((it, i) => (
+      <Img k={it.img} alt={it.alt} caption={it.cap} fig={`${ui.fig} ${String(offset).padStart(2, '0')}.${i + 1}`} lang={lang} ratio={ratios[i % ratios.length]} grade={tone === 'dark'} sizes="(min-width: 900px) 62vw, 80vw" class="strip__item" />
+    ))}
+  </div>
+</div>

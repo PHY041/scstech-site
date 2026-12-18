@@ -1,0 +1,99 @@
+---
+import type { Lang } from '../lib/types';
+import { NAV, t, href } from '../lib/i18n';
+import { SITE } from '../config/site';
+import { CARDS } from '../data/cards';
+import { srcset } from '../data/media';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; path: string; over?: boolean }
+const { lang, path, over = false } = Astro.props;
+const ui = t(lang);
+const en = lang === 'en';
+const enUrl = '/' + path;
+const zhUrl = '/zh/' + path;
+const isActive = (p: string) => path === p || (p !== '' && path.startsWith(p));
+const prodActive = path.startsWith('products/');
+const solActive = path.startsWith('solutions/');
+const contactHref = href(lang, 'contact/');
+const thumb = (k: string) => CARDS[k]?.img;
+---
+<a class="skip" href="#main">{ui.skip}</a>
+<header class:list={['hdr', over && 'hdr--over']} data-hdr>
+  <div class="hdr__in">
+    <Logo lang={lang} href={href(lang, '')} />
+    <nav class="nav" aria-label={en ? 'Main' : '主导航'}>
+      <ul>
+        <li class:list={['nav__item', prodActive && 'is-active']} data-dd>
+          <button class="nav__btn" type="button" aria-expanded="false" aria-controls="mega-products">{ui.products}<Icon name="chev" /></button>
+          <div class="mega" id="mega-products">
+            <div class="mega__lines">
+              {NAV.products.map((n) => (
+                <a class="mega__card" href={href(lang, n.path)} aria-current={path === n.path ? 'page' : undefined}>
+                  <span class="mega__img"><picture><source type="image/avif" data-srcset={srcset(thumb(n.key), 'avif', 640)} sizes="200px" /><img data-src={`/media/img/${thumb(n.key)}-640.webp`} alt="" width="640" height="480" decoding="async" /></picture></span>
+                  <strong>{n[lang]}</strong><span>{en ? n.subEn : n.subZh}</span>
+                </a>
+              ))}
+            </div>
+            <div class="mega__sub">
+              <p class="mega__k">{en ? 'Belt series' : '带子系列'}</p>
+              {NAV.manure.map((n) => <a href={href(lang, n.path)} aria-current={path === n.path ? 'page' : undefined}>{n[lang]}</a>)}
+              <a class="mega__all" href={href(lang, 'products/')}>{en ? 'All products' : '全部产品'} <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </li>
+        <li class:list={['nav__item', solActive && 'is-active']} data-dd>
+          <button class="nav__btn" type="button" aria-expanded="false" aria-controls="mega-solutions">{ui.solutions}<Icon name="chev" /></button>
+          <div class="mega mega--sm" id="mega-solutions">
+            {NAV.solutions.map((n) => (
+              <a class="mega__row" href={href(lang, n.path)} aria-current={path === n.path ? 'page' : undefined}><strong>{n[lang]}</strong><span>{en ? n.subEn : n.subZh}</span></a>
+            ))}
+          </div>
+        </li>
+        {NAV.top.map((n) => (
+          <li class:list={['nav__item', isActive(n.path) && 'is-active']}><a class="nav__a" href={href(lang, n.path)} aria-current={isActive(n.path) ? 'page' : undefined}>{n[lang]}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hdr__r">
+      <div class="lang" role="group" aria-label={ui.langLabel}>
+        <a href={enUrl} hreflang="en" lang="en" aria-current={en ? 'true' : undefined} data-lang-switch>EN</a>
+        <a href={zhUrl} hreflang="zh-CN" lang="zh-CN" aria-current={!en ? 'true' : undefined} data-lang-switch>中文</a>
+      </div>
+      <a class="btn btn--signal btn--sm hdr__quote" href={`${contactHref}#quote`} data-track="cta_quote_header"><span class="full">{ui.quote}</span><span class="short">{ui.quoteShort}</span></a>
+      <button class="burger" type="button" aria-label={ui.menu} aria-expanded="false" aria-controls="sheet" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="hdr__progress" aria-hidden="true"><i data-progress></i></div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label={ui.menu} data-sheet hidden>
+  <div class="sheet__top">
+    <Logo lang={lang} href={href(lang, '')} />
+    <button class="burger is-x" type="button" aria-label={ui.close} data-sheet-close><span></span><span></span></button>
+  </div>
+  <nav class="sheet__nav" aria-label={en ? 'Mobile' : '手机导航'}>
+    <p class="sheet__k">{ui.products}</p>
+    <ul class="sheet__big">
+      {NAV.products.map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+    </ul>
+    <ul class="sheet__chips">
+      {NAV.manure.map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+    </ul>
+    <p class="sheet__k">{ui.solutions}</p>
+    <ul class="sheet__mid">
+      {NAV.solutions.map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+      {NAV.top.map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+      <li><a href={contactHref}>{ui.contact}</a></li>
+    </ul>
+  </nav>
+  <div class="sheet__actions">
+    <a class="btn btn--signal" href={`${contactHref}#quote`} data-track="cta_quote_sheet">{ui.quote}<Icon name="arrow" /></a>
+    <div class="sheet__row">
+      <a class="btn btn--line" href={`tel:${SITE.mobile.tel}`} data-track="click_tel"><Icon name="phone" /><span>{ui.call}</span></a>
+      <a class="btn btn--line" href={`mailto:${SITE.email}`} data-track="click_email"><Icon name="mail" /><span>{ui.email}</span></a>
+      <button class="btn btn--line" type="button" data-wechat data-track="open_wechat"><Icon name="wechat" /><span>{ui.wechat}</span></button>
+    </div>
+  </div>
+</div>

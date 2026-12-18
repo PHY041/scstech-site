@@ -1,0 +1,157 @@
+---
+import type { Lang, PageDef } from '../lib/types';
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Sections from './Sections.astro';
+import Faq from './Faq.astro';
+import Reach from './Reach.astro';
+import Calculator from './Calculator.astro';
+import ProductRows from './ProductRows.astro';
+import { heroSizes } from '../lib/hero';
+import Vid from './Vid.astro';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import Home from './Home.astro';
+import Credits from './Credits.astro';
+import { t, href } from '../lib/i18n';
+import { SITE } from '../config/site';
+import { FAQ_GROUPS } from '../data/pages/company';
+import HERO from '../data/hero.json';
+
+/** Three related products under each product page (large image links). */
+const RELATED: Record<string, string[]> = {
+  pp: ['pvc', 'rubber', 'welder'], pvc: ['pp', 'rubber', 'lateral'], rubber: ['pp', 'lateral', 'inclined'],
+  lateral: ['inclined', 'rubber', 'pp'], inclined: ['lateral', 'rubber', 'accessories'],
+  'egg-belts': ['manure-belts', 'welder', 'accessories'], welder: ['pp', 'manure-belts', 'accessories'],
+  accessories: ['manure-belts', 'welder', 'pp'], 'layer-cages': ['pp', 'lateral', 'egg-belts'], 'broiler-breeder': ['pp', 'welder', 'accessories'],
+};
+/** Which belt section the paper diagram highlights on a page. */
+const DIAGRAM_HI: Record<string, string> = { 'manure-belts': 'all', 'layer-cages': 'all' };
+
+interface Props { page: PageDef; lang: Lang }
+const { page, lang } = Astro.props;
+const c = page[lang];
+const ui = t(lang);
+const en = lang === 'en';
+const h = (HERO as Record<string, { layout: string; video?: string; img?: string }>)[page.key];
+const heroKey = h ? (h.video ?? h.img) : undefined;
+const preloadSizes = heroSizes(h?.layout ?? 'cover');
+const quoteHref = `${href(lang, 'contact/')}${page.productField ? `?product=${page.productField}` : ''}#quote`;
+const related = RELATED[page.key];
+---
+{page.template === 'home' ? (
+  <Home lang={lang} />
+) : (
+<Base page={page} lang={lang} cta={page.template !== 'contact'} preload={heroKey} preloadSizes={preloadSizes}>
+  {page.template === 'standard' && (
+    <>
+      <PageHero page={page} lang={lang} />
+      <div class="specsheet paper" data-sheet-body>
+        <Sections sections={c.sections} lang={lang} product={page.productField} hi={DIAGRAM_HI[page.key] ?? 'all'} page={page.key} />
+        {c.cta && (
+          <div class="wrap">
+            <div class="incta">
+              <p class="incta__t">{c.cta}</p>
+              <div class="incta__row">
+                <a class="btn btn--signal" href={quoteHref} data-track="cta_quote_inline">{ui.quote}<Icon name="arrow" /></a>
+                <a class="btn btn--ink" href={`mailto:${SITE.email}?subject=${encodeURIComponent(c.nav)}`} data-track="click_email"><Icon name="mail" />{ui.emailUs}</a>
+              </div>
+            </div>
+          </div>
+        )}
+        {related && (
+          <section class="ss ss--related" aria-labelledby="rel-h">
+            <div class="wrap">
+              <div class="ss__head"><div><p class="ss__no">{en ? 'Next' : '接着看'}</p><h2 id="rel-h" class="ss__t">{ui.related}</h2></div></div>
+              <ProductRows keys={related} lang={lang} />
+            </div>
+          </section>
+        )}
+      </div>
+      {c.faq && <Faq items={c.faq} lang={lang} tone="paper-2" />}
+    </>
+  )}
+
+  {page.template === 'calculator' && (
+    <>
+      <PageHero page={page} lang={lang} showCta={false} />
+      <div class="specsheet paper">
+        <section class="ss ss--calc" id="calculator">
+          <div class="wrap"><Calculator lang={lang} /></div>
+        </section>
+        <Sections sections={c.sections} lang={lang} product="pp" page={page.key} />
+      </div>
+      {c.faq && <Faq items={c.faq} lang={lang} tone="paper-2" />}
+    </>
+  )}
+
+  {page.template === 'faq' && (
+    <>
+      <PageHero page={page} lang={lang} showCta={false} />
+      <div class="specsheet paper">
+        <section class="ss ss--faqpage">
+          <div class="wrap faqpage">
+            <nav class="faqpage__toc" aria-label={en ? 'FAQ topics' : '问题分类'}>
+              <p class="ss__no">{en ? 'Topics' : '分类'}</p>
+              <ol>{FAQ_GROUPS[lang].map((g, i) => <li><a href={`#faq-${i}`}><span class="num">{String(i + 1).padStart(2, '0')}</span>{g.title}</a></li>)}</ol>
+            </nav>
+            <div class="faqpage__groups">
+              {FAQ_GROUPS[lang].map((g, i) => (
+                <div class="faqpage__g" id={`faq-${i}`}>
+                  <h2 class="ss__t">{g.title}</h2>
+                  <div class="acc" data-acc>
+                    {g.items.map((f) => <details class="acc__i"><summary>{f.q}<i aria-hidden="true"></i></summary><div class="acc__a"><div><p set:html={f.a} /></div></div></details>)}
+                  </div>
+                  {i === 1 && (
+                    <aside class="callout">
+                      <p class="callout__k">{en ? 'Not sure which width?' : '不确定要多宽？'}</p>
+                      <div><p>{en ? 'Send your cage drawing — we’ll specify the belt.' : '发来笼厂图纸，我们按图配带。'} <a class="link" href={`${href(lang, 'contact/')}#quote`}>{ui.quote} <span aria-hidden="true">→</span></a></p></div>
+                    </aside>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
+  )}
+
+  {page.template === 'contact' && (
+    <>
+      <PageHero page={page} lang={lang} showCta={false} />
+      <div class="specsheet paper">
+        <section class="ss ss--contact" id="quote">
+          <div class="wrap contact contact--reach">
+            <div class="contact__head">
+              <p class="ss__no">{ui.directContact}</p>
+              <h2 class="ss__t">{en ? 'Send a photo, or leave your number.' : '发张照片，或者留个电话。'}</h2>
+              <p class="contact__lead">{ui.ctaBody}</p>
+            </div>
+            <Reach lang={lang} tone="paper" formId="lead-contact" />
+            <p class="contact__more">{en ? 'Need other equipment parts, or a complete cage system? Ask us as well.' : '需要其他设备配件或整套笼养系统，也欢迎咨询。'}</p>
+          </div>
+        </section>
+      </div>
+      <section class="shipband" aria-label={en ? 'Export' : '出口'}>
+        <Img k="client-container-rolls" alt={en ? 'Container loaded with wrapped belt rolls' : '装满缠膜带卷的集装箱'} lang={lang} bg grade pos="50% 62%" sizes="(max-width: 700px) 100vw, 100vw" />
+        <div class="shipband__scrim" aria-hidden="true"></div>
+        <div class="wrap shipband__in">
+          <p class="shipband__k">{en ? 'We sell parts in China and export complete equipment.' : '我们做国内配件销售，也做整套设备出口。'}</p>
+          <p class="shipband__b">{en ? 'Headquartered in Tianjin, China, with production in northern China.' : '总部位于天津，在华北设有生产。'}</p>
+        </div>
+      </section>
+      {c.faq && <Faq items={c.faq} lang={lang} tone="paper-2" />}
+    </>
+  )}
+
+  {page.template === 'legal' && (
+    <>
+      <PageHero page={page} lang={lang} showCta={false} />
+      <div class="specsheet paper">
+        {page.key === 'credits' ? <Credits lang={lang} /> : <Sections sections={c.sections} lang={lang} page={page.key} />}
+      </div>
+    </>
+  )}
+</Base>
+)}

@@ -1,0 +1,57 @@
+---
+/** One-tap contact first (owner, 2026-11-23), plus a short optional lead form underneath (boss, 2026-12-05).
+ * WeChat QR · WhatsApp QR · mobile (= WeChat) · email. EN leads with WhatsApp, ZH with WeChat. `tone` follows the section background. */
+import type { Lang } from '../lib/types';
+import { t } from '../lib/i18n';
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import LeadForm from './LeadForm.astro';
+interface Props { lang: Lang; tone?: 'dark' | 'paper'; class?: string; product?: string; formId?: string }
+const { lang, tone = 'dark', product = '', formId = 'lead' } = Astro.props;
+const ui = t(lang);
+const en = lang === 'en';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(en ? 'Enquiry from website' : '官网咨询')}&body=${encodeURIComponent(en ? 'Hello SCS,\n\nPhoto of our cage attached.\n\n' : '您好，\n\n附上我们笼子的照片。\n\n')}`;
+---
+<div class:list={['reachwrap', Astro.props.class]}>
+<div class:list={['reach', `reach--${tone}`, en && 'reach--en']}>
+  <div class="reach__tile reach__tile--wx">
+    <button type="button" class="reach__qr" data-wechat data-track="open_wechat" aria-label={ui.wechatTitle}>
+      <Img k="client-wechat-qr" alt={ui.qrAlt} lang={lang} ratio="1/1" sizes="160px" />
+    </button>
+    <div class="reach__body">
+      <p class="reach__k"><Icon name="wechat" />{ui.wechat}</p>
+      <p class="reach__v">{SITE.wechatId}</p>
+      <p class="reach__h">{ui.wechatBody}</p>
+      <button class="reach__copy" type="button" data-copy={SITE.wechatId}><Icon name="copy" />{ui.copyHint}</button>
+    </div>
+  </div>
+  {SITE.whatsapp && (
+    <div class="reach__tile reach__tile--wx reach__tile--wa">
+      <a class="reach__qr" href={SITE.whatsapp} rel="noopener" data-track="click_whatsapp" aria-label={ui.whatsapp}>
+        <Img k="client-whatsapp-qr" alt={en ? 'WhatsApp QR code for SCS Manure Belt' : '星华兴（SCS）WhatsApp 二维码'} lang={lang} ratio="1/1" sizes="160px" />
+      </a>
+      <div class="reach__body">
+        <p class="reach__k"><Icon name="whatsapp" />{ui.whatsapp}</p>
+        <p class="reach__v reach__v--sm">SCS Manure Belt</p>
+        <p class="reach__h">{en ? 'Scan with your phone, or tap to open a chat.' : '海外客户常用。手机扫码，或点一下直接聊。'}</p>
+        <a class="reach__copy" href={SITE.whatsapp} rel="noopener" data-track="click_whatsapp"><Icon name="arrow" />{en ? 'Open WhatsApp' : '打开 WhatsApp'}</a>
+      </div>
+    </div>
+  )}
+  <a class="reach__tile" href={`tel:${SITE.mobile.tel}`} data-track="click_tel">
+    <p class="reach__k"><Icon name="phone" />{ui.mobileWechat}</p>
+    <p class="reach__v">{en ? SITE.mobile.display : SITE.mobile.displayZh}</p>
+    <p class="reach__h">{ui.mobileHint}</p>
+    <span class="reach__go" aria-hidden="true"><Icon name="arrow" /></span>
+  </a>
+  <a class="reach__tile" href={mail} data-track="click_email">
+    <p class="reach__k"><Icon name="mail" />{ui.email}</p>
+    <p class="reach__v reach__v--sm">{SITE.email}</p>
+    <p class="reach__h">{ui.drawingsBody}</p>
+    <span class="reach__go" aria-hidden="true"><Icon name="arrow" /></span>
+  </a>
+  <p class="reach__office">{ui.tel} <a href={`tel:${SITE.office.tel}`} data-track="click_tel">{en ? SITE.office.display : SITE.office.displayZh}</a></p>
+</div>
+<LeadForm lang={lang} tone={tone} product={product} id={formId} />
+</div>

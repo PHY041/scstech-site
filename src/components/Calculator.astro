@@ -1,0 +1,49 @@
+---
+/** Belt quantity estimator (CONTENT §14 / FACTS B16): m² ≈ width × (row length × 2 + allowance) × tiers × rows.
+ * Logic lives in src/scripts/calculator.ts (data-calc / data-out / data-send). */
+import type { Lang } from '../lib/types';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; headless?: boolean }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const F = [
+  { id: 'width_mm', en: 'Belt width', zh: '带宽', unit: 'mm', unitZh: '毫米', v: 1200, min: 100, max: 3000, step: 'any' },
+  { id: 'row_len_m', en: 'Row length', zh: '列长', unit: 'm', unitZh: '米', v: 100, min: 1, max: 300, step: 'any' },
+  { id: 'tiers', en: 'Tiers', zh: '层数', unit: '', unitZh: '', v: 8, min: 1, max: 12, step: '1' },
+  { id: 'rows', en: 'Rows (belts per tier)', zh: '列数（每层几条带）', unit: '', unitZh: '', v: 5, min: 1, max: 50, step: '1' },
+  { id: 'allowance_m', en: 'Roller wrap & take-up allowance per belt', zh: '每条带两端绕辊和张紧余量', unit: 'm', unitZh: '米', v: 4, min: 0, max: 20, step: 'any', hint: en ? 'Example value — use the figure from your cage drawing.' : '示例值，以笼厂图纸为准。', wide: true },
+  { id: 'thickness_mm', en: 'PP thickness, for weight estimate', zh: 'PP 厚度（估重量用，可选）', unit: 'mm', unitZh: '毫米', v: 1.0, min: 0.5, max: 3, step: 'any', wide: true },
+];
+const O: [string, string, string][] = en
+  ? [['belt_len', 'Length per belt', 'm'], ['belt_area', 'Area per belt', 'm²'], ['belts', 'Number of belts', ''], ['total_len', 'Total linear metres', 'm'], ['weight', 'Estimated PP weight (raw material)', 'kg']]
+  : [['belt_len', '每条带长度', '米'], ['belt_area', '每条带面积', '㎡'], ['belts', '带子条数', '条'], ['total_len', '总延长米', '米'], ['weight', 'PP 估算重量（原料）', '千克']];
+---
+<form class="calc" data-calc data-lang={lang} novalidate aria-label={en ? 'Belt quantity estimator' : '清粪带用量估算'}>
+  <div class="calc__in">
+    <p class="calc__formula">{en ? 'Quantity (m²) ≈ belt width × (row length × 2 + roller allowance) × tiers × rows' : '用量（㎡）≈ 带宽 ×（列长 × 2 ＋ 两端绕辊余量）× 层数 × 列数'}</p>
+    <div class="calc__grid">
+      {F.map((f) => (
+        <div class:list={['field', 'calc__f', f.wide && 'calc__f--wide']}>
+          <label for={`c-${f.id}`}>{en ? f.en : f.zh}</label>
+          <span class="calc__inp">
+            <input id={`c-${f.id}`} name={f.id} type="number" inputmode="decimal" value={f.v} min={f.min} max={f.max} step={f.step} required aria-describedby={`c-${f.id}-r`} />
+            {(en ? f.unit : f.unitZh) && <em>{en ? f.unit : f.unitZh}</em>}
+          </span>
+          <span class="hint" id={`c-${f.id}-r`}>{f.hint ? <><b class="calc__ex">{f.hint}</b> </> : ''}{f.min}–{f.max}</span>
+          <span class="err">{en ? `Enter a value between ${f.min} and ${f.max}.` : `请输入 ${f.min}–${f.max} 之间的数。`}</span>
+        </div>
+      ))}
+    </div>
+    <p class="calc__why">{en ? '×2 because a closed loop runs the row twice — the carrying run and the return run.' : '乘 2 是因为闭环带上段承粪、回程空返，各走一个列长。'}</p>
+  </div>
+  <div class="calc__out" aria-live="polite">
+    <p class="calc__k">{en ? 'Total quantity' : '总用量'}</p>
+    <p class="calc__big"><output data-out="total_area">—</output><span>{en ? 'm²' : '㎡'}</span></p>
+    <dl class="calc__dl">
+      {O.map(([k, label, unit]) => <div><dt>{label}</dt><dd><output data-out={k}>—</output> {unit}</dd></div>)}
+    </dl>
+    <p class="calc__note">{en ? 'This is an estimate for budgeting. Cut lengths are set from your cage drawing and roller positions — we confirm them on the quotation.' : '这是做预算用的估算。下料长度按笼厂图纸和辊子位置定，以报价单确认为准。'}</p>
+    <a class="btn btn--signal" href={en ? '/contact/?product=pp#quote' : '/zh/contact/?product=pp#quote'} data-send data-track="calc_send">{en ? 'Send these numbers for a quote' : '把这组数发来询价'}<Icon name="arrow" /></a>
+  </div>
+</form>
+<p class="calc__eg">{en ? 'Worked example (hypothetical numbers): 1.2 m × (100 × 2 + 4) = 244.8 m² per belt; 8 × 5 = 40 belts; 9,792 m² ≈ 9,800 m², 8,160 linear metres.' : '例（假设数字）：1.2 ×（100 × 2 ＋ 4）＝ 244.8 ㎡/条；8 × 5 ＝ 40 条；9,792 ㎡，约 9,800 ㎡，8,160 延长米。'}</p>

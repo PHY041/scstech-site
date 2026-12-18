@@ -1,0 +1,49 @@
+---
+import type { Lang } from '../lib/types';
+import Base from '../layouts/Base.astro';
+import Hero from './home/Hero.astro';
+import Lines from './home/Lines.astro';
+import How from './home/How.astro';
+import Tiers from './home/Tiers.astro';
+import Why from './home/Why.astro';
+import Film from './home/Film.astro';
+import Shop from './home/Shop.astro';
+import Process from './home/Process.astro';
+import Quote from './home/Quote.astro';
+import Vid from './Vid.astro';
+import Eyebrow from './Eyebrow.astro';
+import Faq from './Faq.astro';
+import { home } from '../data/pages/home';
+import { HOME } from '../data/pages/homeBlocks';
+import { href } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = home[lang];
+const H = HOME[lang];
+---
+<Base page={home} lang={lang} overHero cta={false} preload="ai-i2v-belt-roller-orange">
+  <Hero lang={lang} />
+
+  <section class="sec stmt" aria-labelledby="stmt-h">
+    <div class="wrap stmt__grid">
+      <div class="stmt__copy">
+        <Eyebrow text={H.statement.eyebrow} />
+        <h2 id="stmt-h" class="stmt__t" data-words>{H.statement.text}</h2>
+        <p class="stmt__aside">{H.statement.aside}</p>
+      </div>
+      <Vid k="ai-loop-belt-macro" alt={H.statement.caption} lang={lang} ratio="4/5" sizes="(min-width: 900px) 34vw, 100vw" caption={H.statement.caption} class="framed stmt__fig" />
+    </div>
+  </section>
+
+  <Lines lang={lang} />
+  <How lang={lang} />
+  <Tiers lang={lang} />
+  <Why lang={lang} />
+  <Film lang={lang} />
+  <Shop lang={lang} />
+  <Process lang={lang} />
+
+
+  {c.faq && <Faq items={c.faq} lang={lang} eyebrow={H.faq.eyebrow} title={H.faq.h2} more={href(lang, 'faq/')} tone="paper" />}
+  <Quote lang={lang} />
+</Base>

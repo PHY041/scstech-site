@@ -1,0 +1,14 @@
+---
+/** Official SCS 星华兴 mark (red S, script CS, 星华兴). `tone="dark"` = on graphite (light ink), `"light"` = on paper. */
+import type { Lang } from '../lib/types';
+interface Props { lang: Lang; href: string; tone?: 'dark' | 'light' }
+const { lang, href, tone = 'dark' } = Astro.props;
+const file = tone === 'dark' ? '/brand/scs-logo-light' : '/brand/scs-logo';
+---
+<a class="logo" href={href}>
+  <picture>
+    <source srcset={`${file}.webp`} type="image/webp" />
+    <img class="logo__img" src={`${file}.png`} width="480" height="254" alt={lang === 'en' ? 'SCS 星华兴, home' : '星华兴（SCS）首页'} decoding="async" />
+  </picture>
+  <span class="logo__sub" aria-hidden="true">{lang === 'en' ? <>SCS Technology<br />Tianjin, China</> : <>星华兴科技<br />天津</>}</span>
+</a>

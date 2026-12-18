@@ -1,0 +1,582 @@
+{
+ "ai-belt-conveyor-hall-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ],
+  "tag": true
+ },
+ "ai-belt-loop-studio-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ },
+ "ai-belt-macro-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ },
+ "ai-belt-macro-4x5": {
+  "type": "img",
+  "kind": "ai",
+  "w": 1280,
+  "h": 1589,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "ai-belt-roller-4x5": {
+  "type": "img",
+  "kind": "ai",
+  "w": 1280,
+  "h": 1589,
+  "widths": [
+   640,
+   1280
+  ],
+  "tag": true
+ },
+ "ai-belt-texture-top-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ },
+ "ai-calipers-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ],
+  "tag": true
+ },
+ "ai-egg-belt-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ],
+  "tag": true
+ },
+ "ai-egg-belt-4x5": {
+  "type": "img",
+  "kind": "ai",
+  "w": 1280,
+  "h": 1589,
+  "widths": [
+   640,
+   1280
+  ],
+  "tag": true
+ },
+ "ai-egg-macro-4x5": {
+  "type": "img",
+  "kind": "ai",
+  "w": 1280,
+  "h": 1589,
+  "widths": [
+   640,
+   1280
+  ],
+  "tag": true
+ },
+ "ai-i2v-belt-roller-orange": {
+  "type": "video",
+  "kind": "ai",
+  "w": 1280,
+  "h": 720,
+  "sizes": [
+   1280
+  ],
+  "poster": "ai-i2v-belt-roller-orange-poster",
+  "widths": [
+   640,
+   1280
+  ],
+  "tag": true
+ },
+ "ai-i2v-weld-seam": {
+  "type": "video",
+  "kind": "ai",
+  "w": 1280,
+  "h": 720,
+  "sizes": [
+   1280
+  ],
+  "poster": "ai-i2v-weld-seam-poster",
+  "widths": [
+   640,
+   1280
+  ],
+  "tag": true
+ },
+ "ai-lateral-belt-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ],
+  "tag": true
+ },
+ "ai-layer-aisle-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ],
+  "tag": true
+ },
+ "ai-layer-aisle-4x5": {
+  "type": "img",
+  "kind": "ai",
+  "w": 1280,
+  "h": 1589,
+  "widths": [
+   640,
+   1280
+  ],
+  "tag": true
+ },
+ "ai-loop-belt-macro": {
+  "type": "video",
+  "kind": "ai",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280
+  ],
+  "poster": "ai-loop-belt-macro-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "ai-loop-belt-roller": {
+  "type": "video",
+  "kind": "ai",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280,
+   1920
+  ],
+  "poster": "ai-loop-belt-roller-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "tag": true
+ },
+ "ai-loop-belt-roller-dark": {
+  "type": "video",
+  "kind": "ai",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280,
+   1920
+  ],
+  "poster": "ai-loop-belt-roller-dark-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "tag": true
+ },
+ "ai-loop-belt-run": {
+  "type": "video",
+  "kind": "ai",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280,
+   1920
+  ],
+  "poster": "ai-loop-belt-run-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "tag": true
+ },
+ "ai-loop-egg-glide": {
+  "type": "video",
+  "kind": "ai",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280,
+   1920
+  ],
+  "poster": "ai-loop-egg-glide-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "ai-roll-edge-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ },
+ "ai-roll-edge-4x5": {
+  "type": "img",
+  "kind": "ai",
+  "w": 1280,
+  "h": 1589,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "ai-weld-seam-16x9": {
+  "type": "img",
+  "kind": "ai",
+  "w": 2048,
+  "h": 1143,
+  "widths": [
+   640,
+   1280,
+   2048
+  ],
+  "tag": true
+ },
+ "ai-weld-seam-4x5": {
+  "type": "img",
+  "kind": "ai",
+  "w": 1280,
+  "h": 1589,
+  "widths": [
+   640,
+   1280
+  ],
+  "tag": true
+ },
+ "broiler-house-wide": {
+  "type": "video",
+  "kind": "stock",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280,
+   1920
+  ],
+  "poster": "broiler-house-wide-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "client-container-rolls": {
+  "type": "img",
+  "kind": "client",
+  "w": 3024,
+  "h": 4032,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ },
+ "client-egg-belt-mesh": {
+  "type": "img",
+  "kind": "client",
+  "w": 1645,
+  "h": 1864,
+  "widths": [
+   640,
+   1280,
+   1645
+  ]
+ },
+ "client-egg-belt-woven": {
+  "type": "img",
+  "kind": "client",
+  "w": 1645,
+  "h": 1842,
+  "widths": [
+   640,
+   1280,
+   1645
+  ]
+ },
+ "client-pp-in-cages": {
+  "type": "img",
+  "kind": "client",
+  "w": 1279,
+  "h": 1706,
+  "widths": [
+   640,
+   1279
+  ]
+ },
+ "client-pp-roll-close": {
+  "type": "img",
+  "kind": "client",
+  "w": 1706,
+  "h": 1279,
+  "widths": [
+   640,
+   1280,
+   1706
+  ]
+ },
+ "client-pp-roll-shaft": {
+  "type": "img",
+  "kind": "client",
+  "w": 1706,
+  "h": 1279,
+  "widths": [
+   640,
+   1280,
+   1706
+  ]
+ },
+ "client-pp-row-ends": {
+  "type": "img",
+  "kind": "client",
+  "w": 866,
+  "h": 1294,
+  "widths": [
+   640,
+   866
+  ]
+ },
+ "client-pp-winding": {
+  "type": "img",
+  "kind": "client",
+  "w": 1706,
+  "h": 1279,
+  "widths": [
+   640,
+   1280,
+   1706
+  ]
+ },
+ "client-pvc-detail": {
+  "type": "img",
+  "kind": "client",
+  "w": 1101,
+  "h": 802,
+  "widths": [
+   640,
+   1101
+  ]
+ },
+ "client-pvc-roll": {
+  "type": "img",
+  "kind": "client",
+  "w": 1280,
+  "h": 1707,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "client-rubber-coil": {
+  "type": "img",
+  "kind": "client",
+  "w": 1706,
+  "h": 1279,
+  "widths": [
+   640,
+   1280,
+   1706
+  ]
+ },
+ "client-rubber-detail": {
+  "type": "img",
+  "kind": "client",
+  "w": 1024,
+  "h": 767,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "client-site-install": {
+  "type": "img",
+  "kind": "client",
+  "w": 1279,
+  "h": 1510,
+  "widths": [
+   640,
+   1279
+  ]
+ },
+ "client-truck-rolls": {
+  "type": "img",
+  "kind": "client",
+  "w": 4032,
+  "h": 3024,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ },
+ "client-wechat-qr": {
+  "type": "img",
+  "kind": "client",
+  "w": 675,
+  "h": 675,
+  "widths": [
+   480,
+   675
+  ]
+ },
+ "client-welder-bench": {
+  "type": "img",
+  "kind": "client",
+  "w": 4096,
+  "h": 3072,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ },
+ "client-welder-unit": {
+  "type": "img",
+  "kind": "client",
+  "w": 1297,
+  "h": 1049,
+  "widths": [
+   640,
+   1280,
+   1297
+  ]
+ },
+ "client-whatsapp-qr": {
+  "type": "img",
+  "kind": "client",
+  "w": 675,
+  "h": 675,
+  "widths": [
+   480,
+   675
+  ]
+ },
+ "conveyor-rollers": {
+  "type": "video",
+  "kind": "stock",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280,
+   1920
+  ],
+  "poster": "conveyor-rollers-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "egg-belt-rolling-eggs": {
+  "type": "video",
+  "kind": "stock",
+  "w": 1280,
+  "h": 720,
+  "sizes": [
+   1280
+  ],
+  "poster": "egg-belt-rolling-eggs-poster",
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "layer-cage-aisle-hens": {
+  "type": "video",
+  "kind": "stock",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   1280,
+   1920
+  ],
+  "poster": "layer-cage-aisle-hens-poster",
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "poultry-house-modern-wide": {
+  "type": "video",
+  "kind": "stock",
+  "w": 1280,
+  "h": 720,
+  "sizes": [
+   1280
+  ],
+  "poster": "poultry-house-modern-wide-poster",
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "stock-incline-conveyor": {
+  "type": "img",
+  "kind": "stock",
+  "w": 3840,
+  "h": 2560,
+  "widths": [
+   640,
+   1280,
+   2048
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+---
+/**
+ * Side elevation of a stacked layer-cage row (prototype B's drawing, redrawn as hairlines):
+ * a longitudinal belt under every tier, the lateral belt at the row end, the inclined belt out of the house.
+ * hi = which section is highlighted ('1' | '2' | '3' | 'all'); scripts switch it via data-hi.
+ * Manure dots travel the flow paths with SMIL (src/scripts/media.ts pauses them off-screen / reduced motion).
+ */
+import type { Lang } from '../lib/types';
+interface Props { lang: Lang; hi?: string; tone?: 'dark' | 'paper'; uid?: string; caption?: boolean; class?: string }
+const { lang, hi = 'all', tone = 'dark', uid = 'dg', caption = true } = Astro.props;
+const en = lang === 'en';
+const L = en
+  ? { t: 'Manure line in a stacked layer house', d: 'Side elevation: every cage tier has its own longitudinal belt; all tiers drop onto one lateral belt at the row end; an inclined belt carries manure out of the house.', c1: '01  Longitudinal — one belt per tier', c2: '02  Lateral — collects every tier', c3a: '03  Inclined', c3b: 'out of the house', tiers: 'TIERS — 4 TO 12 IN STACKED HOUSES', row: 'ROW LENGTH', cap: 'Side elevation, not to scale. Tier range per China MARA 2023 technical guidance.' }
+  : { t: '层叠蛋鸡舍清粪线', d: '侧视示意：每层笼底一条纵向带，各层的粪落到尾端的一条横向带上，再由斜向带送出鸡舍。', c1: '01 纵向带——每层一条', c2: '02 横向带——接各层的粪', c3a: '03 斜向带', c3b: '送出鸡舍', tiers: '层数：层叠笼 4–12 层', row: '列长', cap: '侧视示意，不按比例。层数范围依据农业农村部 2023 年技术指导意见。' };
+const tiers = [70, 180, 290, 400];
+const bars = [237.5, 325, 412.5, 587.5, 675, 762.5];
+const flows = [
+  'M160 147 H862 Q874 147 878 170 L908 556 L962 556 L1160 389',
+  'M160 257 H862 Q874 257 878 280 L912 556 L962 556 L1160 389',
+  'M160 367 H862 Q874 367 878 390 L916 556 L962 556 L1160 389',
+  'M160 477 H862 Q874 477 878 500 L920 556 L962 556 L1160 389',
+];
+const DUR = 7.5;
+const PER = 5;
+---
+<figure class:list={['dgfig', `dgfig--${tone}`, Astro.props.class]}>
+  <svg class="dg" data-dg data-hi={hi} viewBox="0 0 1200 620" role="img" aria-labelledby={`${uid}-t ${uid}-d`}>
+    <title id={`${uid}-t`}>{L.t}</title>
+    <desc id={`${uid}-d`}>{L.d}</desc>
+    <defs>
+      <pattern id={`${uid}-hatch`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V9" class="dg__hatch" /></pattern>
+      {flows.map((d, i) => <path id={`${uid}-f${i + 1}`} d={d} fill="none" />)}
+    </defs>
+    <g class="dg__frame">
+      <path d="M40 548 H1160 M60 40 H1040 M1040 40 V548 M150 54 V548 M500 54 V548 M850 54 V548" />
+      <path class="dg__thin" d="M874 548 V584 H972 V548" />
+    </g>
+    <rect x="1040" y="40" width="12" height="508" fill={`url(#${uid}-hatch)`} class="dg__wall" />
+    <g class="dg__cages">
+      {tiers.map((y) => <path d={`M150 ${y} h700 v66 h-700z`} />)}
+      <path class="dg__thin" d={tiers.map((y) => bars.map((x) => `M${x} ${y} v66`).join(' ')).join(' ')} />
+    </g>
+    <g class="seg seg--1">
+      {tiers.map((y) => (
+        <g>
+          <path class="dg__belt" d={`M140 ${y + 80} H862 M140 ${y + 90} H862`} />
+          <circle cx="140" cy={y + 85} r="5.5" /><circle cx="862" cy={y + 85} r="6.5" />
+        </g>
+      ))}
+    </g>
+    <g class="seg seg--2">
+      <path class="dg__belt" d="M886 562 H960 M886 570 H960" />
+      <circle cx="923" cy="566" r="11" />
+      <path class="dg__x" d="M915 558 l16 16 M931 558 l-16 16" />
+    </g>
+    <g class="seg seg--3">
+      <path class="dg__belt" d="M962 560 L1160 392 M968 568 L1166 400" />
+      <circle cx="965" cy="564" r="6.5" /><circle cx="1163" cy="396" r="6.5" />
+    </g>
+    <g class="dg__dots" aria-hidden="true">
+      {flows.map((_, i) => Array.from({ length: PER }, (_, j) => (
+        <circle r="5" class="dg__dot">
+          <animateMotion dur={`${DUR}s`} begin={`${-((j / PER) * DUR + i * 0.6).toFixed(2)}s`} repeatCount="indefinite" rotate="0">
+            <mpath href={`#${uid}-f${i + 1}`} />
+          </animateMotion>
+        </circle>
+      )))}
+    </g>
+    <g class="dg__calls">
+      <g class="call call--1"><path d="M500 150 V112 H540" /><text x="548" y="118">{L.c1}</text></g>
+      <g class="call call--2"><path d="M923 584 V604 H860" /><text x="852" y="610" text-anchor="end">{L.c2}</text></g>
+      <g class="call call--3"><path d="M1100 432 V340 H1062" /><text x="1060" y="300">{L.c3a}</text><text x="1060" y="324">{L.c3b}</text></g>
+      <g class="dimv"><path d="M100 70 V466 M90 70 H110 M90 466 H110" /><text x="86" y="268" transform="rotate(-90 86 268)" text-anchor="middle">{L.tiers}</text></g>
+      <g class="dimh"><path d="M150 26 H850 M150 16 V36 M850 16 V36" /><text x="500" y="16" text-anchor="middle">{L.row}</text></g>
+    </g>
+    <g class="dg__marks" aria-hidden="true">
+      <g class="mk mk--1"><circle cx="500" cy="122" r="26" /><text x="500" y="123">1</text></g>
+      <g class="mk mk--2"><circle cx="830" cy="596" r="26" /><text x="830" y="597">2</text></g>
+      <g class="mk mk--3"><circle cx="1110" cy="330" r="26" /><text x="1110" y="331">3</text></g>
+    </g>
+  </svg>
+  {caption && <figcaption>{L.cap}</figcaption>}
+</figure>

@@ -1,0 +1,63 @@
+---
+/** Product lines: rows on the left (number, title, material dots, 3-row spec, "Tell us", links),
+ * one sticky 4:5 frame on the right that wipes to the row in view (desktop). Phones: photo inside each row. */
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { href } from '../../lib/i18n';
+import { emph } from '../../lib/emph';
+import Img from '../Img.astro';
+import Eyebrow from '../Eyebrow.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const H = HOME[lang];
+const L = H.lines;
+---
+<section class="sec lines" id="products" aria-labelledby="lines-h">
+  <div class="wrap lines__head">
+    <div>
+      <Eyebrow text={L.eyebrow} />
+      <h2 id="lines-h" class="h2" set:html={emph(L.h2, lang)} />
+    </div>
+    <div class="lines__intro">
+      <p>{L.intro}</p>
+      <a class="link" href={href(lang, 'products/')}>{L.all} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="wrap lines__grid">
+    <ol class="lines__list">
+      {H.linesData.map((x, i) => (
+        <li class="line" data-line={i}>
+          <div class="line__top">
+            <span class="line__n num">{String(i + 1).padStart(2, '0')}</span>
+            {x.mats && <ul class="mats" aria-label={lang === 'en' ? 'Materials' : '材质'}>{x.mats.map(([m, label]) => <li><i class:list={['dot', `dot--${m}`]} aria-hidden="true"></i>{label}</li>)}</ul>}
+          </div>
+          <h3 class="line__t"><a href={href(lang, x.path)}>{x.title}</a></h3>
+          <Img k={x.img} alt={x.alt} lang={lang} ratio="4/5" grade sizes="100vw" class="line__media" />
+          <p class="line__d">{x.desc}</p>
+          {x.tags && <ul class="tags">{x.tags.map((tg) => <li>{tg}</li>)}</ul>}
+          <dl class="mini">{x.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p class="line__ask"><span>{L.tell}</span>{x.ask}</p>
+          {x.thumbs && (
+            <div class="line__thumbs">
+              {x.thumbs.map((th) => <Img k={th.img} alt={th.alt} caption={th.cap} lang={lang} ratio="4/3" grade sizes="(min-width: 1024px) 14vw, 40vw" />)}
+            </div>
+          )}
+          <p class="line__links">
+            <a class="link" href={href(lang, x.path)}>{x.link} <span aria-hidden="true">→</span></a>
+            <a class="line__q" href={`${href(lang, 'contact/')}?product=${x.product}#quote`}>{L.quote}<span class="sr-only">: {x.title}</span></a>
+          </p>
+        </li>
+      ))}
+    </ol>
+    <div class="lines__stage" aria-hidden="true">
+      <div class="stage" data-stage>
+        {H.linesData.map((x, i) => (
+          <div class:list={['stage__img', i === 0 && 'is-on']} data-stage-img={i}>
+            <Img k={x.img} alt="" lang={lang} ratio="4/5" grade sizes="(min-width: 1024px) 40vw, 1px" />
+          </div>
+        ))}
+        <span class="stage__count num"><b data-stage-n>01</b> / {String(H.linesData.length).padStart(2, '0')}</span>
+      </div>
+    </div>
+  </div>
+</section>

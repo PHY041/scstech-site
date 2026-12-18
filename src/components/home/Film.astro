@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { href, t } from '../../lib/i18n';
+import Vid from '../Vid.astro';
+import Eyebrow from '../Eyebrow.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const F = HOME[lang].film;
+const ui = t(lang);
+---
+<section class="sec film" aria-labelledby="film-h">
+  <div class="wrap film__in">
+    <div class="film__head">
+      <Eyebrow text={F.eyebrow} />
+      <h2 id="film-h" class="film__line">{F.l1} <span>{F.l2}</span></h2>
+      <a class="link" href={href(lang, 'products/egg-belts/')}>{F.link} <span aria-hidden="true">→</span></a>
+    </div>
+    <Vid k="ai-loop-egg-glide" alt={F.cap} lang={lang} ratio="16/9" sizes="(min-width: 1280px) 1280px, 100vw" caption={F.cap} fig={`${ui.fig} 07`} class="framed film__card" />
+  </div>
+</section>

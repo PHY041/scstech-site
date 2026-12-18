@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import Eyebrow from '../Eyebrow.astro';
+import Strip from '../Strip.astro';
+import ExpoCards from '../ExpoCards.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const S = HOME[lang].shop;
+---
+<section class="sec shop" id="workshop" aria-labelledby="shop-h">
+  <div class="wrap shop__head">
+    <div>
+      <Eyebrow text={S.eyebrow} />
+      <h2 id="shop-h" class="h2">{S.h2a} <span class="dim">{S.h2b}</span></h2>
+    </div>
+    <p class="shop__intro">{S.intro}</p>
+  </div>
+  <Strip lang={lang} tone="dark" />
+  <div class="wrap shop__facts">
+    <div class="fact"><p class="fact__k">{S.base}</p><p class="fact__v">{S.baseV}</p></div>
+    <div class="fact fact--wide"><p class="fact__k">{S.shows}</p><ExpoCards lang={lang} tone="dark" /></div>
+  </div>
+</section>

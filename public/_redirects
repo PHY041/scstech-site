@@ -1,0 +1,11 @@
+/cn /zh/ 301
+/cn/* /zh/ 301
+/index.jsp / 301
+/col.jsp / 301
+/nd.jsp / 301
+/nr.jsp / 301
+/pd.jsp /products/ 301
+/pr.jsp /products/ 301
+/pgr.jsp /products/ 301
+/h-pd.jsp /products/ 301
+/h-pr.jsp /products/ 301

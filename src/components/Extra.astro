@@ -1,0 +1,72 @@
+---
+import type { Lang } from '../lib/types';
+import type { ExtraBlock } from '../data/extras';
+import { t } from '../lib/i18n';
+import Img from './Img.astro';
+import Vid from './Vid.astro';
+import BeltDiagram from './BeltDiagram.astro';
+import Strip from './Strip.astro';
+interface Props { e: ExtraBlock; figs: number[]; lang: Lang }
+const { e, figs, lang } = Astro.props;
+const ui = t(lang);
+const fig = (i: number) => `${ui.fig} ${figs[i]}`;
+---
+{e.type === 'video' && e.bleed && (
+  <section class="ss ss--reel" aria-label={e.eyebrow?.[lang]}>
+    <Vid k={e.k} alt={e.caption[lang]} lang={lang} ratio={e.ratio ?? '21/9'} sizes="100vw" caption={e.caption[lang]} fig={fig(0)} class="reel__vid" />
+    {(e.eyebrow || e.title) && (
+      <div class="wrap reel__copy">
+        {e.eyebrow && <p class="ss__no">{e.eyebrow[lang]}</p>}
+        {e.title && <h2 class="reel__t">{e.title[lang]}</h2>}
+      </div>
+    )}
+  </section>
+)}
+{e.type === 'video' && !e.bleed && (
+  <section class="ss ss--media">
+    <div class="wrap">
+      {(e.eyebrow || e.title) && <div class="ss__head"><div>{e.eyebrow && <p class="ss__no">{e.eyebrow[lang]}</p>}{e.title && <h2 class="ss__t">{e.title[lang]}</h2>}</div></div>}
+      <Vid k={e.k} alt={e.caption[lang]} lang={lang} ratio={e.ratio ?? '16/9'} sizes="(min-width: 1280px) 1280px, 100vw" caption={e.caption[lang]} fig={fig(0)} class="framed" />
+    </div>
+  </section>
+)}
+{e.type === 'figs' && e.items.length === 1 && (
+  <section class="ss ss--figs ss--figone">
+    <div class="wrap ss__grid">
+      <div class="ss__copy">
+        {e.eyebrow && <p class="ss__no">{e.eyebrow[lang]}</p>}
+        {e.title && <h2 class="ss__t">{e.title[lang]}</h2>}
+        {e.body && <p class="ss__intro">{e.body[lang]}</p>}
+      </div>
+      <Img k={e.items[0].k} alt={e.items[0].alt[lang]} caption={e.items[0].caption[lang]} fig={fig(0)} lang={lang} ratio={e.items[0].ratio ?? '4/5'} sizes="(min-width: 960px) 50vw, 100vw" class="ss__fig" />
+    </div>
+  </section>
+)}
+{e.type === 'figs' && e.items.length > 1 && (
+  <section class="ss ss--figs">
+    <div class="wrap">
+      {(e.eyebrow || e.title) && <div class="ss__head"><div>{e.eyebrow && <p class="ss__no">{e.eyebrow[lang]}</p>}{e.title && <h2 class="ss__t">{e.title[lang]}</h2>}</div></div>}
+      <div class:list={['figrow', `figrow--${e.items.length}`]}>
+        {e.items.map((it, i) => <Img k={it.k} alt={it.alt[lang]} caption={it.caption[lang]} fig={fig(i)} lang={lang} ratio={it.ratio ?? '4/5'} sizes={e.items.length === 1 ? '(min-width: 1024px) 70vw, 100vw' : '(min-width: 1024px) 45vw, 100vw'} />)}
+      </div>
+    </div>
+  </section>
+)}
+{e.type === 'diagram' && (
+  <section class="ss ss--diagram">
+    <div class="wrap ss__grid">
+      <div class="ss__copy">
+        <p class="ss__no">{e.eyebrow[lang]}</p>
+        <h2 class="ss__t">{e.title[lang]}</h2>
+        <p class="ss__intro">{e.body[lang]}</p>
+      </div>
+      <BeltDiagram lang={lang} tone="paper" hi={e.hi} uid={`dgx${e.after}`} class="ss__dg" />
+    </div>
+  </section>
+)}
+{e.type === 'strip' && (
+  <section class="ss ss--strip">
+    <div class="wrap"><div class="ss__head"><div><p class="ss__no">{e.eyebrow[lang]}</p><h2 class="ss__t">{e.title[lang]}</h2></div></div></div>
+    <Strip lang={lang} tone="paper" />
+  </section>
+)}

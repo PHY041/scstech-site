@@ -1,0 +1,108 @@
+---
+import type { Lang } from '../lib/types';
+import { PRODUCT_OPTIONS, href } from '../lib/i18n';
+import { SITE, FORM } from '../config/site';
+interface Props { lang: Lang; variant?: 'full' | 'compact'; product?: string; id?: string; pageTitle?: string; tone?: 'dark' | 'paper' }
+const { lang, variant = 'full', product = '', id = 'quote-form', pageTitle = '', tone = 'dark' } = Astro.props;
+const en = lang === 'en';
+const L = en
+  ? { name: 'Your name', company: 'Company / farm', country: 'Country / region', email: 'Email', phone: 'Phone / WeChat / WhatsApp', phoneHint: 'Include country code. We often reply on WeChat or by phone.', product: 'Product', productHint: 'Choose one or more.', cage: 'Cage type / model', tiers: 'Number of tiers', rowLen: 'Row length (m)', rows: 'Number of rows', width: 'Belt width (mm), if known', message: 'Anything else', messageHint: 'Delivery port, timing, winter temperatures.', drawing: `Have a cage drawing or site photos? Email them to <a href="mailto:${SITE.email}">${SITE.email}</a> or send them on WeChat.`, consent: 'I agree that SCS may contact me about this request.', privacy: 'Privacy note', submit: 'Send enquiry', sending: 'Sending…', contact: 'Email or phone / WeChat', contactHint: 'So we can reply.', req: 'required', okTitle: 'Thank you.', ok: 'Thank you — we’ve received your enquiry and will get back to you.', again: 'Send another enquiry', emailHint: 'Email or phone — at least one.', errTitle: 'Your enquiry could not be sent.', err: 'Please try again, or send it by e-mail — we’ve prepared the message for you:', errBtn: 'Open e-mail with my enquiry', summary: 'Please check these fields:', optional: 'optional' }
+  : { name: '姓名', company: '公司或养殖场', country: '国家或地区', email: '邮箱', phone: '电话 / 微信', phoneHint: '海外号码请加国家区号。', product: '产品', productHint: '可多选。', cage: '笼型或型号', tiers: '层数', rowLen: '列长（米）', rows: '列数', width: '带宽（毫米），知道就填', message: '其他', messageHint: '到货港口、进鸡时间、冬季最低气温。', drawing: `有笼厂图纸或现场照片？请发邮件到 <a href="mailto:${SITE.email}">${SITE.email}</a>，或微信发给我们。`, consent: '我同意星华兴（SCS）就本次询价与我联系。', privacy: '隐私说明', submit: '提交询价', sending: '提交中…', contact: '邮箱或电话 / 微信', contactHint: '方便我们回复您。', req: '必填', okTitle: '已收到。', ok: '已收到，我们会尽快回复。', again: '再发一条询价', emailHint: '邮箱和电话至少填一个。', errTitle: '没有提交成功。', err: '请再试一次，或改用邮件发送——邮件内容已帮您填好：', errBtn: '用邮件发送这条询价', summary: '请检查以下内容：', optional: '选填' };
+const full = variant === 'full';
+const uid = id;
+---
+<form class:list={['form', `form--${tone}`, `form--${variant}`]} id={uid} novalidate data-quote-form data-variant={variant} data-endpoint={FORM.endpoint} data-min-seconds={FORM.minSeconds} data-email={SITE.email} data-lang={lang} aria-describedby={`${uid}-req`}>
+  <p class="form__req" id={`${uid}-req`}><span aria-hidden="true" class="req">*</span> = {L.req}</p>
+  <div class="form__summary" tabindex="-1" role="alert" data-summary><span>{L.summary}</span><ul></ul></div>
+
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for={`${uid}-name`}>{L.name}<span class="req" aria-hidden="true">*</span></label>
+      <input id={`${uid}-name`} name="name" type="text" autocomplete="name" required aria-describedby={`${uid}-name-err`} />
+      <span class="err" id={`${uid}-name-err`} data-err></span>
+    </div>
+    {full ? (
+      <div class="field">
+        <label for={`${uid}-company`}>{L.company} <span class="opt">({L.optional})</span></label>
+        <input id={`${uid}-company`} name="company" type="text" autocomplete="organization" />
+      </div>
+    ) : (
+      <div class="field">
+        <label for={`${uid}-contact`}>{L.contact}<span class="req" aria-hidden="true">*</span></label>
+        <input id={`${uid}-contact`} name="contact" type="text" autocomplete="email" required aria-describedby={`${uid}-contact-hint ${uid}-contact-err`} data-contact />
+        <span class="hint" id={`${uid}-contact-hint`}>{L.contactHint}</span>
+        <span class="err" id={`${uid}-contact-err`} data-err></span>
+      </div>
+    )}
+  </div>
+
+  {full && (
+    <>
+      <div class="form__row form__row--3">
+        <div class="field">
+          <label for={`${uid}-country`}>{L.country}<span class="req" aria-hidden="true">*</span></label>
+          <input id={`${uid}-country`} name="country" type="text" autocomplete="country-name" list={`${uid}-countries`} required aria-describedby={`${uid}-country-err`} data-country value={en ? '' : '中国'} />
+          <datalist id={`${uid}-countries`} data-countries></datalist>
+          <span class="err" id={`${uid}-country-err`} data-err></span>
+        </div>
+        <div class="field">
+          <label for={`${uid}-email`}>{L.email}</label>
+          <input id={`${uid}-email`} name="email" type="email" autocomplete="email" inputmode="email" aria-describedby={`${uid}-email-hint ${uid}-email-err`} data-email-field />
+          <span class="hint" id={`${uid}-email-hint`}>{L.emailHint}</span>
+          <span class="err" id={`${uid}-email-err`} data-err></span>
+        </div>
+        <div class="field">
+          <label for={`${uid}-phone`}>{L.phone}</label>
+          <input id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby={`${uid}-phone-hint`} />
+          <span class="hint" id={`${uid}-phone-hint`}>{L.phoneHint}</span>
+        </div>
+      </div>
+
+      <fieldset class="field" data-products aria-describedby={`${uid}-product-hint ${uid}-product-err`}>
+        <legend>{L.product}<span class="req" aria-hidden="true">*</span> <span class="hint" id={`${uid}-product-hint`}>{L.productHint}</span></legend>
+        <div class="pchips">
+          {PRODUCT_OPTIONS.map((o) => (
+            <label><input type="checkbox" name="product" value={o.value} data-label={o[lang]} checked={o.value === product} /><span>{o[lang]}</span></label>
+          ))}
+        </div>
+        <span class="err" id={`${uid}-product-err`} data-err></span>
+      </fieldset>
+
+      <div class="form__row form__row--2">
+        <div class="field"><label for={`${uid}-cage`}>{L.cage}</label><input id={`${uid}-cage`} name="cage" type="text" /></div>
+        <div class="field"><label for={`${uid}-width`}>{L.width}</label><input id={`${uid}-width`} name="belt_width" type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="form__row form__row--3">
+        <div class="field"><label for={`${uid}-tiers`}>{L.tiers}</label><input id={`${uid}-tiers`} name="tiers" type="text" inputmode="numeric" /></div>
+        <div class="field"><label for={`${uid}-rowlen`}>{L.rowLen}</label><input id={`${uid}-rowlen`} name="row_length" type="text" inputmode="decimal" /></div>
+        <div class="field"><label for={`${uid}-rows`}>{L.rows}</label><input id={`${uid}-rows`} name="rows" type="text" inputmode="numeric" /></div>
+      </div>
+    </>
+  )}
+
+  {!full && <input type="hidden" name="product" value={product} />}
+
+  <div class="field">
+    <label for={`${uid}-message`}>{L.message}</label>
+    <textarea id={`${uid}-message`} name="message" rows={full ? 4 : 3} aria-describedby={`${uid}-message-hint`}></textarea>
+    <span class="hint" id={`${uid}-message-hint`}>{L.messageHint}</span>
+  </div>
+  {full && <p class="form__note" set:html={L.drawing} />}
+
+  <div class="field">
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby={`${uid}-consent-err`} /><span>{L.consent} <a href={href(lang, 'privacy/')}>{L.privacy}</a><span class="req" aria-hidden="true">*</span></span></label>
+    <span class="err" id={`${uid}-consent-err`} data-err></span>
+  </div>
+
+  <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+  <input type="hidden" name="page" value="" data-page />
+  <input type="hidden" name="page_title" value={pageTitle} />
+  <input type="hidden" name="language" value={lang} />
+
+  <div class="form__foot">
+    <button class="btn btn--signal btn--lg" type="submit" data-label={L.submit} data-sending={L.sending}>{L.submit}</button>
+  </div>
+
+  <div class="form__status" role="status" aria-live="polite" tabindex="-1" data-status
+    data-ok-title={L.okTitle} data-ok={L.ok} data-again-label={L.again} data-err-title={L.errTitle} data-err-text={L.err} data-err-btn={L.errBtn}></div>
+</form>

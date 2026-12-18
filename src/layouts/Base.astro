@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import '../styles/ui.css';
+import '../styles/home.css';
+import '../styles/pages.css';
+import type { Lang, PageDef } from '../lib/types';
+import { SITE, OG_BASE } from '../config/site';
+import { graph } from '../lib/schema';
+import { srcset } from '../data/media';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactWidgets from '../components/ContactWidgets.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+interface Props { page: PageDef; lang: Lang; overHero?: boolean; cta?: boolean; noindex?: boolean; preload?: string; preloadSizes?: string }
+const { page, lang, overHero = true, cta = true, noindex = false, preload, preloadSizes = '(max-aspect-ratio: 16/9) 178vh, 100vw' } = Astro.props;
+const c = page[lang];
+const en = lang === 'en';
+const enUrl = `${SITE.url}/${page.path}`;
+const zhUrl = `${SITE.url}/zh/${page.path}`;
+const canonical = en ? enUrl : zhUrl;
+const og = `${OG_BASE}/media/og/${page.key}.jpg`;
+const ld = JSON.stringify(graph(page, lang)).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={en ? 'en' : 'zh-CN'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{c.title}</title>
+  <meta name="description" content={c.description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+  <link rel="alternate" hreflang="x-default" href={enUrl} />
+  <meta name="theme-color" content="#0d0f12" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  {en && <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />}
+  {preload && <link rel="preload" as="image" type="image/avif" imagesrcset={srcset(preload, 'avif')} imagesizes={preloadSizes} fetchpriority="high" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={en ? 'SCS Technology (Tianjin)' : '星华兴（SCS）'} />
+  <meta property="og:title" content={c.title} />
+  <meta property="og:description" content={c.description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={en ? 'en_US' : 'zh_CN'} />
+  <meta property="og:locale:alternate" content={en ? 'zh_CN' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={ld} />
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9P60F81MZS"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9P60F81MZS');
+  </script>
+  <script is:inline>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+        var cn = navigator.connection; if (cn && cn.saveData) d.classList.add('sd');
+      } catch (e) {}
+      // Cross-document view transitions reject with "Transition was skipped" on fast navigation; that is expected.
+      ['pageswap', 'pagereveal'].forEach(function (t) { addEventListener(t, function (e) { var v = e.viewTransition; if (v) { [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { p && p.catch(function () {}); }); } }); });
+    })();
+  </script>
+</head>
+<body data-page={page.key}>
+  <Header lang={lang} path={page.path} over={overHero} />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  {cta && <CtaBand lang={lang} product={page.productField} pageTitle={c.title} />}
+  <Footer lang={lang} path={page.path} />
+  <ContactWidgets lang={lang} />
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>

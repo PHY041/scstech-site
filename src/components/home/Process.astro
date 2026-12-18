@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../../lib/types';
+import { HOME } from '../../data/pages/homeBlocks';
+import { t } from '../../lib/i18n';
+import Img from '../Img.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Stations from '../Stations.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const P = HOME[lang].process;
+const ui = t(lang);
+---
+<section class="sec paper proc" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="proc__head">
+      <Eyebrow text={P.eyebrow} />
+      <h2 id="proc-h" class="h2">{P.h2}</h2>
+    </div>
+    <Stations items={P.items} />
+    <div class="proc__figs">
+      {P.figs.map((f, i) => <Img k={f.img} alt={f.alt} caption={f.cap} fig={`${ui.fig} 09.${i + 1}`} lang={lang} ratio="3/2" sizes="(min-width: 900px) 46vw, 100vw" />)}
+    </div>
+  </div>
+</section>

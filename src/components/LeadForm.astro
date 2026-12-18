@@ -1,0 +1,61 @@
+---
+/** Short lead form (boss 2026-12-05): name + one contact + optional product/message.
+ * Posts to the scs-lead Cloudflare Worker (FORM.endpoint), which e-mails sales. The destination
+ * address lives only in the Worker's secret — never in this site. One-tap contact (Reach) stays primary. */
+import type { Lang } from '../lib/types';
+import { PRODUCT_OPTIONS, href } from '../lib/i18n';
+import { SITE, FORM } from '../config/site';
+interface Props { lang: Lang; product?: string; id?: string; tone?: 'dark' | 'paper' }
+const { lang, product = '', id = 'lead', tone = 'dark' } = Astro.props;
+const en = lang === 'en';
+const L = en
+  ? { k: 'Or leave your details', t: 'We’ll contact you.', name: 'Your name', contact: 'Phone / WhatsApp / WeChat / email', contactHint: 'Include the country code. We usually reply the same working day.', product: 'Product', any: 'Not sure yet', message: 'What do you need?', messageHint: 'Optional — cage type, tiers, row length, belt width, delivery port.', consent: 'By sending, you agree that SCS may contact you about this enquiry.', privacy: 'Privacy', submit: 'Send', sending: 'Sending…', req: 'required', optional: 'optional', okTitle: 'Thank you — received.', ok: 'We’ll contact you soon. To speed things up, send a photo of your cage on WhatsApp or WeChat.', again: 'Send another', errTitle: 'It didn’t go through.', err: 'Please try again, or contact us directly — we’ve prepared an email with your details:', errBtn: 'Open email', summary: 'Please check:' }
+  : { k: '或者留个联系方式', t: '我们来联系您。', name: '您的称呼', contact: '手机 / 微信 / WhatsApp / 邮箱', contactHint: '留一个就行，海外号码请加国家区号。工作日一般当天回复。', product: '产品', any: '还不确定', message: '您的需求', messageHint: '选填：笼型、层数、列长、带宽、到货地。', consent: '提交即表示同意星华兴（SCS）就本次咨询与您联系。', privacy: '隐私说明', submit: '提交', sending: '提交中…', req: '必填', optional: '选填', okTitle: '已收到，谢谢。', ok: '我们会尽快联系您。想更快，可以直接微信发张笼子照片。', again: '再提交一条', errTitle: '没有提交成功。', err: '请再试一次，或直接联系我们——邮件内容已帮您填好：', errBtn: '用邮件发送', summary: '请检查：' };
+const opts = PRODUCT_OPTIONS.filter((o) => o.value !== 'unsure');
+const pre = opts.find((o) => o.value === product);
+---
+<div class:list={['leadbox', `leadbox--${tone}`]}>
+  <div class="leadbox__head">
+    <p class="leadbox__k">{L.k}</p>
+    <p class="leadbox__t">{L.t}</p>
+  </div>
+  <form class:list={['form', `form--${tone}`, 'form--compact', 'leadbox__form']} id={id} novalidate data-quote-form data-variant="compact" data-endpoint={FORM.endpoint} data-min-seconds={FORM.minSeconds} data-email={SITE.email} data-lang={lang}>
+    <div class="form__summary" tabindex="-1" role="alert" data-summary><span>{L.summary}</span><ul></ul></div>
+    <div class="form__row form__row--2">
+      <div class="field">
+        <label for={`${id}-name`}>{L.name}<span class="req" aria-hidden="true">*</span></label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby={`${id}-name-err`} />
+        <span class="err" id={`${id}-name-err`} data-err></span>
+      </div>
+      <div class="field">
+        <label for={`${id}-contact`}>{L.contact}<span class="req" aria-hidden="true">*</span></label>
+        <input id={`${id}-contact`} name="contact" type="text" autocomplete="tel" maxlength="120" required aria-describedby={`${id}-contact-hint ${id}-contact-err`} data-contact />
+        <span class="hint" id={`${id}-contact-hint`}>{L.contactHint}</span>
+        <span class="err" id={`${id}-contact-err`} data-err></span>
+      </div>
+    </div>
+    <div class="form__row form__row--lead">
+      <div class="field">
+        <label for={`${id}-product`}>{L.product} <span class="opt">({L.optional})</span></label>
+        <select id={`${id}-product`} name="product">
+          <option value="" selected={!pre}>{L.any}</option>
+          {opts.map((o) => <option value={o[lang]} selected={pre?.value === o.value}>{o[lang]}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-message`}>{L.message} <span class="opt">({L.optional})</span></label>
+        <textarea id={`${id}-message`} name="message" rows="2" maxlength="3000" aria-describedby={`${id}-message-hint`}></textarea>
+        <span class="hint" id={`${id}-message-hint`}>{L.messageHint}</span>
+      </div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+    <input type="hidden" name="page" value="" data-page />
+    <input type="hidden" name="language" value={lang} />
+    <div class="form__foot">
+      <button class="btn btn--signal btn--lg" type="submit" data-label={L.submit} data-sending={L.sending}>{L.submit}</button>
+      <p class="form__note">{L.consent} <a href={href(lang, 'privacy/')}>{L.privacy}</a></p>
+    </div>
+    <div class="form__status" role="status" aria-live="polite" tabindex="-1" data-status
+      data-ok-title={L.okTitle} data-ok={L.ok} data-again-label={L.again} data-err-title={L.errTitle} data-err-text={L.err} data-err-btn={L.errBtn}></div>
+  </form>
+</div>

@@ -1,0 +1,64 @@
+---
+import type { Lang } from '../lib/types';
+import { NAV, t, href } from '../lib/i18n';
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const ui = t(lang);
+const en = lang === 'en';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(en ? 'Enquiry from website' : '官网咨询')}`;
+---
+<footer class="ftr" data-footer>
+  <div class="wrap ftr__top">
+    <div class="ftr__brand">
+      <p class="ftr__name">{en ? SITE.legalNameEn : SITE.legalNameZh}</p>
+      <p class="ftr__alt" lang={en ? 'zh-CN' : 'en'}>{en ? SITE.legalNameZh : SITE.legalNameEn}</p>
+      <p class="ftr__line">{ui.footerLine} {ui.footerHq}</p>
+      <a class="btn btn--signal" href={`${href(lang, 'contact/')}#quote`} data-track="cta_quote_footer">{ui.quote}<Icon name="arrow" /></a>
+    </div>
+    <nav class="ftr__nav" aria-label={en ? 'Footer' : '页脚导航'}>
+      <div>
+        <p class="ftr__k">{ui.products}</p>
+        <ul>
+          {NAV.manure.map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+          {NAV.products.slice(1).map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="ftr__k">{ui.guides}</p>
+        <ul>
+          {NAV.solutions.map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+          {NAV.top.map((n) => <li><a href={href(lang, n.path)}>{n[lang]}</a></li>)}
+          <li><a href={href(lang, 'contact/')}>{ui.contact}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ftr__k">{ui.contact}</p>
+        <ul class="ftr__ct">
+          <li><small>{ui.email}</small><a href={mail} data-track="click_email">{SITE.email}</a></li>
+          <li><small>{ui.mobileWechat}</small><a href={`tel:${SITE.mobile.tel}`} data-track="click_tel">{en ? SITE.mobile.display : SITE.mobile.displayZh}</a></li>
+          <li><small>{ui.tel}</small><a href={`tel:${SITE.office.tel}`} data-track="click_tel">{en ? SITE.office.display : SITE.office.displayZh}</a></li>
+          <li><small>{ui.wechat}</small><button type="button" data-wechat data-track="open_wechat">{ui.showQr}</button></li>
+          {SITE.whatsapp && <li><small>{ui.whatsapp}</small><a href={SITE.whatsapp} rel="noopener" data-track="click_whatsapp">SCS Manure Belt</a></li>}
+          <li><small>{ui.location}</small><span>{ui.locationV}</span></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ftr__mark" aria-hidden="true">
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid meet" focusable="false">
+      <path class="belt-rail" d="M120 26 H1080 A74 74 0 0 1 1080 174 H120 A74 74 0 0 1 120 26 Z" />
+      <path class="belt" d="M120 26 H1080 A74 74 0 0 1 1080 174 H120 A74 74 0 0 1 120 26 Z" />
+      <text x="600" y="153" text-anchor="middle" font-size="160">SCS</text>
+    </svg>
+  </div>
+  <div class="wrap ftr__base">
+    <p>© 2022–2026 {en ? SITE.legalNameEn : SITE.legalNameZh}. {ui.rights}</p>
+    <p class="ftr__disc">{ui.disclosure}</p>
+    <p class="ftr__links">
+      {SITE.icp && !en && <><a href="https://beian.miit.gov.cn/" rel="noopener">{SITE.icp}</a><span aria-hidden="true">·</span></>}
+      <a href={href(lang, 'privacy/')}>{ui.privacy}</a><span aria-hidden="true">·</span><a href={href(lang, 'credits/')}>{ui.credits}</a><span aria-hidden="true">·</span><a href={'/' + path} hreflang="en" lang="en">EN</a><span aria-hidden="true">/</span><a href={'/zh/' + path} hreflang="zh-CN" lang="zh-CN">中文</a>
+    </p>
+  </div>
+</footer>
