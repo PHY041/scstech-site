@@ -23,7 +23,7 @@ Workflow file: `.github/workflows/deploy.yml`. The Cloudflare credentials live i
 npm ci
 npm run dev          # http://localhost:4321 with hot reload
 npm run build        # writes dist/ (static HTML)
-npm run check:copy   # scans dist/ for banned claims (best / leading / 最好 / 第一 …)
+npm run check:copy   # scans dist/ for banned claims (best / leading / 最好 / 第一 …) and names of other suppliers
 ```
 
 ## Hosting files
