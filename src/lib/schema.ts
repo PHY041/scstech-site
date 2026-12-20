@@ -10,7 +10,10 @@ export function organization(lang: Lang) {
     '@id': `${SITE.url}/#org`,
     name: SITE.legalNameEn,
     alternateName: [SITE.legalNameZh, 'SCS', '星华兴'],
+    legalName: SITE.legalNameZh,
     url: SITE.url + '/',
+    // the company's older site, same legal entity
+    sameAs: ['https://www.scstech.com.cn/'],
     logo: `${SITE.url}/logo-512.png`,
     email: SITE.email,
     telephone: SITE.office.display,
