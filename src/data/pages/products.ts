@@ -145,7 +145,20 @@ export const pp: PageDef = {
           ['Joint', 'Ultrasonic or hot-plate weld', 'PP is generally unsuitable for RF welding'],
         ],
       },
-      { type: 'list', eyebrow: '04 / Installation', h2: 'Installation notes', items: ['Let new belt acclimatise in the house for 12 hours before installing.', 'Weld joints in a suitable ambient temperature: the T/CAAA 152—2025 draft calls for ≥10 °C and no welding below 0 °C.', 'Tension evenly on both sides — only until the belt stops slipping; over-tension stretches the belt and stops it tracking.', 'Run empty before birds go in.', 'Lock out power before adjusting tension, cleaning rollers or making a joint.'] },
+      {
+        type: 'table', id: 'compliance', eyebrow: '04 / Compliance and safety', h2: 'Compliance references',
+        intro: 'Our recommendations cite the documents below so that a buyer or importer can check them independently. They are the same references listed on our quality page.',
+        head: ['Reference', 'What it covers'],
+        rows: [
+          ['China MARA Technical Guidance for Vertical Layer Production (2023)', 'Belt material for stacked layer housing: virgin polypropylene with anti-static, anti-ageing and anti-deviation properties.'],
+          ['T/CAAA 152—2025, Installation requirements for stacked layer cage equipment (draft; effective 30 Jan 2026)', 'Installation requirements, including a welding ambient temperature of not less than 10 °C and no welding below 0 °C.'],
+          ['DB3201/T 1024—2020, Nanjing stacked-cage management code', 'Management practice for stacked cage systems in Nanjing.'],
+        ],
+        note: 'Reference numbers are quoted as published; check the current version with the issuing body before relying on a clause.',
+      },
+      { type: 'list', eyebrow: '04 / Compliance and safety', h2: 'How quality is controlled', intro: 'Four steps, the same ones described on our <a href="/quality/">quality page</a>.', items: ['<strong>Specify</strong> — from your cage drawing, or from the measured cage floor, tiers and row length.', '<strong>Confirm in writing</strong> — material, thickness, width, length, quantity and joint method are stated on the quotation.', '<strong>Prepare</strong> — belts are made to that specification and wound into rolls, or joined into closed loops where specified.', '<strong>Check on arrival</strong> — width and thickness are measured at several points with a tape and caliper against the quotation before the belt is installed.'] },
+      { type: 'callout', tone: 'note', title: 'About certificates', body: 'We list only certificates and test reports we actually hold, each with its number and issuing body, so that you can check it. We do not display ISO, CE, FDA or SGS wording or logos in place of a document. Ask us which documents apply to your order and we will send a copy.' },
+      { type: 'list', eyebrow: '05 / Installation', h2: 'Installation notes', items: ['Let new belt acclimatise in the house for 12 hours before installing.', 'Weld joints in a suitable ambient temperature: the T/CAAA 152—2025 draft calls for ≥10 °C and no welding below 0 °C.', 'Tension evenly on both sides — only until the belt stops slipping; over-tension stretches the belt and stops it tracking.', 'Run empty before birds go in.', 'Lock out power before adjusting tension, cleaning rollers or making a joint.'] },
       { type: 'gallery', eyebrow: 'From our workshop', h2: 'PP belt, from roll to cage', items: [
         { img: 'client-truck-rolls', alt: 'Flatbed truck loaded with palletised rolls of belt', caption: 'Rolls loaded for delivery.' },
         { img: 'client-site-install', alt: 'Looking up through a stacked cage with a white manure belt on every tier', caption: 'A belt on every tier of a stacked cage.' },
@@ -157,6 +170,8 @@ export const pp: PageDef = {
       { q: 'How long does a PP manure belt last?', a: 'There is no reliable single figure. Life depends on the material, tension, roller condition, manure build-up on rollers and whether the belt edge rubs the frame.' },
       { q: 'Can PP belts be joined by high-frequency welding?', a: 'Generally not — PP is non-polar. PP belts are joined by ultrasonic or hot-plate welding. PVC belts can be RF-welded.' },
       { q: 'Do PP belts crack in winter?', a: 'PP becomes more brittle in the cold; how cold depends on the formulation. Tell us your minimum house temperature and avoid welding below 0 °C.' },
+      { q: 'What certificates can SCS provide for its PP manure belts?', a: 'We list only the certificates and test documents we actually hold, with the number and issuing body of each, so that they can be checked. Ask us for a copy of any document listed when you enquire.' },
+      { q: 'How does SCS control belt quality before shipment?', a: 'Material, thickness, width, length, quantity and joint method are confirmed in writing on the quotation. Belts are made to that specification and wound into rolls, or joined into closed loops. Width and thickness are measured against the quotation on arrival, before installation.' },
     ],
   },
   zh: {
@@ -182,7 +197,20 @@ export const pp: PageDef = {
           ['接头', '超声波焊或热熔焊', 'PP 一般不适合高频焊'],
         ],
       },
-      { type: 'list', eyebrow: '04 / 安装', h2: '安装要点', items: ['新带先在鸡舍里放 12 小时再装。', '焊接环境温度要合适：T/CAAA 152—2025 征求意见稿写的是宜不低于 10 ℃，低于 0 ℃ 不应焊接。', '两边均匀张紧，紧到不打滑即可；过紧会拉长带子，也纠不了偏。', '上鸡前空转试车。', '调张紧、清辊子、做接头前先断电上锁。'] },
+      {
+        type: 'table', id: 'compliance', eyebrow: '04 / 合规与安全', h2: '我们引用的合规依据',
+        intro: '我们的建议都引用下面这几份文件，采购方和进口商可以自己去核。与质量页上列的同一批。',
+        head: ['依据', '涉及什么'],
+        rows: [
+          ['农业农村部《蛋鸡立体养殖技术指导意见》(2023)', '立体养殖笼具的清粪带用料：宜采用全新聚丙烯，并具备防静电、抗老化、防跑偏功能。'],
+          ['T/CAAA 152—2025《层叠式蛋鸡笼养设备安装要求》(征求意见稿，2026 年 1 月 30 日起实施)', '安装要求，包括焊接环境温度宜不低于 10 ℃、低于 0 ℃ 不应焊接。'],
+          ['DB3201/T 1024—2020《南京层叠式笼养管理规范》', '南京地区层叠笼养的管理规范。'],
+        ],
+        note: '标准编号按发布时原文照录；引用具体条款前请向发布机构核对现行版本。',
+      },
+      { type: 'list', eyebrow: '04 / 合规与安全', h2: '质量是怎么管的', intro: '四步，与我们的<a href="/quality/">质量页</a>一致。', items: ['<strong>问清</strong>——按笼厂图纸，或按实测的笼底、层数、列长来定。', '<strong>书面确认</strong>——材质、厚度、宽度、长度、数量、接头方式，都写在报价单上。', '<strong>备货</strong>——按确认的规格生产，成卷，或按要求接成闭环。', '<strong>到货核</strong>——装带之前，用卷尺和卡尺在多处量宽度和厚度，跟报价单核对。'] },
+      { type: 'callout', tone: 'note', title: '关于证书', body: '我们只列实际持有、拿得出证书或检测报告的项目，每项写明编号和发证机构，方便您核查。不用 ISO、CE、FDA、SGS 的文字或标识代替文件。问我们哪一种文件适用于您的订单，我们会提供复印件。' },
+      { type: 'list', eyebrow: '05 / 安装', h2: '安装要点', items: ['新带先在鸡舍里放 12 小时再装。', '焊接环境温度要合适：T/CAAA 152—2025 征求意见稿写的是宜不低于 10 ℃，低于 0 ℃ 不应焊接。', '两边均匀张紧，紧到不打滑即可；过紧会拉长带子，也纠不了偏。', '上鸡前空转试车。', '调张紧、清辊子、做接头前先断电上锁。'] },
       { type: 'gallery', eyebrow: '来自我们车间', h2: 'PP 带：从成卷到上笼', items: [
         { img: 'client-truck-rolls', alt: '平板车上码放整齐的带卷', caption: '装车待发的带卷。' },
         { img: 'client-site-install', alt: '从下往上看层叠笼，每层都有白色清粪带', caption: '层叠笼每层一条带。' },
@@ -194,6 +222,8 @@ export const pp: PageDef = {
       { q: 'PP 清粪带能用多久？', a: '没有可靠的统一年数。寿命取决于用料、张紧、辊子状态、辊上粘粪和带边是否蹭笼架。' },
       { q: 'PP 带能用高频焊吗？', a: '一般不能，PP 是非极性材料，用超声波焊或热熔焊；PVC 带才适合高频焊。' },
       { q: 'PP 带冬天会脆裂吗？', a: 'PP 低温下会变脆，耐冻程度看配方。顺便告诉我们鸡舍最低气温；低于 0 ℃ 不要焊接。' },
+      { q: '星华兴（SCS）的 PP 清粪带能提供哪些证书？', a: '我们只列实际持有、拿得出证书或检测报告的项目，每项写明编号和发证机构，方便您核查。咨询时可向我们索取所列入文件的复印件。' },
+      { q: '发货前质量是怎么管的？', a: '材质、厚度、宽度、长度、数量、接头方式都写在报价单上，按这份规格生产，成卷或接成闭环。到货后装带前，多处量宽度和厚度跟报价单核对。' },
     ],
   },
 };
