@@ -1,0 +1,22 @@
+---
+/** Guide articles as an index list (same look as ProductRows): title, one-line summary, photo on hover / thumbnail on phones. */
+import type { Lang, PageDef } from '../lib/types';
+import { urlOf } from '../data/pages/index';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+interface Props { guides: PageDef[]; lang: Lang; heading?: 'h2' | 'h3' }
+const { guides, lang, heading: H = 'h3' } = Astro.props;
+---
+<ol class="prow prow--guides">
+  {guides.map((g, i) => (
+    <li class="prow__i">
+      <a class="prow__a" href={urlOf(g, lang)}>
+        <span class="prow__n num">{String(i + 1).padStart(2, '0')}</span>
+        <H class="prow__t">{g[lang].h1}</H>
+        <span class="prow__side"><span class="prow__b">{g[lang].description}</span></span>
+        <span class="prow__go" aria-hidden="true"><Icon name="arrow" /></span>
+      </a>
+      <Img k={g.heroImg} alt="" lang={lang} ratio="4/3" sizes="(min-width: 900px) 340px, 112px" class="prow__img" tag={false} />
+    </li>
+  ))}
+</ol>

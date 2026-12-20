@@ -59,6 +59,7 @@ Everything published lives in `public/media/` and is listed in `src/data/media.j
 |---|---|
 | Email, phones, WeChat ID, WhatsApp link, ICP number, form endpoint | `src/config/site.ts` |
 | Page copy, titles, descriptions, FAQs (both languages) | `src/data/pages/*.ts` |
+| Buying guides (articles at `/guides/`): one `PageDef` per article, added to `GUIDES`; rules are in the file header | `src/data/pages/guides.ts` |
 | Home-page blocks (product lines, explainer, tiers band, workshop …) | `src/data/pages/homeBlocks.ts` |
 | Product tiles (hubs, related products) | `src/data/cards.ts` |
 | Navigation labels, UI strings, quote form product list | `src/lib/i18n.ts` |
@@ -75,7 +76,7 @@ fonts (PingFang SC / HarmonyOS Sans SC / Noto Sans SC / Microsoft YaHei); nothin
 ## SEO
 
 Canonicals, hreflang (en, zh-CN, x-default), JSON-LD (Organization,
-WebSite, BreadcrumbList, Product, FAQPage), `/sitemap.xml`, `/robots.txt`, `/llms.txt`. Share images: `public/media/og/<page>.jpg`.
+WebSite, BreadcrumbList, Product, Article, FAQPage), `/sitemap.xml`, `/robots.txt`, `/llms.txt`. Share images: `public/media/og/<page>.jpg`.
 
 ## Facts policy
 

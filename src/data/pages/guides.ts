@@ -1,0 +1,442 @@
+import type { PageDef } from '../../lib/types';
+
+/**
+ * Buying guides (articles). To add one: write a PageDef below with template 'guide', then add it to GUIDES.
+ * Rules: English and Chinese both; only facts already on the product / quality / FAQ pages or with a named public source;
+ * no prices, service life in years, cold ratings, lead times; no other supplier's name. Bump `updated` when the text changes.
+ * Links inside Chinese text start with /zh/. `heroImg` is a key in media.json; `ogKey` borrows another page's share image.
+ */
+
+const MARA = 'China MARA, Technical Guidance for Vertical Layer Production (2023)';
+const CAAA = 'T/CAAA 152—2025, installation requirements for stacked layer cage equipment (cited from the draft; effective 30 January 2026)';
+const NJ = 'Nanjing local standard DB3201/T 1024—2020, stacked-cage management code';
+const MARA_ZH = '农业农村部《蛋鸡立体养殖技术指导意见》（2023）';
+const CAAA_ZH = 'T/CAAA 152—2025《层叠式蛋鸡笼养设备安装技术要求》（引用征求意见稿；2026-01-30 实施）';
+const NJ_ZH = '南京市地方标准 DB3201/T 1024—2020《产蛋鸡层叠式笼养管理技术规程》';
+
+export const guidesHub: PageDef = {
+  key: 'guides', path: 'guides/', template: 'guides', heroImg: 'client-pp-in-cages', ogKey: 'pp', productField: 'pp',
+  en: {
+    title: 'Manure Belt Buying Guides for Poultry Houses | SCS',
+    description: 'Short guides to choosing, quoting, checking and welding manure belts for layer, broiler and breeder cages, with the source named for every industry figure.',
+    nav: 'Buying guides', eyebrow: 'Buying guides',
+    h1: 'Buying guides',
+    lead: 'How to choose a belt, compare quotes, check a delivery and make a joint that holds.',
+    heroAlt: 'White PP manure belts installed under a multi-tier poultry cage system',
+    sections: [],
+  },
+  zh: {
+    title: '清粪带选型指南：怎么选、怎么比价、怎么验、怎么焊｜星华兴（SCS）',
+    description: '清粪带怎么选、报价怎么比、到货怎么验、接头怎么焊。蛋鸡、肉鸡、种鸡笼都适用，行业数字都写明出处。',
+    nav: '选型指南', eyebrow: '选型指南',
+    h1: '选型指南',
+    lead: '带子怎么选、报价怎么比、到货怎么验、接头怎么焊。',
+    heroAlt: '安装在多层鸡笼下的白色 PP 清粪带',
+    sections: [],
+  },
+};
+
+const choose: PageDef = {
+  key: 'guide-choose', path: 'guides/how-to-choose-a-manure-belt/', template: 'guide', parents: ['guides'], heroImg: 'client-pp-row-ends', ogKey: 'pp', productField: 'pp',
+  guide: { published: '2026-12-20', updated: '2026-12-20', related: ['pp', 'rubber', 'welder'] },
+  en: {
+    title: 'How to Choose a Poultry Manure Belt: 5 Checks | SCS',
+    description: 'Choose a poultry manure belt in this order: position, material, thickness, width and joint. What to check at each step, and what belongs on the quotation.',
+    nav: 'How to choose a manure belt', eyebrow: 'Buying guide',
+    h1: 'How to choose a poultry manure belt',
+    lead: 'Start with where the belt runs, then settle material, thickness, width and joint in that order. Width always comes from the cage, never from the old belt.',
+    heroAlt: 'White PP manure belt at the ends of the cage rows',
+    cta: 'Send a photo of your cage and we work out the belt',
+    sections: [
+      { type: 'table', eyebrow: 'At a glance', h2: 'The five checks', head: ['Check', 'What decides it', 'Common answer'], rows: [
+        ['1. Position', 'In the cage, at the row end, or out of the house', 'One belt per tier, one lateral, one inclined'],
+        ['2. Material', 'The position', 'PP in the cage; endless rubber or PVC outside it'],
+        ['3. Thickness', 'Row length, manure moisture, installation accuracy', '1.0 or 1.2 mm for PP in stacked layer cages'],
+        ['4. Width and length', 'Cage drawing, or the clear width of the cage floor', 'No universal width'],
+        ['5. Joint', 'The material', 'Ultrasonic or hot-plate for PP; RF for PVC'],
+      ] },
+      { type: 'text', eyebrow: '01 / Position', h2: 'Start with where it runs', paras: ['A stacked house uses three kinds of manure belt. <strong>Longitudinal belts</strong> run under every tier for the full length of the row. The <strong>lateral belt</strong> crosses the row end and collects from all the tiers. The <strong>inclined belt</strong> carries the manure out of the house.', 'China’s 2023 MARA guidance calls for this arrangement in 4–12 tier layer houses, with a belt on every tier, so that manure never reaches the floor.', 'The lateral and inclined belts take manure from the whole house, so size them for every tier together.'], img: { img: 'client-site-install', alt: 'Looking up through a stacked cage with a white manure belt on every tier', caption: 'A belt on every tier of a stacked cage.' } },
+      { type: 'text', eyebrow: '02 / Material', h2: 'Match the material to the position', paras: ['Inside the cage, polypropylene (PP) is the usual choice: it is light, at about 0.90–0.91 g/cm³, and resists the non-oxidising acids and alkalis in manure. Outside the cage, endless rubber belts are common and PVC is also used. <a href="/guides/pp-pvc-or-rubber-manure-belt/">PP, PVC and rubber compared</a>.', '“PP” names the main polymer only; fillers and additives vary. MARA 2023 recommends virgin polypropylene with anti-static, anti-ageing and anti-deviation properties. Ask for the material to be stated on the quotation.'] },
+      { type: 'text', eyebrow: '03 / Thickness', h2: 'Set the thickness by the load', paras: ['For PP in stacked layer cages, 1.0 mm and 1.2 mm are the most common. International catalogues list 0.8, 1.0, 1.2 and 1.5 mm.', 'Row length, how wet the manure is and how accurately the cage was installed all affect the choice. Have the figure written on the quotation so that you can check it on arrival.'] },
+      { type: 'text', eyebrow: '04 / Width', h2: 'Take the width from the cage', paras: ['There is no universal belt width. It follows the cage.', 'Measuring the old belt is not reliable: belts stretch in use and narrow as they stretch, and the edges wear. Use the original order, the contract or the cage drawing. If none of them survives, measure the clear width of the cage floor, or send us a photo and we work it out with you.'] },
+      { type: 'text', eyebrow: '05 / Joint', h2: 'Agree the joint before ordering', paras: ['PP belts are joined by ultrasonic or hot-plate welding; RF welding generally does not work on PP. PVC belts suit RF welding.', 'In-cage PP belts are usually threaded through the cage and welded into a loop on site. PVC and rubber belts can be delivered as closed loops. Decide which you need before the order is made. <a href="/guides/how-to-weld-a-pp-manure-belt/">How to weld a PP manure belt</a>.'] },
+      { type: 'list', eyebrow: 'Before you sign', h2: 'What belongs on the quotation', items: ['Material, stated in words, not just “PP”', 'Thickness in millimetres', 'Width and length, taken from your cage', 'Quantity', 'Joint method, and whether the joint is made at the factory or on site'] },
+      { type: 'text', eyebrow: 'Sources', h2: 'References', bullets: [MARA, 'SCS product pages: <a href="/products/manure-belts/pp/">PP manure belt</a>, <a href="/products/manure-belts/lateral/">cross conveyor belt</a>, <a href="/products/manure-belts/inclined/">inclined belt</a>'] },
+    ],
+    faq: [
+      { q: 'Is there a standard width for a poultry manure belt?', a: 'No. The width follows the cage. Take it from the cage drawing or the measured clear width of the cage floor.' },
+      { q: 'Which thickness is usual for a PP manure belt?', a: 'In stacked layer cages, 1.0 mm and 1.2 mm are the most common. Confirm the figure on your quotation.' },
+      { q: 'How long does a manure belt last?', a: 'There is no reliable single figure. Material, tension, roller condition, manure build-up on the rollers and whether the edge rubs the frame all decide it.' },
+      { q: 'What if I have no cage drawing?', a: 'Send a photo of the cage. We work out the sizes and confirm them with you before production.' },
+    ],
+  },
+  zh: {
+    title: '清粪带怎么选：5 项逐个定｜星华兴（SCS）',
+    description: '清粪带按这个顺序选：位置、材质、厚度、宽度、接头。每一项看什么，报价单上要写清哪几样。',
+    nav: '清粪带怎么选', eyebrow: '选型指南',
+    h1: '清粪带怎么选',
+    lead: '先看带子装在哪一段，再依次定材质、厚度、宽度和接头。宽度跟着笼子走，不要照旧带子量。',
+    heroAlt: '笼列端头的白色 PP 清粪带',
+    cta: '发张笼子照片，带子我们来配',
+    sections: [
+      { type: 'table', eyebrow: '先看这张表', h2: '五项怎么定', head: ['要定的', '看什么', '常见做法'], rows: [
+        ['1. 位置', '笼内、笼组尾端，还是出舍', '每层一条纵向带，加横向带、斜向带'],
+        ['2. 材质', '装在哪一段', '笼内用 PP，笼外用环形橡胶带或 PVC 带'],
+        ['3. 厚度', '列长、粪的干湿、安装精度', '层叠蛋鸡笼的 PP 带常见 1.0 或 1.2 毫米'],
+        ['4. 宽度和长度', '笼厂图纸，或笼底净宽', '没有统一宽度'],
+        ['5. 接头', '材质', 'PP 用超声波焊或热熔焊，PVC 用高频焊'],
+      ] },
+      { type: 'text', eyebrow: '01 / 位置', h2: '先看装在哪一段', paras: ['层叠笼鸡舍有三种清粪带。<strong>纵向带</strong>在每层笼底下，跟列一样长；<strong>横向带</strong>横在笼组尾端，接住各层的粪；<strong>斜向带</strong>把粪送出鸡舍。', '农业农村部 2023 年指导意见要求 4–12 层立体养殖这样配，每层都有带，做到“粪不落地”。', '横向带和斜向带接的是整栋的粪，要把所有层加在一起算。'], img: { img: 'client-site-install', alt: '从下往上看层叠笼，每层都有白色清粪带', caption: '层叠笼每层一条带。' } },
+      { type: 'text', eyebrow: '02 / 材质', h2: '材质对位置', paras: ['笼内一般用聚丙烯（PP）：密度约 0.90–0.91 克每立方厘米，轻，也耐鸡粪里的非氧化性酸碱。笼外常用环形橡胶带，也有用 PVC 的。<a href="/zh/guides/pp-pvc-or-rubber-manure-belt/">PP、PVC、橡胶三种对照</a>。', '“PP”只说明主料，填料和助剂各不相同。农业农村部 2023 年指导意见推荐全新聚丙烯，具备防静电、抗老化、防跑偏功能。请把用料写进报价单。'] },
+      { type: 'text', eyebrow: '03 / 厚度', h2: '厚度看负荷', paras: ['层叠蛋鸡笼的 PP 带常见 1.0 和 1.2 毫米，国际目录分 0.8、1.0、1.2、1.5 毫米。', '列越长、粪越湿、笼架装得越不准，对带子要求越高。厚度写在报价单上，到货才有得对。'] },
+      { type: 'text', eyebrow: '04 / 宽度', h2: '宽度从笼子来', paras: ['清粪带没有统一宽度，跟着笼子走。', '照旧带子量不可靠：带子用久会拉长、变窄，带边也会磨损。按原订单、合同或笼厂图纸来。都找不到，就量笼底净宽，或者发张照片，我们跟您一起定。'] },
+      { type: 'text', eyebrow: '05 / 接头', h2: '接头下单前说好', paras: ['PP 带用超声波焊或热熔焊，一般不能用高频焊；PVC 带适合高频焊。', '笼内的 PP 带一般穿进笼架后在现场焊成环；PVC 带和橡胶带可以接成闭环交付。要哪一种，下单前先定。<a href="/zh/guides/how-to-weld-a-pp-manure-belt/">PP 清粪带怎么焊</a>。'] },
+      { type: 'list', eyebrow: '签单前', h2: '报价单上要写清的', items: ['用料，写清楚是什么料，不只写“PP”', '厚度，写毫米数', '宽度和长度，按您的笼子定', '数量', '接头方式，厂里接还是现场焊'] },
+      { type: 'text', eyebrow: '出处', h2: '参考资料', bullets: [MARA_ZH, '星华兴产品页：<a href="/zh/products/manure-belts/pp/">PP 清粪带</a>、<a href="/zh/products/manure-belts/lateral/">横向输送带</a>、<a href="/zh/products/manure-belts/inclined/">斜向清粪带</a>'] },
+    ],
+    faq: [
+      { q: '清粪带有标准宽度吗？', a: '没有，跟着笼子走。看笼厂图纸，或者量笼底净宽。' },
+      { q: 'PP 清粪带一般多厚？', a: '层叠蛋鸡笼常见 1.0 和 1.2 毫米，以报价单写的为准。' },
+      { q: '清粪带能用几年？', a: '没有可靠的统一年数。用料、张紧、辊子状态、辊上粘粪、带边蹭不蹭笼架都有影响。' },
+      { q: '没有笼厂图纸怎么办？', a: '发张笼子照片就行，尺寸我们来算，生产前跟您确认。' },
+    ],
+  },
+};
+
+const material: PageDef = {
+  key: 'guide-material', path: 'guides/pp-pvc-or-rubber-manure-belt/', template: 'guide', parents: ['guides'], heroImg: 'client-rubber-coil', ogKey: 'rubber', productField: 'unsure',
+  guide: { published: '2026-12-20', updated: '2026-12-20', related: ['pp', 'pvc', 'rubber'] },
+  en: {
+    title: 'PP, PVC or Rubber Manure Belt: Which Goes Where | SCS',
+    description: 'PP, PVC and rubber manure belts compared by position, joint method and cold behaviour. PP runs in the cage; rubber and PVC work outside it.',
+    nav: 'PP, PVC or rubber', eyebrow: 'Buying guide',
+    h1: 'PP, PVC or rubber manure belt: which goes where?',
+    lead: 'PP is the usual belt inside the cage. Endless rubber is common on the lateral and inclined sections, and PVC is also used there. The three divide the work by position.',
+    heroAlt: 'Coiled black rubber manure belt',
+    cta: 'Tell us the section and we match the material',
+    sections: [
+      { type: 'table', eyebrow: 'At a glance', h2: 'The three materials side by side', head: ['', 'PP', 'PVC', 'Rubber'], rows: [
+        ['Usual position', 'In the cage, under every tier', 'Outside the cage, e.g. the lateral section', 'Lateral and inclined sections'],
+        ['Supplied as', 'Rolls, welded into a loop on site', 'Can be delivered as a closed loop', 'Closed loop'],
+        ['Joint', 'Ultrasonic or hot-plate', 'RF (high-frequency)', 'Agreed per order'],
+        ['In the cold', 'Becomes more brittle; depends on formulation', 'Stiffens; depends on the grade', 'Check the cold rating in writing'],
+        ['Raw-material density', 'About 0.90–0.91 g/cm³', 'Rigid PVC about 1.38–1.55 g/cm³', 'Depends on the compound'],
+      ], note: 'The weight of a finished belt depends on its construction, for example a fabric core.' },
+      { type: 'text', eyebrow: '01 / In the cage', h2: 'PP under every tier', paras: ['PP is light and resists the non-oxidising acids and alkalis in manure. China’s 2023 MARA guidance says manure conveyor belts should preferably be virgin polypropylene with anti-static, anti-ageing and anti-deviation properties.', 'It has limits. PP becomes more brittle at low temperatures and slowly stretches under constant tension, more so in summer heat. Formulation, correct tension and a square installation matter more than the material name.', 'See <a href="/products/manure-belts/pp/">PP manure belt</a>.'], img: { img: 'client-pp-in-cages', alt: 'PP manure belts installed in a multi-tier cage system', caption: 'PP belts in a multi-tier cage.' } },
+      { type: 'text', eyebrow: '02 / At the row end', h2: 'Rubber or PVC on the lateral section', paras: ['One lateral belt collects the manure from every tier. Endless rubber is common here, and PVC is also used. Choose by winter temperature and by whether part of the belt runs outdoors.', 'Any part exposed outside the house needs UV protection. Ask for it in writing.', 'See <a href="/products/manure-belts/rubber/">rubber cross conveyor belt</a> and <a href="/products/manure-belts/lateral/">PVC cross conveyor belt</a>.'], img: { img: 'client-pvc-roll', alt: 'Green PVC manure belt roll', caption: 'Green PVC belt.' }, flip: true },
+      { type: 'text', eyebrow: '03 / Out of the house', h2: 'The inclined section', paras: ['Endless rubber is common on the inclined belt too. Here the angle, the width, the belt surface and whether it needs sidewalls matter as much as the material. They are set by your site.', 'See <a href="/products/manure-belts/inclined/">inclined belt</a>.'] },
+      { type: 'callout', tone: 'note', title: 'If your winters are cold', body: 'Tell us the lowest temperature in the house, and outdoors if part of the belt is exposed. Cold behaviour depends on the specific belt, so ask for it in writing.' },
+      { type: 'text', eyebrow: 'Sources', h2: 'References', bullets: [MARA, 'SCS product pages for PP, PVC, rubber, lateral and inclined belts'] },
+    ],
+    faq: [
+      { q: 'Can a rubber belt replace a PP belt in the cage?', a: 'They are not interchangeable. Position, thickness, joint method and cold behaviour all differ, so specify each section separately.' },
+      { q: 'Can PP and PE belts be welded together?', a: 'Not reliably. Weld like with like: PP to PP.' },
+      { q: 'Does “PP” on a quotation mean good quality?', a: 'Not by itself. It names the main polymer; fillers and additives vary. Ask for the material to be stated in full.' },
+    ],
+  },
+  zh: {
+    title: 'PP、PVC、橡胶清粪带怎么选，各用在哪一段｜星华兴（SCS）',
+    description: 'PP、PVC、橡胶清粪带按位置、接头、低温表现逐项对照。笼内用 PP，笼外横向、斜向用橡胶或 PVC。',
+    nav: 'PP、PVC、橡胶怎么选', eyebrow: '选型指南',
+    h1: 'PP、PVC、橡胶清粪带，各用在哪一段',
+    lead: '笼内一般用 PP；尾端横向段和出舍斜向段常用环形橡胶带，也有用 PVC 的。三种带子按位置分工。',
+    heroAlt: '盘起的黑色橡胶清粪带',
+    cta: '告诉我们用在哪一段，材质我们来配',
+    sections: [
+      { type: 'table', eyebrow: '先看这张表', h2: '三种材质对照', head: ['', 'PP', 'PVC', '橡胶'], rows: [
+        ['常用位置', '笼内，每层一条', '笼外，如尾端横向段', '横向段、斜向段'],
+        ['供货形式', '成卷，现场焊成环', '可接成闭环交付', '闭环'],
+        ['接头', '超声波焊或热熔焊', '高频焊', '按订单约定'],
+        ['低温', '变脆，看配方', '变硬，看具体型号', '看书面耐寒说明'],
+        ['原料密度', '约 0.90–0.91 g/cm³', '硬质 PVC 约 1.38–1.55 g/cm³', '看胶料'],
+      ], note: '成品带重量还要看结构，比如带不带织物芯。' },
+      { type: 'text', eyebrow: '01 / 笼内', h2: '每层笼底用 PP', paras: ['PP 轻，耐鸡粪里的非氧化性酸碱。农业农村部 2023 年指导意见写明，清粪传送带宜采用全新聚丙烯，具备防静电、抗老化、防跑偏功能。', 'PP 也有短处：低温下会变脆，长期绷着会慢慢拉长，夏天更明显。配方、张紧、装得正不正，比材质名字更关键。', '看 <a href="/zh/products/manure-belts/pp/">PP 清粪带</a>。'], img: { img: 'client-pp-in-cages', alt: '装在多层笼组里的 PP 清粪带', caption: '多层笼里的 PP 带。' } },
+      { type: 'text', eyebrow: '02 / 笼组尾端', h2: '横向段用橡胶或 PVC', paras: ['各层的粪都落到尾端同一条横向带上。这一段常用环形橡胶带，也有用 PVC 的，按冬天气温和有没有露天段来选。', '露在舍外的部分要有抗紫外处理，请书面写明。', '看<a href="/zh/products/manure-belts/rubber/">橡胶横向输送带</a>和 <a href="/zh/products/manure-belts/lateral/">PVC 横向输送带</a>。'], img: { img: 'client-pvc-roll', alt: '绿色 PVC 清粪带', caption: '绿色 PVC 清粪带。' }, flip: true },
+      { type: 'text', eyebrow: '03 / 出舍', h2: '斜向段', paras: ['斜向带也常用环形橡胶带。这一段除了材质，还要看角度、宽度、带面和要不要挡边，都按现场定。', '看<a href="/zh/products/manure-belts/inclined/">斜向清粪带</a>。'] },
+      { type: 'callout', tone: 'note', title: '冬天冷的地方', body: '把鸡舍里的最低气温告诉我们；有露天段的，舍外最低气温也说一下。耐寒要看具体型号，请书面写明。' },
+      { type: 'text', eyebrow: '出处', h2: '参考资料', bullets: [MARA_ZH, '星华兴 PP、PVC、橡胶、横向、斜向清粪带产品页'] },
+    ],
+    faq: [
+      { q: '笼内能用橡胶带代替 PP 带吗？', a: '不能互相代替。位置、厚度、接头、低温表现都不同，每一段分开定。' },
+      { q: 'PP 带和 PE 带能焊在一起吗？', a: '不能可靠地焊在一起。同种材料相焊，PP 焊 PP。' },
+      { q: '报价单写着 PP 就一定好吗？', a: '不一定。PP 只说明主料，填料和助剂各不相同，请把用料写全。' },
+    ],
+  },
+};
+
+const tiers: PageDef = {
+  key: 'guide-tiers', path: 'guides/manure-belts-by-tier-count/', template: 'guide', parents: ['guides'], heroImg: 'client-site-install', ogKey: 'layer-cages', productField: 'pp',
+  guide: { published: '2026-12-20', updated: '2026-12-20', related: ['pp', 'lateral', 'inclined'] },
+  en: {
+    title: 'Manure Belts for 4, 8 and 12-Tier Layer Houses | SCS',
+    description: 'How many manure belts a 4, 8 or 12-tier layer house needs, how to estimate the quantity, and what more tiers mean for the lateral and inclined belts.',
+    nav: 'Belts by tier count', eyebrow: 'Buying guide',
+    h1: 'Manure belts for 4, 8 and 12-tier layer houses',
+    lead: 'Each tier needs its own belt in every row. A 12-tier house has three times the in-cage belts of a 4-tier house with the same rows, and all of that manure lands on one lateral belt.',
+    heroAlt: 'Looking up through a stacked cage with a white manure belt on every tier',
+    cta: 'Send a photo of your house and we size all three sections',
+    sections: [
+      { type: 'table', eyebrow: 'Example', h2: 'What changes with the tier count', intro: 'A made-up house with 5 rows of 100 m, belt width 1.2 m and 4 m of roller and take-up allowance per belt. Your own figures come from the cage drawing.', head: ['', '4 tiers', '8 tiers', '12 tiers'], rows: [
+        ['In-cage belts per row', '4', '8', '12'],
+        ['In-cage belts in the house', '20', '40', '60'],
+        ['Belt length in total', '4,080 m', '8,160 m', '12,240 m'],
+        ['Belt area in total', '4,896 m²', '9,792 m²', '14,688 m²'],
+        ['Lateral belt at the row end', '1', '1', '1'],
+      ] },
+      { type: 'text', eyebrow: '01 / Quantity', h2: 'How to estimate the quantity', paras: ['<strong>Area ≈ belt width × (row length × 2 + allowance) × tiers × rows.</strong>', 'The row length counts twice because the belt is a closed loop: the upper run carries manure and the lower run returns. The allowance covers the wrap around both end rollers and the take-up travel. In the example, one belt is 100 × 2 + 4 = 204 m long.', 'Use this for budgeting. Cut lengths come from the cage drawing and the roller positions.'] },
+      { type: 'text', eyebrow: '02 / Stocking', h2: 'More tiers, more birds per square metre', paras: ['China’s 2023 MARA guidance gives about 30–60 birds per square metre of house for 4–8 tiers, and about 75–90 for 10–12 tiers.', 'The in-cage belts share that load between them. The lateral belt, the inclined belt and the drives do not, so size them for the whole house.'] },
+      { type: 'table', eyebrow: '03 / Row end', h2: 'Three things to check at the row end', head: ['Check', 'Practice'], rows: [
+        ['Where the manure lands', 'On the near 1/3–1/2 of the lateral belt (T/CAAA 152—2025 draft)'],
+        ['Floor pit', 'Where the lateral belt runs in a pit, waterproof the pit (Nanjing DB3201/T 1024—2020)'],
+        ['Inclined belt', 'Wide enough for everything the lateral belt delivers; the angle follows from the height and the run available'],
+      ] },
+      { type: 'text', eyebrow: '04 / Joints', h2: 'Plan for the joints', paras: ['In-cage belts are usually threaded through the cage and welded into a loop on site, so every belt needs at least one joint. The example house has at least 20 joints at 4 tiers and 60 at 12.', 'Let new belt acclimatise in the house for 12 hours first. The T/CAAA 152—2025 draft calls for welding at 10 °C or above, and no welding below 0 °C. <a href="/guides/how-to-weld-a-pp-manure-belt/">How to weld a PP manure belt</a>.'] },
+      { type: 'text', eyebrow: 'Sources', h2: 'References', bullets: [MARA, CAAA, NJ] },
+    ],
+    faq: [
+      { q: 'Does an 8-tier house need 8 lateral belts?', a: 'No. Each tier has its own longitudinal belt, and all of them drop onto one lateral belt at the row end.' },
+      { q: 'How much load must an in-cage belt carry?', a: 'The Nanjing local standard DB3201/T 1024—2020 specifies not less than 4.8 kg/m². It is a local standard, not a national figure.' },
+      { q: 'Is a manure belt compulsory above a certain number of tiers?', a: 'We know of no mandate by tier count. MARA’s 2023 guidance, which is advisory, calls for belt manure removal in 4–12 tier houses.' },
+    ],
+  },
+  zh: {
+    title: '4 层、8 层、12 层蛋鸡笼要配几条清粪带｜星华兴（SCS）',
+    description: '4 层、8 层、12 层层叠蛋鸡笼各要几条清粪带，用量怎么估，层数多了横向带、斜向带要注意什么。',
+    nav: '按层数配带', eyebrow: '选型指南',
+    h1: '4\u00a0层、8\u00a0层、12\u00a0层蛋鸡笼，清粪带怎么配',
+    lead: '每列每层一条带。列数一样，12 层的笼内带是 4 层的三倍，这些粪最后都落到尾端同一条横向带上。',
+    heroAlt: '从下往上看层叠笼，每层都有白色清粪带',
+    cta: '发张鸡舍照片，三段一起配',
+    sections: [
+      { type: 'table', eyebrow: '举例', h2: '层数变了，什么跟着变', intro: '假设一栋鸡舍 5 列，每列 100 米，带宽 1.2 米，每条带绕辊和张紧余量 4 米。您的数以笼厂图纸为准。', head: ['', '4 层', '8 层', '12 层'], rows: [
+        ['每列笼内带', '4 条', '8 条', '12 条'],
+        ['全舍笼内带', '20 条', '40 条', '60 条'],
+        ['总长度', '4,080 米', '8,160 米', '12,240 米'],
+        ['总面积', '4,896 ㎡', '9,792 ㎡', '14,688 ㎡'],
+        ['尾端横向带', '1 条', '1 条', '1 条'],
+      ] },
+      { type: 'text', eyebrow: '01 / 用量', h2: '用量怎么估', paras: ['<strong>用量（㎡）≈ 带宽 ×（列长 × 2 ＋ 余量）× 层数 × 列数。</strong>', '列长乘 2，是因为带子是闭环：上段承粪，下段回程。余量是绕过两端辊子和张紧要用的长度。上面的例子里，一条带长 100 × 2 ＋ 4 ＝ 204 米。', '这个数做预算用。下料长度按笼厂图纸和辊子位置定。'] },
+      { type: 'text', eyebrow: '02 / 密度', h2: '层数越多，每平方米的鸡越多', paras: ['农业农村部 2023 年指导意见写的是，4–8 层每平方米约 30–60 只，10–12 层约 75–90 只。', '笼内带每层分担一份，横向带、斜向带和动力接的是整栋的粪，要按整栋算。'] },
+      { type: 'table', eyebrow: '03 / 尾端', h2: '尾端核对三处', head: ['核对处', '做法'], rows: [
+        ['落粪点', '落在横向带近端 1/3–1/2 处（T/CAAA 152—2025 征求意见稿）'],
+        ['地槽', '横向带设在地槽里的，地槽要防水（南京市 DB3201/T 1024—2020）'],
+        ['斜向带', '宽度接得住横向带送来的粪，角度由高度差和水平长度算出'],
+      ] },
+      { type: 'text', eyebrow: '04 / 接头', h2: '接头要提前排', paras: ['笼内带一般穿进笼架后在现场焊成环，每条至少一个接头。上面的例子，4 层至少 20 个，12 层至少 60 个。', '新带先在鸡舍里放 12 小时。T/CAAA 152—2025 征求意见稿写的是焊接环境温度宜不低于 10 ℃，低于 0 ℃ 不应焊接。<a href="/zh/guides/how-to-weld-a-pp-manure-belt/">PP 清粪带怎么焊</a>。'] },
+      { type: 'text', eyebrow: '出处', h2: '参考资料', bullets: [MARA_ZH, CAAA_ZH, NJ_ZH] },
+    ],
+    faq: [
+      { q: '8 层笼要配 8 条横向带吗？', a: '不用。每层一条的是纵向带，各层的粪都落到尾端同一条横向带上。' },
+      { q: '笼内带要承重多少？', a: '南京市地方标准 DB3201/T 1024—2020 写的是不低于 4.8 kg/m²，是地方标准，不是全国统一数值。' },
+      { q: '几层以上必须用清粪带？', a: '没有查到按层数划线的强制规定。农业农村部 2023 年指导意见是技术指导，要求 4–12 层立体养殖采用传送带清粪。' },
+    ],
+  },
+};
+
+const quotes: PageDef = {
+  key: 'guide-quotes', path: 'guides/how-to-compare-manure-belt-quotes/', template: 'guide', parents: ['guides'], heroImg: 'client-truck-rolls', ogKey: 'contact', productField: 'pp',
+  guide: { published: '2026-12-20', updated: '2026-12-20', related: ['pp', 'welder', 'accessories'] },
+  en: {
+    title: 'How to Compare Manure Belt Quotes | SCS',
+    description: 'Per metre, per square metre or per roll: how to convert manure belt quotes to one unit, and the five lines that must match before the price means anything.',
+    nav: 'Comparing quotes', eyebrow: 'Buying guide',
+    h1: 'How to compare manure belt quotes',
+    lead: 'Convert every quote to a price per square metre, then check that thickness, material, width, joint and freight are the same. Only then compare the price.',
+    heroAlt: 'Flatbed truck loaded with palletised rolls of belt',
+    cta: 'Send a photo of your cage for a written quotation',
+    sections: [
+      { type: 'table', eyebrow: '01 / Units', h2: 'Convert to one unit', head: ['Quoted per', 'Price per m² is', 'Example'], rows: [
+        ['Linear metre', 'Price ÷ belt width in metres', 'Width 1.2 m: divide by 1.2'],
+        ['Roll', 'Price ÷ (roll length × width)', 'Roll of 100 m × 1.2 m: divide by 120'],
+        ['Square metre', 'No change', 'Check whether the return run is counted'],
+      ] },
+      { type: 'text', eyebrow: '02 / Quantity', h2: 'Check that the quantity is the same', paras: ['A manure belt is a closed loop, so each belt is about twice the row length plus an allowance for the rollers and the take-up. A quote that counts only the upper run shows about half the belt you need.', 'The formula and a worked example are in <a href="/guides/manure-belts-by-tier-count/">belts by tier count</a>.'] },
+      { type: 'table', eyebrow: '03 / Specification', h2: 'Five lines that must match', head: ['Line', 'What to look for'], rows: [
+        ['Thickness', 'Stated in millimetres. 1.0 and 1.2 mm are common for PP in stacked layer cages'],
+        ['Material', 'Stated in words. “PP” alone says nothing about fillers; MARA 2023 recommends virgin polypropylene'],
+        ['Width and length', 'Taken from your cage drawing or cage floor, not from the old belt'],
+        ['Joint', 'Method, and whether it is made at the factory or on site'],
+        ['Freight', 'What the price includes, and where delivery ends'],
+      ] },
+      { type: 'text', eyebrow: '04 / Life', h2: 'Be careful with service life in years', paras: ['Published figures vary widely and rarely state the test conditions. Life depends on the material, the tension, the rollers, the cleaning and whether the belt edge rubs the frame.', 'Compare what can be measured: thickness, width, material and joint. Ask for the warranty term, and for what it counts as a product defect, in writing.'] },
+      { type: 'text', eyebrow: '05 / Our quotes', h2: 'How we quote', paras: ['We do not publish prices, because they depend on material, thickness, width, quantity, joint and delivery terms. Send a photo of your cage. We work out the sizes, confirm them with you, and put material, thickness, width, length, quantity and joint method in writing before production.'] },
+      { type: 'text', eyebrow: 'Sources', h2: 'References', bullets: [MARA, 'SCS <a href="/faq/">FAQ</a> and <a href="/quality/">quality page</a>'] },
+    ],
+    faq: [
+      { q: 'Why is one quote much lower than another?', a: 'Check the thickness, the material and the quantity first. A thinner belt, an unstated material or a quantity that leaves out the return run all lower the figure.' },
+      { q: 'How do I convert a price per metre to a price per square metre?', a: 'Divide by the belt width in metres. For a belt 1.2 m wide, divide by 1.2.' },
+    ],
+  },
+  zh: {
+    title: '清粪带报价怎么比：按米、按平方、按卷｜星华兴（SCS）',
+    description: '清粪带有按米报的、按平方报的、按卷报的。先换成同一单位，再对齐厚度、用料、尺寸、接头、运费五项。',
+    nav: '报价怎么比', eyebrow: '选型指南',
+    h1: '清粪带报价怎么比',
+    lead: '先都换成每平方米价，再看厚度、用料、尺寸、接头、运费是不是一样，最后才比价钱。',
+    heroAlt: '平板车上码放整齐的带卷',
+    cta: '发张笼子照片，给您一份书面报价',
+    sections: [
+      { type: 'table', eyebrow: '01 / 单位', h2: '换成同一单位', head: ['报价方式', '每平方米价', '举例'], rows: [
+        ['按延长米', '单价 ÷ 带宽（米）', '带宽 1.2 米，除以 1.2'],
+        ['按卷', '每卷价 ÷（卷长 × 带宽）', '一卷 100 米 × 1.2 米，除以 120'],
+        ['按平方米', '不用换', '看回程那一段算没算进去'],
+      ] },
+      { type: 'text', eyebrow: '02 / 数量', h2: '数量对不对得上', paras: ['清粪带是闭环，一条带约等于列长的 2 倍，再加绕辊和张紧的余量。只算上段的报价，数量大约只有实际要用的一半。', '公式和例子看<a href="/zh/guides/manure-belts-by-tier-count/">按层数配带</a>。'] },
+      { type: 'table', eyebrow: '03 / 规格', h2: '五项要一样', head: ['项目', '看什么'], rows: [
+        ['厚度', '写毫米数。层叠蛋鸡笼的 PP 带常见 1.0 和 1.2 毫米'],
+        ['用料', '写清楚是什么料。只写“PP”看不出填料多少；农业农村部 2023 年指导意见推荐全新聚丙烯'],
+        ['宽度和长度', '按笼厂图纸或笼底来，不照旧带子量'],
+        ['接头', '用什么方法，厂里接还是现场焊'],
+        ['运费', '价格里包不包，送到哪里为止'],
+      ] },
+      { type: 'text', eyebrow: '04 / 寿命', h2: '“能用几年”要多问一句', paras: ['公开的说法差别很大，大多不写测试条件。寿命看用料、张紧、辊子、清理，还有带边蹭不蹭笼架。', '比能量出来的：厚度、宽度、用料、接头。质保多久、哪些算质量问题，请对方书面写明。'] },
+      { type: 'text', eyebrow: '05 / 我们的报价', h2: '我们怎么报价', paras: ['网站上不挂价格，因为价格要看材质、厚度、宽度、用量、接头和交货条件。发张笼子照片就行，尺寸我们来算，跟您确认后，把材质、厚度、宽度、长度、数量和接头方式写进报价单，再生产。'] },
+      { type: 'text', eyebrow: '出处', h2: '参考资料', bullets: [MARA_ZH, '星华兴<a href="/zh/faq/">常见问题</a>和<a href="/zh/quality/">质量页</a>'] },
+    ],
+    faq: [
+      { q: '为什么有的报价低很多？', a: '先看厚度、用料和数量。带子薄一点、用料没写明、回程没算进去，价格都会显得低。' },
+      { q: '每米价怎么换成每平方米价？', a: '除以带宽（米）。带宽 1.2 米，就除以 1.2。' },
+    ],
+  },
+};
+
+const arrival: PageDef = {
+  key: 'guide-arrival', path: 'guides/how-to-check-a-manure-belt-on-arrival/', template: 'guide', parents: ['guides'], heroImg: 'ai-calipers-16x9', ogKey: 'quality', productField: 'pp',
+  guide: { published: '2026-12-20', updated: '2026-12-20', related: ['pp', 'welder', 'accessories'] },
+  en: {
+    title: 'How to Check a Manure Belt on Arrival | SCS',
+    description: 'Check a new manure belt before it goes into the cage: paperwork, thickness, width, length, edges and joint plan. What to measure, where, and what to do next.',
+    nav: 'Checking a delivery', eyebrow: 'Buying guide',
+    h1: 'How to check a manure belt on arrival',
+    lead: 'Measure thickness and width at several points and compare them with the quotation before the belt goes into the cage. A caliper, a tape and the quotation are all you need.',
+    heroAlt: 'Illustration: gloved hands measuring belt thickness with a vernier caliper',
+    cta: 'Found a problem? Send us the photos',
+    sections: [
+      { type: 'steps', eyebrow: 'In order', h2: 'Six checks before installing', items: [
+        { t: 'Paperwork', b: 'Compare the delivery with the quotation: material, thickness, width, length, quantity, joint method.' },
+        { t: 'Thickness', b: 'Caliper at several points across the width, on a flat, slack part of the belt. Write the readings down.' },
+        { t: 'Width', b: 'Tape across the full width, at several points, with the belt lying flat.' },
+        { t: 'Length', b: 'Enough for the loop: about twice the row length plus roller wrap and take-up.' },
+        { t: 'Edges and surface', b: 'Look along both edges for nicks, splits and waves, and over the surface for deep creases.' },
+        { t: 'Joint plan', b: 'Confirm that the welding method suits the material before the belt is cut.' },
+      ] },
+      { type: 'text', eyebrow: '01 / Why now', h2: 'Check before you cut or weld', paras: ['Once a belt has been cut, threaded and welded into a loop, it is hard to compare it with the quotation and harder to send it back.', 'That is also why the figures need to be on the quotation to begin with. A belt cannot be checked against “standard width” or “as agreed”. See <a href="/guides/how-to-compare-manure-belt-quotes/">what a quotation should state</a>.'] },
+      { type: 'text', eyebrow: '02 / Width', h2: 'Compare with the cage, not with the old belt', paras: ['Belts stretch in use and narrow as they stretch, so a new belt that matches the cage will often look wider than the old one. The reference is the quotation, and behind it the cage drawing or the clear width of the cage floor.'] },
+      { type: 'list', eyebrow: '03 / Then', h2: 'From the delivery to the first run', items: ['Leave the new belt in the house for 12 hours before installing.', 'Weld at 10 °C or above, and never below 0 °C (T/CAAA 152—2025 draft).', 'Tension both sides evenly, only until the belt stops slipping.', 'Run the belt empty before birds go in.', 'Lock out power before adjusting tension, cleaning rollers or making a joint.'] },
+      { type: 'callout', tone: 'note', title: 'If something does not match', body: 'Stop before cutting. Photograph the reading on the caliper or tape, the roll and the paperwork, and send them to the supplier with the order details.' },
+      { type: 'text', eyebrow: 'Sources', h2: 'References', bullets: [CAAA, 'SCS <a href="/quality/">quality page</a>: how an order is built and checked'] },
+    ],
+    faq: [
+      { q: 'Do these checks tell me how long the belt will last?', a: 'No. They tell you whether you received what you ordered. Life depends on material, tension, rollers and cleaning.' },
+      { q: 'Should I ask for a sample first?', a: 'Ask when you enquire. Check that the sample is the same material and thickness as the bulk order.' },
+      { q: 'What should I send if a belt has a problem?', a: 'Purchase date, cage model, tiers, row length, belt material and thickness, and photos or a short video taken with the system stopped.' },
+    ],
+  },
+  zh: {
+    title: '清粪带到货怎么验：装之前查 6 项｜星华兴（SCS）',
+    description: '新清粪带装进笼子之前要查什么：单据、厚度、宽度、长度、带边、接头。量哪里，对不上怎么办。',
+    nav: '到货怎么验', eyebrow: '选型指南',
+    h1: '清粪带到货怎么验',
+    lead: '装之前，厚度和宽度多量几处，跟报价单对一遍。一把卡尺、一把卷尺、一张报价单就够了。',
+    heroAlt: '示意图：戴手套的手用游标卡尺量带子厚度',
+    cta: '发现不对？把照片发给我们',
+    sections: [
+      { type: 'steps', eyebrow: '按顺序', h2: '装之前查 6 项', items: [
+        { t: '单据', b: '和报价单对：材质、厚度、宽度、长度、数量、接头方式。' },
+        { t: '厚度', b: '带子放平放松，用卡尺沿带宽多点量，把数记下来。' },
+        { t: '宽度', b: '带子铺平，用卷尺量全宽，多量几处。' },
+        { t: '长度', b: '够不够接成环：约列长的 2 倍，加绕辊和张紧余量。' },
+        { t: '带边和带面', b: '顺着两边看有没有缺口、裂口、波浪边，带面有没有很深的折痕。' },
+        { t: '接头', b: '裁带之前，确认焊法和材质对得上。' },
+      ] },
+      { type: 'text', eyebrow: '01 / 时间', h2: '裁带、焊接之前就查', paras: ['带子一旦裁了、穿进笼架、焊成环，再跟报价单对就难了，退换更难。', '所以报价单上先要有数。只写“标准宽度”“按约定”，到货没法对。看<a href="/zh/guides/how-to-compare-manure-belt-quotes/">报价单要写清什么</a>。'] },
+      { type: 'text', eyebrow: '02 / 宽度', h2: '跟笼子对，不跟旧带子对', paras: ['带子用久会拉长、变窄，所以尺寸正确的新带，看上去常常比旧带宽。要对的是报价单，报价单的数又来自笼厂图纸或笼底净宽。'] },
+      { type: 'list', eyebrow: '03 / 接下来', h2: '从到货到试车', items: ['新带先在鸡舍里放 12 小时再装。', '焊接环境温度宜不低于 10 ℃，低于 0 ℃ 不焊（T/CAAA 152—2025 征求意见稿）。', '两边均匀张紧，紧到不打滑即可。', '上鸡前空转试车。', '调张紧、清辊子、做接头前先断电上锁。'] },
+      { type: 'callout', tone: 'note', title: '对不上怎么办', body: '先别裁。把卡尺或卷尺上的读数、带卷和单据拍下来，连同订单信息发给供货方。' },
+      { type: 'text', eyebrow: '出处', h2: '参考资料', bullets: [CAAA_ZH, '星华兴<a href="/zh/quality/">质量页</a>：一张订单怎么做、怎么核'] },
+    ],
+    faq: [
+      { q: '验完就知道能用几年吗？', a: '不能。验货只能看收到的和订的是不是一样。寿命看用料、张紧、辊子和清理。' },
+      { q: '要不要先看样品？', a: '询价时提出来。样品要和大货同料、同厚度。' },
+      { q: '带子有问题要发什么？', a: '购买时间、笼型、层数、列长、带子材质和厚度，再加照片或短视频，停机后拍。' },
+    ],
+  },
+};
+
+const welding: PageDef = {
+  key: 'guide-welding', path: 'guides/how-to-weld-a-pp-manure-belt/', template: 'guide', parents: ['guides'], heroImg: 'ai-weld-seam-16x9', ogKey: 'welder', productField: 'welder',
+  guide: { published: '2026-12-20', updated: '2026-12-20', related: ['welder', 'pp', 'egg-belts'] },
+  en: {
+    title: 'How to Weld a PP Manure Belt: Method and Joint Check | SCS',
+    description: 'PP manure belts are joined by ultrasonic or hot-plate welding, not RF. Which method suits which belt, the right temperature, and how to check the joint.',
+    nav: 'Welding a PP belt', eyebrow: 'Buying guide',
+    h1: 'How to weld a PP manure belt',
+    lead: 'Use ultrasonic or hot-plate welding. RF welding generally does not work on PP. Weld at 10 °C or above, keep the joint square, and let it cool before tensioning.',
+    heroAlt: 'Illustration: an ultrasonic horn sealing an overlapped white belt seam',
+    cta: 'Ask about our ultrasonic welder',
+    sections: [
+      { type: 'table', eyebrow: '01 / Method', h2: 'Match the method to the belt', head: ['Method', 'Suits', 'Does not suit'], rows: [
+        ['Ultrasonic', 'PP manure belts', 'Welding PP to a different plastic'],
+        ['Hot-plate', 'PP manure belts', 'Welding PP to a different plastic'],
+        ['RF / high-frequency', 'PVC and other polar plastics', 'PP, generally'],
+        ['Hot-air', 'Patching small holes and edges', 'Main joints'],
+        ['Sewing', 'Egg belts, ends overlapping at least 10 cm (T/CAAA 152—2025 draft)', '—'],
+      ] },
+      { type: 'text', eyebrow: '02 / Principle', h2: 'Why ultrasonic works on PP', paras: ['PP is non-polar, so a high-frequency field does not heat it the way it heats PVC. An ultrasonic horn vibrates instead, commonly at 20 kHz or 40 kHz. Friction where the two layers meet melts the plastic, and it fuses as it cools.', 'Weld like with like. PP and PE cannot be reliably welded together.'], img: { img: 'client-welder-bench', alt: 'Ultrasonic welder units being assembled on a workbench', caption: 'Our welder units in assembly.', ratio: '4/3' } },
+      { type: 'steps', eyebrow: '03 / On site', h2: 'Making the joint', items: [
+        { t: 'Lock out', b: 'Cut and lock the power to the manure system.' },
+        { t: 'Acclimatise', b: 'Leave new belt in the house for 12 hours, and check the temperature: 10 °C or above, never below 0 °C.' },
+        { t: 'Thread and square up', b: 'Thread the belt through the cage, then cut and align the ends square to the belt.' },
+        { t: 'Test weld', b: 'Weld an offcut of the same belt and confirm the settings before the real joint.' },
+        { t: 'Weld', b: 'Follow the welder manual. Keep hands clear of the horn.' },
+        { t: 'Cool and check', b: 'Let the joint cool, inspect it, then tension the belt and run it empty.' },
+      ] },
+      { type: 'list', eyebrow: '04 / Check', h2: 'What a good joint looks like', items: ['Flat weld face', 'Even weld points', 'Sealed edges all round', 'No gaps or burrs', 'Square to the belt. A skewed joint makes the belt run to one side'], img: { img: 'client-welder-unit', alt: 'SCS ultrasonic spot welder: control box with handheld welding gun', caption: 'SCS ultrasonic welder with handheld gun.' } },
+      { type: 'text', eyebrow: 'Sources', h2: 'References', bullets: [CAAA, 'SCS <a href="/products/ultrasonic-welder/">ultrasonic welder</a> page'] },
+    ],
+    faq: [
+      { q: 'Should the belt be welded at the factory or on the farm?', a: 'In-cage belts are usually threaded through the cage and welded on site, so a welder that can be carried into the house is useful.' },
+      { q: 'What is the difference between 20 kHz and 40 kHz?', a: 'It is the number of vibrations per second: 20,000 or 40,000. Test-weld your own belt to decide.' },
+      { q: 'Can I weld a belt in winter?', a: 'Only if the house is warm enough. The T/CAAA 152—2025 draft calls for 10 °C or above and no welding below 0 °C.' },
+      { q: 'Why does the belt run to one side after a new joint?', a: 'The joint may not be square. Also check for manure on the rollers, a misaligned roller, an uneven frame and uneven tension. Lock out power before checking.' },
+    ],
+  },
+  zh: {
+    title: 'PP 清粪带怎么焊：焊法、温度、验接头｜星华兴（SCS）',
+    description: 'PP 清粪带用超声波焊或热熔焊，一般不能用高频焊。什么带配什么焊法，多少度能焊，接头怎么验。',
+    nav: 'PP 清粪带怎么焊', eyebrow: '选型指南',
+    h1: 'PP 清粪带怎么焊',
+    lead: '用超声波焊或热熔焊，高频焊一般焊不上 PP。环境温度 10 ℃ 以上再焊，接头要正，冷却后再张紧。',
+    heroAlt: '示意图：超声波焊头压在搭接的白色带子接缝上',
+    cta: '咨询我们的超声波焊机',
+    sections: [
+      { type: 'table', eyebrow: '01 / 焊法', h2: '什么带配什么焊法', head: ['焊法', '适合', '不适合'], rows: [
+        ['超声波焊', 'PP 清粪带', 'PP 和别的塑料互焊'],
+        ['热熔（热板）焊', 'PP 清粪带', 'PP 和别的塑料互焊'],
+        ['高频焊', 'PVC 等极性塑料', '一般不适合 PP'],
+        ['热风焊', '补小洞、补边', '整条大接头'],
+        ['缝合', '集蛋带，两端重合不小于 10 厘米（T/CAAA 152—2025 征求意见稿）', '—'],
+      ] },
+      { type: 'text', eyebrow: '02 / 原理', h2: '为什么超声波能焊 PP', paras: ['PP 是非极性材料，高频电场不能像加热 PVC 那样把它加热。超声波靠焊头振动，常见 20 kHz 或 40 kHz，两层带子的接触面摩擦生热熔化，停下来冷却就成了焊缝。', '同种材料相焊。PP 和 PE 不能可靠地焊在一起。'], img: { img: 'client-welder-bench', alt: '工作台上正在组装的超声波焊机', caption: '组装中的焊机。', ratio: '4/3' } },
+      { type: 'steps', eyebrow: '03 / 现场', h2: '接头怎么做', items: [
+        { t: '断电上锁', b: '先把清粪系统断电、上锁。' },
+        { t: '放一放', b: '新带在鸡舍里放 12 小时；看温度，宜不低于 10 ℃，低于 0 ℃ 不焊。' },
+        { t: '穿带、对正', b: '带子穿进笼架，两端裁齐、对正。' },
+        { t: '试焊', b: '用同一种带子的边角料试焊，参数合适了再焊正式接头。' },
+        { t: '焊接', b: '按焊机说明书操作，手不要放在焊头下面。' },
+        { t: '冷却、检查', b: '焊缝冷却后检查，再张紧，空转试车。' },
+      ] },
+      { type: 'list', eyebrow: '04 / 验接头', h2: '好接头的样子', items: ['焊面平整', '焊点均匀', '四周封边', '无开缝、无毛刺', '接头要正。接头歪，带子跟着跑偏'], img: { img: 'client-welder-unit', alt: '星华兴超声波点焊机：主机和手持焊枪', caption: '星华兴超声波焊机，配手持焊枪。' } },
+      { type: 'text', eyebrow: '出处', h2: '参考资料', bullets: [CAAA_ZH, '星华兴<a href="/zh/products/ultrasonic-welder/">超声波焊机</a>页'] },
+    ],
+    faq: [
+      { q: '在厂里焊还是现场焊？', a: '笼内带一般穿进笼架后在现场焊成环，所以焊机能搬进鸡舍更方便。' },
+      { q: '20 kHz 和 40 kHz 有什么区别？', a: '是每秒振动的次数，2 万次或 4 万次。用自己的带子试焊来定。' },
+      { q: '冬天能焊吗？', a: '鸡舍里温度够才行。T/CAAA 152—2025 征求意见稿写的是宜不低于 10 ℃，低于 0 ℃ 不应焊接。' },
+      { q: '换了接头后带子往一边跑，怎么回事？', a: '可能是接头没接正。还要查辊子粘粪、辊子装歪、机架不平、两边张紧不一。检查前先断电上锁。' },
+    ],
+  },
+};
+
+/** Order on the hub page. */
+export const GUIDES: PageDef[] = [choose, material, tiers, quotes, arrival, welding];

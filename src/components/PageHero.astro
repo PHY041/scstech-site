@@ -28,7 +28,8 @@ const { page, lang, showCta = true } = Astro.props;
 const c = page[lang];
 const ui = t(lang);
 const en = lang === 'en';
-const h = (HERO as Record<string, HeroDef>)[page.key];
+// guides have no entry in hero.json: a short band with the article's own image
+const h = (HERO as Record<string, HeroDef>)[page.key] ?? { layout: 'band', img: page.heroImg };
 const layout = h.layout as 'bleed' | 'split' | 'band' | 'index' | 'mosaic';
 const key = (h.video || h.img)!;
 const m = media(key);
@@ -54,7 +55,7 @@ const mosaic = layout === 'mosaic' ? (h.mosaic ?? [key]) : [];
 const index = layout === 'index' ? (h.index ?? []).map((k) => CARDS[k]) : [];
 const hasMedia = layout === 'bleed' || layout === 'band' || layout === 'index';
 ---
-<section class:list={['phero', `phero--${layout}`]} data-phero>
+<section class:list={['phero', `phero--${layout}`, page.template === 'guide' && 'phero--guide']} data-phero>
   {hasMedia && (
     <div class="phero__media">
       {h.video

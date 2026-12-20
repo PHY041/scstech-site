@@ -66,11 +66,32 @@ export function faqPage(items: QA[]) {
   };
 }
 
+/** A guide article. Author and publisher are the company; dates are the ones shown on the page. */
+export function article(page: PageDef, lang: Lang) {
+  const c = page[lang];
+  const url = abs(urlOf(page, lang));
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: c.h1,
+    description: c.description,
+    image: `${SITE.url}/media/og/${page.ogKey ?? page.key}.jpg`,
+    datePublished: page.guide!.published,
+    dateModified: page.guide!.updated,
+    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
+    author: { '@id': `${SITE.url}/#org` },
+    publisher: { '@id': `${SITE.url}/#org` },
+    isPartOf: { '@id': `${SITE.url}/#site` },
+    mainEntityOfPage: url,
+  };
+}
+
 export function graph(page: PageDef, lang: Lang) {
   const nodes: object[] = [organization(lang), website(lang)];
   if (page.key !== 'home') nodes.push(breadcrumbs(page, lang));
   const isProduct = page.parents?.includes('products') && page.key !== 'manure-belts';
   if (isProduct) nodes.push(product(page, lang));
+  if (page.guide) nodes.push(article(page, lang));
   const f = page[lang].faq;
   if (f && f.length) nodes.push(faqPage(f));
   return { '@context': 'https://schema.org', '@graph': nodes };

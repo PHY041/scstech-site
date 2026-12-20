@@ -13,6 +13,8 @@ import Img from './Img.astro';
 import Icon from './Icon.astro';
 import Home from './Home.astro';
 import Credits from './Credits.astro';
+import GuideRows from './GuideRows.astro';
+import { GUIDES } from '../data/pages/guides';
 import { t, href } from '../lib/i18n';
 import { SITE } from '../config/site';
 import { FAQ_GROUPS } from '../data/pages/company';
@@ -33,11 +35,15 @@ const { page, lang } = Astro.props;
 const c = page[lang];
 const ui = t(lang);
 const en = lang === 'en';
-const h = (HERO as Record<string, { layout: string; video?: string; img?: string }>)[page.key];
+const h = (HERO as Record<string, { layout: string; video?: string; img?: string }>)[page.key] ?? { layout: 'band', img: page.heroImg };
 const heroKey = h ? (h.video ?? h.img) : undefined;
 const preloadSizes = heroSizes(h?.layout ?? 'cover');
 const quoteHref = `${href(lang, 'contact/')}${page.productField ? `?product=${page.productField}` : ''}#quote`;
 const related = RELATED[page.key];
+const gdate = (iso: string) => new Intl.DateTimeFormat(en ? 'en-GB' : 'zh-CN', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+/** the three guides after this one in the list, wrapping round */
+const gi = GUIDES.findIndex((g) => g.key === page.key);
+const more = gi < 0 ? [] : [1, 2, 3].map((n) => GUIDES[(gi + n) % GUIDES.length]).filter((g, i, a) => g.key !== page.key && a.indexOf(g) === i);
 ---
 {page.template === 'home' ? (
   <Home lang={lang} />
@@ -69,6 +75,54 @@ const related = RELATED[page.key];
         )}
       </div>
       {c.faq && <Faq items={c.faq} lang={lang} tone="paper-2" />}
+    </>
+  )}
+
+  {page.template === 'guides' && (
+    <>
+      <PageHero page={page} lang={lang} showCta={false} />
+      <div class="specsheet paper">
+        <section class="ss"><div class="wrap"><GuideRows guides={GUIDES} lang={lang} heading="h2" /></div></section>
+      </div>
+    </>
+  )}
+
+  {page.template === 'guide' && (
+    <>
+      <PageHero page={page} lang={lang} showCta={false} />
+      <article class="specsheet paper" data-sheet-body>
+        <div class="wrap">
+          <p class="gmeta">
+            <span>{en ? 'SCS Technology (Tianjin)' : '星华兴（SCS）'}</span>
+            <time datetime={page.guide!.updated}>{`${en ? 'Updated' : '更新于'} ${gdate(page.guide!.updated)}`}</time>
+          </p>
+        </div>
+        <Sections sections={c.sections} lang={lang} product={page.productField} page={page.key} />
+        <div class="wrap">
+          <div class="incta">
+            <p class="incta__t">{c.cta ?? (en ? 'Send a photo of your cage and we work out the sizes' : '发张笼子照片，尺寸我们来算')}</p>
+            <div class="incta__row">
+              <a class="btn btn--signal" href={quoteHref} data-track="cta_quote_inline">{ui.quote}<Icon name="arrow" /></a>
+              <a class="btn btn--ink" href={`mailto:${SITE.email}?subject=${encodeURIComponent(c.nav)}`} data-track="click_email"><Icon name="mail" />{ui.emailUs}</a>
+            </div>
+          </div>
+        </div>
+        <section class="ss ss--related" aria-labelledby="rel-h">
+          <div class="wrap">
+            <div class="ss__head"><div><p class="ss__no">{en ? 'Products' : '产品'}</p><h2 id="rel-h" class="ss__t">{ui.related}</h2></div></div>
+            <ProductRows keys={page.guide!.related} lang={lang} />
+          </div>
+        </section>
+      </article>
+      {c.faq && <Faq items={c.faq} lang={lang} tone="paper-2" />}
+      <div class="specsheet paper">
+        <section class="ss" aria-labelledby="more-h">
+          <div class="wrap">
+            <div class="ss__head"><h2 id="more-h" class="ss__t">{en ? 'More guides' : '其他指南'}</h2></div>
+            <GuideRows guides={more} lang={lang} />
+          </div>
+        </section>
+      </div>
     </>
   )}
 
