@@ -5,7 +5,7 @@ import { PAGES } from '../data/pages/index';
 /** Which data file holds each page's text, by page key. Anything not listed here is in products.ts. */
 const FILES: Record<string, string[]> = {
   home: ['home', 'homeBlocks'],
-  'layer-cages': ['solutions'], 'broiler-breeder': ['solutions'],
+  'layer-cages': ['solutions'], 'broiler-breeder': ['solutions'], guides: ['guides'],
   quality: ['company'], faq: ['company'], about: ['company'], contact: ['company'], privacy: ['company'], credits: ['company'],
 };
 
@@ -27,7 +27,8 @@ export function GET() {
     const zh = `${SITE.url}/zh/${p.path}`;
     const alt = `<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${zh}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
     const pr = p.path === '' ? '1.0' : p.template === 'legal' ? '0.2' : p.path.startsWith('products') ? '0.9' : '0.7';
-    const day = lastmod(FILES[p.key] ?? ['products']);
+    // articles carry their own date, so adding one does not re-date the others
+    const day = p.guide ? p.guide.updated : lastmod(FILES[p.key] ?? ['products']);
     const mod = day ? `<lastmod>${day}</lastmod>` : '';
     return [en, zh].map((u) => `<url><loc>${u}</loc>${alt}${mod}<priority>${pr}</priority></url>`);
   });

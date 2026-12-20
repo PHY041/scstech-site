@@ -41,11 +41,13 @@ export interface LangContent {
 export interface PageDef {
   key: string;
   path: string; // '' = home; otherwise 'products/manure-belts/pp/' (EN path, ZH = 'zh/' + path)
-  template: 'standard' | 'home' | 'contact' | 'calculator' | 'faq' | 'legal';
+  template: 'standard' | 'home' | 'contact' | 'calculator' | 'faq' | 'legal' | 'guides' | 'guide';
   parents?: string[]; // page keys for breadcrumbs
   heroImg: string;
   productField?: string; // pre-fill value for the quote form
   schemaProduct?: { material?: string; madeBySCS?: boolean };
+  ogKey?: string; // share image of another page (public/media/og/<ogKey>.jpg); default = key
+  guide?: { published: string; updated: string; related: string[] }; // articles only: ISO dates, product card keys
   en: LangContent;
   zh: LangContent;
 }

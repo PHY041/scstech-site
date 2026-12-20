@@ -2,11 +2,12 @@ import type { PageDef, Lang } from '../../lib/types';
 import { home } from './home';
 import { productsHub, manureHub, pp, pvc, rubber, lateral, inclined, egg, welder, accessories } from './products';
 import { layerCages, broiler } from './solutions';
+import { guidesHub, GUIDES } from './guides';
 import { quality, faq, about, contact, privacy, credits } from './company';
 
 export const PAGES: PageDef[] = [
   home, productsHub, manureHub, pp, pvc, rubber, lateral, inclined, egg, welder, accessories,
-  layerCages, broiler, quality, faq, about, contact, privacy, credits,
+  layerCages, broiler, guidesHub, ...GUIDES, quality, faq, about, contact, privacy, credits,
 ];
 
 export const BY_KEY: Record<string, PageDef> = Object.fromEntries(PAGES.map((p) => [p.key, p]));

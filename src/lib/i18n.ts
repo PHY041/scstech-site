@@ -186,6 +186,7 @@ export const NAV = {
   ],
   top: [
     { path: 'quality/', en: 'Quality', zh: '质量' },
+    { path: 'guides/', en: 'Buying guides', zh: '选型指南' },
     { path: 'faq/', en: 'FAQ', zh: '常见问题' },
     { path: 'about/', en: 'About', zh: '关于我们' },
   ],
