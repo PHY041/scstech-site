@@ -268,3 +268,11 @@ html[lang="zh-CN"] .film__line { max-width: 16em; line-height: 1.3; letter-spaci
   html[lang="zh-CN"] .hero__t { font-stretch: 100%; letter-spacing: 0; }
   .mini div, .how__spec div { grid-template-columns: 5.5rem minmax(0, 1fr); }
 }
+
+/* Home hero trust strip (above the fold, below the lead) */
+.trust-strip{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:1.1rem 0 1.4rem;padding:0;list-style:none}
+.trust-strip__item{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:.8125rem;line-height:1.3;letter-spacing:.01em;color:var(--fg-2,#d8dbe0);background:rgba(0,0,0,.18)}
+.trust-strip__ico{width:1rem;height:1rem;flex:none;opacity:.9}
+.paper .trust-strip__item,.paper-2 .trust-strip__item{border-color:rgba(0,0,0,.14);color:var(--steel,#4a4f57);background:rgba(0,0,0,.03)}
+@media(max-width:520px){.trust-strip__item{font-size:.75rem;padding:.35rem .65rem}}
+@media(prefers-reduced-motion:reduce){.trust-strip__ico{transition:none}}
