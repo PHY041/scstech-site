@@ -9,7 +9,7 @@ export const SITE = {
   shortEn: 'SCS',
   shortZh: '星华兴（SCS）',
   foundingDate: '2022-08-02',
-  email: 'frank@scstech.com.cn',
+  email: 'sales@scsbelt.com',
   mobile: { tel: '+8613920075127', display: '+86 139 2007 5127', displayZh: '139 2007 5127' },
   office: { tel: '+862229319339', display: '+86 22 2931 9339', displayZh: '022-2931 9339' },
   /** WeChat ID = the mobile number (FACTS A13). */

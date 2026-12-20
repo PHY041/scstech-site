@@ -191,6 +191,7 @@ export const about: PageDef = {
         ['Headquarters', 'Tianjin, China'],
         ['Products', 'Manure belts, egg collection belts, ultrasonic belt welders, accessories'],
         ['Website', 'scsbelt.com · scstech.com.cn'],
+        ['Name check', 'Companies with similar names are not related to us. Go by the full legal name above.'],
       ] },
       { type: 'expos', eyebrow: '03 / Industry', h2: 'Trade shows & industry' },
     ],
@@ -215,6 +216,7 @@ export const about: PageDef = {
         ['总部', '天津'],
         ['产品', '清粪带、集蛋带、超声波焊机、配件'],
         ['官网', 'scsbelt.com · scstech.com.cn'],
+        ['名称核对', '名称相近的公司与我们无关，请以上面的全称为准。'],
       ] },
       { type: 'expos', eyebrow: '03 / 行业', h2: '参展与行业活动' },
     ],
@@ -229,7 +231,7 @@ export const contact: PageDef = {
   key: 'contact', path: 'contact/', template: 'contact', heroImg: 'client-truck-rolls',
   en: {
     title: 'Contact SCS | PP Manure Belt, Ultrasonic Welder',
-    description: 'Send a photo of your cage on WhatsApp, WeChat or by email, or leave your number, and we confirm the sizes with you. WeChat and mobile +86 139 2007 5127, frank@scstech.com.cn.',
+    description: 'Send a photo of your cage on WhatsApp, WeChat or by email, or leave your number, and we confirm the sizes with you. WeChat and mobile +86 139 2007 5127, sales@scsbelt.com.',
     nav: 'Contact', eyebrow: 'Contact',
     h1: 'Contact us',
     lead: 'One tap on WeChat, phone or email. Send a photo of your cage and we take it from there.',
@@ -237,7 +239,7 @@ export const contact: PageDef = {
     sections: [],
     faq: [
       { q: 'Are the mobile number and WeChat the same?', a: 'Yes — +86 139 2007 5127 for both.' },
-      { q: 'What file formats can I send?', a: 'Email drawings, photos and spec sheets in any common format to frank@scstech.com.cn, or send them on WeChat.' },
+      { q: 'What file formats can I send?', a: 'Email drawings, photos and spec sheets in any common format to sales@scsbelt.com, or send them on WeChat.' },
     ],
   },
   zh: {
@@ -250,7 +252,7 @@ export const contact: PageDef = {
     sections: [],
     faq: [
       { q: '手机和微信是一个号吗？', a: '是，都是 139 2007 5127。' },
-      { q: '能发什么格式的文件？', a: '图纸、照片、尺寸表请发邮件到 frank@scstech.com.cn，常见格式都可以；也可以微信发。' },
+      { q: '能发什么格式的文件？', a: '图纸、照片、尺寸表请发邮件到 sales@scsbelt.com，常见格式都可以；也可以微信发。' },
     ],
   },
 };
@@ -264,7 +266,7 @@ export const privacy: PageDef = {
       { type: 'text', h2: 'What we collect', paras: ['When you contact us by WhatsApp, WeChat, phone or email, we receive what you send: your name and contact details, photos, drawings and your message. If you use the short form on this site, your name, contact details, the product you chose, your message, the page you sent it from and your approximate location (country and city, from your IP address) are e-mailed to our sales team. We use them only to answer your enquiry.'] },
       { type: 'text', h2: 'How we use it', paras: ['We use these details only to answer you, work out the sizes and prepare a quotation, and follow up. We do not sell them.'] },
       { type: 'text', h2: 'Cookies', paras: ['This site does not use advertising or tracking cookies. Your browser may remember small preferences (such as whether you paused the animation) on your own device.'] },
-      { type: 'text', h2: 'Contact', paras: ['To ask what we hold about you or to have it deleted, write to <a href="mailto:frank@scstech.com.cn">frank@scstech.com.cn</a>.'] },
+      { type: 'text', h2: 'Contact', paras: ['To ask what we hold about you or to have it deleted, write to <a href="mailto:sales@scsbelt.com">sales@scsbelt.com</a>.'] },
     ],
   },
   zh: {
@@ -274,7 +276,7 @@ export const privacy: PageDef = {
       { type: 'text', h2: '我们收到什么', paras: ['您通过 WhatsApp、微信、电话或邮件联系我们时，我们会收到您发来的内容：称呼和联系方式、照片、图纸和留言。如果您使用本站的留言表，您填写的称呼、联系方式、产品、留言，以及提交页面和按 IP 推断的大致位置（国家、城市）会通过邮件发给我们的销售人员，只用于回复您的咨询。'] },
       { type: 'text', h2: '怎么使用', paras: ['这些信息只用于回复您、计算尺寸、准备报价和跟进，不会出售。'] },
       { type: 'text', h2: 'Cookie', paras: ['本站不使用广告或跟踪类 Cookie。浏览器可能在您自己的设备上记住一些小设置（例如是否暂停了动画）。'] },
-      { type: 'text', h2: '联系', paras: ['如需查询或删除我们保存的您的信息，请写信到 <a href="mailto:frank@scstech.com.cn">frank@scstech.com.cn</a>。'] },
+      { type: 'text', h2: '联系', paras: ['如需查询或删除我们保存的您的信息，请写信到 <a href="mailto:sales@scsbelt.com">sales@scsbelt.com</a>。'] },
     ],
   },
 };
