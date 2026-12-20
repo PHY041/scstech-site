@@ -123,7 +123,7 @@ export const manureHub: PageDef = {
 export const pp: PageDef = {
   key: 'pp', path: 'products/manure-belts/pp/', template: 'standard', parents: ['products', 'manure-belts'], heroImg: 'client-pp-roll-shaft', productField: 'pp', schemaProduct: { material: 'Polypropylene (PP)', madeBySCS: true },
   en: {
-    title: 'PP Manure Belt for Any Poultry Cage System | SCS',
+    title: 'White PP Manure Belt, Width to Your Cage | SCS',
     description: 'Our main product: white polypropylene manure belt for any poultry cage system. Width to your cage, ultrasonic or hot-plate joints. Send a photo of your cage.',
     nav: 'PP manure belt', eyebrow: 'Main product',
     h1: 'PP manure belt',
@@ -175,7 +175,7 @@ export const pp: PageDef = {
     ],
   },
   zh: {
-    title: 'PP 清粪带：适配各种禽类笼养系统｜星华兴（SCS）',
+    title: '白色 PP 清粪带，宽度按您的笼子定｜星华兴（SCS）',
     description: '主打白色 PP 清粪带，适配各种禽类笼养系统。宽度按笼子定，超声波焊或热熔焊接头。发张笼子照片就行。',
     nav: 'PP 清粪带', eyebrow: '主打产品',
     h1: 'PP 清粪带',
