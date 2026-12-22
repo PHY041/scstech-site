@@ -438,5 +438,100 @@ const welding: PageDef = {
   },
 };
 
+const standards: PageDef = {
+  key: 'guide-standards', path: 'guides/stacked-layer-cage-belt-standards/', template: 'guide', parents: ['guides'], heroImg: 'client-pp-in-cages', ogKey: 'pp', productField: 'pp',
+  guide: { published: '2026-12-22', updated: '2026-12-22', related: ['pp', 'egg-belts', 'welder'] },
+  en: {
+    title: 'Stacked Layer Cage Standard: Belt Rules, Side by Side (2026)',
+    description: 'Side-by-side table of what China\'s 2023 MARA guidance, DB3201/T 1024-2020 and T/CAAA 152-2025 require for manure and egg belts in stacked layer cages.',
+    nav: 'Belt standards', eyebrow: 'Reference',
+    h1: 'Stacked layer cage belt requirements: what the standards actually say',
+    lead: 'Three documents set written rules for manure and egg belts in stacked layer houses: the 2023 MARA guidance, the Nanjing code DB3201/T 1024-2020 and the group standard T/CAAA 152-2025. They are set side by side below, quoted clause by clause, with a source list at the end.',
+    heroAlt: 'PP manure belts installed in a multi-tier cage system',
+    cta: 'Send a photo of your cage and we check the belt against these clauses',
+    sections: [
+      { type: 'text', eyebrow: 'Start here', h2: 'The short answer', paras: ['Most of what you read about manure belts and egg belts in stacked layer houses is someone\'s practice, not a rule. This page sets the written rules side by side, quotes each one, and shows what the standard does not answer. Sources are listed at the bottom with a link for every one.', 'China\'s 2023 MARA technical guidance for vertical layer production is the only national reference that prescribes how a stacked house is built and cleaned. It asks for belt-type manure removal on every tier, virgin polypropylene for the belt, and belts with anti-static, anti-ageing and anti-tracking properties. Two lower-level documents add detail: the Nanjing city standard DB3201/T 1024-2020 gives belt materials and a daily cleaning routine, and the China Animal Husbandry Association group standard T/CAAA 152-2025 covers installation, including how belts are joined.'] },
+      { type: 'table', eyebrow: 'At a glance', h2: 'The three documents', head: ['Document', 'Issued by', 'Status', 'What it covers for belts'], rows: [
+        ['Technical Guidance for Vertical Layer Production', 'MARA / National Layer Industry Technical System', 'Advisory, issued July 2023', 'Housing, equipment, manure belts, egg belts'],
+        ['DB3201/T 1024-2020, Production Layer Management Code for Stacked Cages', 'Nanjing Municipal Market Supervision', 'Local standard, 2020', 'Belt material, load, cleaning schedule'],
+        ['T/CAAA 152-2025, Installation Requirements for Stacked Layer Cage Equipment', 'China Animal Husbandry Association', 'Group standard, published 11 Dec 2025, effective 30 Jan 2026', 'Installation of the equipment, including belt joints'],
+      ], note: 'None of the three is a national mandatory standard. The first is advisory guidance, the second is a city-level standard that applies in Nanjing, and the third is a group standard written with the industry, led by a cage equipment manufacturer. They are written recommendations you can hold a supplier to, not policeable law.' },
+      { type: 'text', eyebrow: '01 / Manure belts', h2: 'Manure belts: what each document requires', paras: ['<strong>2023 MARA guidance.</strong> Translations are ours; the original wording is in the source list.', 'Belt-type manure removal on every tier: “Every tier of the cage bottom shall be equipped with a conveyor belt to clean separately; the longitudinal conveyor carries manure to the end of the house; manure is scraped off the end of each tier\'s belt and falls onto the lateral conveyor at the bottom, then is carried outside by the lateral and inclined conveyors, ensuring manure never reaches the floor.”', 'Material: “The manure conveyor belt should use virgin polypropylene material, with anti-static, anti-ageing and anti-tracking functions.”', 'Frequency: “Appropriately raise the cleaning frequency; daily removal of manure is recommended.”', 'Cage and roof: hot-dip galvanised cage panels at least 3.5 mm thick, cage wire at least 3.0 mm, and a top net above every tier “so that birds do not touch the manure belt.”'] },
+      { type: 'text', eyebrow: '02 / Nanjing code', h2: 'DB3201/T 1024-2020', paras: ['Section 5.2.8: the longitudinal manure belt is PVC or PP, and the belt\'s maximum working load is no less than 4.8 kg/m². The lateral belt sits in a floor trough, which has to be waterproofed.', 'Section 6.2.4: clean once a day, at a fixed time, preferably in the late afternoon.', 'Section 6.2.7.3: watch the belt for slipping and tracking drift on every cleaning run, and adjust as soon as it appears.'] },
+      { type: 'text', eyebrow: '03 / T/CAAA 152-2025', h2: 'T/CAAA 152-2025', paras: ['The standard is being distributed through the China Animal Husbandry Association. The parts most relevant to belts, quoted from the draft published by the association before release, concern the joint. Treat every joint figure below as coming from the draft until you hold the published text:', 'The overlap at a manure belt joint is not less than 40 mm.', 'The welded face must be flat, the weld points even, and all four edges sealed with no gap or burr.', 'Ambient temperature at welding is recommended at or above 10 °C; welding below 0 °C is not allowed, even with heat applied on the bench, because polypropylene does not fuse properly in the cold.', 'Egg belt joints are sewn, with the ends overlapping at least 100 mm and all edges finished.'] },
+      { type: 'text', eyebrow: '04 / Egg belts', h2: 'Egg belts', paras: ['MARA guidance: polypropylene of grade PP5 or above, high-toughness virgin material.', 'T/CAAA 152-2025 draft: sewn joints, ends overlapping at least 100 mm, all edges finished.', 'DB3201/T 1024-2020, section 5.2.9: the egg collection system\'s breakage rate should be below 5 per thousand.'] },
+      { type: 'table', eyebrow: '05 / By section', h2: 'Which belt material goes where', head: ['Section', 'Common material', 'Standard basis'], rows: [
+        ['Longitudinal, inside the cage', 'PP, virgin', 'MARA 2023 asks for virgin PP'],
+        ['Lateral, at the row end', 'Endless rubber; PVC also used', 'None of the three documents prescribes it'],
+        ['Inclined, out of the house', 'Endless rubber', 'None of the three documents prescribes it'],
+      ], note: 'The standards do not go beyond requiring virgin PP for the manure belt inside the cage. If a supplier tells you rubber is required for the lateral belt, ask for the document. There isn\'t one in this set. Common practice on the lateral and inclined sections is endless rubber.' },
+      { type: 'list', eyebrow: '06 / Gaps', h2: 'What none of the three documents answer', intro: 'These are the questions buyers ask us most often, and no document above settles them. We are stating the gaps, not filling them.', items: ['<strong>Belt life.</strong> No figure is given in any of the three. Claims you see elsewhere usually omit the test conditions.', '<strong>How tight the belt should be.</strong> No tension value. The practical rule is to tension only until the belt stops slipping on the drive roller, then check tracking.', '<strong>Joint strength.</strong> The draft sets geometry and temperature, not a minimum breaking or peel strength for the joint.', '<strong>Tracking tolerance.</strong> No drift figure, no alignment tolerance for the frame.', '<strong>Width and thickness.</strong> Width follows the cage; there is no universal value. Common thickness on stacked layer cages is 1.0 or 1.2 mm, which is industry practice, not a standard.', '<strong>Tier count.</strong> The MARA guidance describes 4 to 12 tier stacked housing as vertical production; it does not forbid other tier counts, and no document mandates a specific minimum.'] },
+      { type: 'steps', eyebrow: '07 / At a supplier', h2: 'How to use this at a supplier\'s site', intro: 'Bring the source list. Three checks that follow directly from the documents:', items: [
+        { t: 'Material on the quotation', b: 'Ask the belt supplier to state material on the quotation, and to confirm the longitudinal belt is virgin PP, not a filled compound. The MARA guidance is explicit about virgin PP.' },
+        { t: 'Joint specification', b: 'Ask for the joint specification: overlap, weld method, ambient temperature on the day. If the site is below 10 °C during installation, that is the conversation to have before belts are threaded, not after.' },
+        { t: 'Tracking', b: 'Ask how tracking is monitored and adjusted. The Nanjing code expects checks on every cleaning run; a supplier who cannot describe the tensioner at the idler end has not planned for it.' },
+      ] },
+      { type: 'text', eyebrow: 'Sources', h2: 'Sources', bullets: [
+        'Ministry of Agriculture and Rural Affairs (MARA) / National Layer Industry Technical System, <em>Technical Guidance for Vertical Layer Production</em>, July 2023. Full text reprinted by China Feed Market: <a href="http://www.chinafeedm.com/h-nd-21485.html" rel="nofollow">chinafeedm.com</a>',
+        'DB3201/T 1024-2020, <em>Production Layer Management Code for Stacked Cages</em>, Nanjing Municipal Market Supervision Administration, December 2020. PDF: <a href="http://amr.nanjing.gov.cn/ztzl/bzhzl/tzgg/202012/P020201201407969771574.pdf" rel="nofollow">amr.nanjing.gov.cn</a>',
+        'T/CAAA 152-2025, <em>Installation Requirements for Stacked Layer Cage Equipment</em>, China Animal Husbandry Association. Publication notice, CAAA document No. 42 of 2025, 11 December 2025: <a href="https://www.caaa.cn/uploadfile/2025/1212/20251212092607590.pdf" rel="nofollow">caaa.cn (PDF)</a>; association news item: <a href="https://www.caaa.cn/html/xh/dsj/2025/1211/733.html" rel="nofollow">caaa.cn</a>',
+        'Hubei Provincial Department of Agriculture and Rural Affairs, <em>Construction Code for Complete Stacked Layer Cage Equipment</em> (trial), 2025, section 6.5: equipment is to be run for at least 30 minutes at commissioning. PDF: <a href="https://nyt.hubei.gov.cn/bmdt/ztzl/wqzt/njgjbtzl/gjbtgs/202504/P020250427620336885063.pdf" rel="nofollow">nyt.hubei.gov.cn</a>',
+      ] },
+    ],
+    faq: [
+      { q: 'How much overlap is required at a manure belt joint?', a: 'The T/CAAA 152-2025 draft requires at least 40 mm of overlap, with a flat weld face, even weld points and all four edges sealed. Welding is recommended at 10 °C ambient or above and is not allowed below 0 °C.' },
+      { q: 'What material should a manure belt in a stacked layer house be?', a: 'China\'s 2023 MARA technical guidance for vertical layer production calls for virgin polypropylene with anti-static, anti-ageing and anti-tracking properties. The Nanjing code DB3201/T 1024-2020 accepts PVC or PP for the longitudinal belt, with a working load of at least 4.8 kg/m².' },
+      { q: 'How often should manure belts be run in a stacked layer house?', a: 'The 2023 MARA guidance recommends daily removal. DB3201/T 1024-2020 specifies one cleaning per day at a fixed time, preferably in the late afternoon.' },
+      { q: 'How are egg belts joined?', a: 'The T/CAAA 152-2025 draft specifies sewn joints with at least 100 mm of end overlap and all edges finished. The MARA guidance asks for PP5 or higher grade high-toughness virgin polypropylene for egg belts.' },
+      { q: 'What tier range does China\'s guidance allow for stacked layer housing?', a: 'The 2023 MARA guidance describes vertical (multi-tier) production as 4 to 12 tier stacked housing. It does not mandate a minimum tier count and no document in this set forbids other counts.' },
+    ],
+  },
+  zh: {
+    title: '层叠式蛋鸡笼清粪带、集蛋带标准对照（2026）｜星华兴（SCS）',
+    description: '把农业农村部 2023 年指导意见、南京市 DB3201/T 1024—2020 和 T/CAAA 152—2025 对层叠笼清粪带、集蛋带的条文并排列出，逐条注明出处。',
+    nav: '带子标准对照', eyebrow: '标准资料',
+    h1: '层叠式蛋鸡笼清粪带、集蛋带：三份文件到底怎么写的',
+    lead: '层叠笼的清粪带和集蛋带，有三份文件写了成文要求：农业农村部 2023 年指导意见、南京市地方标准 DB3201/T 1024—2020、中国畜牧业协会团体标准 T/CAAA 152—2025。下面把三份并排列出、逐条引用，文末给出每份文件的出处。',
+    heroAlt: '装在多层笼组里的 PP 清粪带',
+    cta: '发张笼子照片，按这些条文给您核一遍',
+    sections: [
+      { type: 'text', eyebrow: '先看这段', h2: '一句话结论', paras: ['网上关于层叠笼清粪带、集蛋带的说法，大多是某个人的做法，不是条文。这一页把成文规则并排列出、逐条引用，也写明哪些问题标准没有回答。出处列在文末，每一条都给了链接。', '农业农村部 2023 年《蛋鸡立体养殖技术指导意见》是目前唯一规定立体养殖鸡舍怎么建、怎么清粪的国家层面参考文件。它要求每层都用传送带清粪，清粪带用全新聚丙烯，并具备防静电、抗老化、防跑偏功能。另有两份层级更低的文件补充细节：南京市地方标准 DB3201/T 1024—2020 规定了带的材质和每日清粪，中国畜牧业协会团体标准 T/CAAA 152—2025 规定安装要求，包括接头怎么做。'] },
+      { type: 'table', eyebrow: '先看这张表', h2: '三份文件', head: ['文件', '发布方', '性质', '涉及带子的内容'], rows: [
+        ['《蛋鸡立体养殖技术指导意见》', '农业农村部 / 国家蛋鸡产业技术体系', '技术指导，2023 年 7 月发布', '鸡舍、设备、清粪带、集蛋带'],
+        ['DB3201/T 1024—2020《产蛋鸡层叠式笼养管理技术规程》', '南京市市场监督管理局', '地方标准，2020 年', '带的材质、承载、清粪频次'],
+        ['T/CAAA 152—2025《层叠式蛋鸡笼养设备安装技术要求》', '中国畜牧业协会', '团体标准，2025-12-11 发布，2026-01-30 实施', '设备安装，含带的接头'],
+      ], note: '三份都不是国家强制性标准：农业农村部那份是技术指导，南京那份是只在南京适用的地方标准，协会那份是由笼具企业牵头、与行业共同编写的团体标准。它们是可以拿来要求供应商的书面依据，不是可执法的法规。' },
+      { type: 'text', eyebrow: '01 / 清粪带', h2: '清粪带：各文件的要求', paras: ['<strong>农业农村部 2023 年指导意见。</strong>引文为原文摘录。', '每层都要清粪带：“每层笼底应配置传送带分别清粪，纵向传送带将粪便输送至舍的一端，每层传送带末端刮下的粪便落至底部的横向传送带，再由横向和斜向传送带送出舍外，确保粪不落地。”', '材质：“清粪传送带宜采用全新聚丙烯材质，具备防静电、抗老化、防跑偏功能。”', '频次：“适当提高清粪频次，建议每天清粪一次。”', '笼具与顶网：热镀锌笼片厚度不小于 3.5 毫米，笼网丝径不小于 3.0 毫米，每层上方加顶网，“避免鸡只接触清粪带”。'] },
+      { type: 'text', eyebrow: '02 / 南京规程', h2: 'DB3201/T 1024—2020', paras: ['第 5.2.8 条：纵向清粪带为 PVC 或 PP，带的最大工作载荷不低于 4.8 kg/m²；横向带设于地槽内，地槽应做防水。', '第 6.2.4 条：每天清粪一次，固定时间，宜在午后。', '第 6.2.7.3 条：每次清粪观察带有无打滑、跑偏，发现即调整。'] },
+      { type: 'text', eyebrow: '03 / 团体标准', h2: 'T/CAAA 152—2025', paras: ['该标准由中国畜牧业协会发行。与带子最相关的部分是接头，下面的内容引自协会在正式出版前发布的征求意见稿。在您拿到正式出版文本之前，接头相关的数字一律按征求意见稿对待：', '清粪带接头搭接长度不小于 40 毫米。', '焊面平整，焊点均匀，四周封边，无开缝、无毛刺。', '焊接环境温度宜不低于 10 ℃；低于 0 ℃ 不应焊接，台上加热也不行，聚丙烯在低温下不能充分熔合。', '集蛋带接头采用缝合，两端搭接不小于 100 毫米，四周收边。'] },
+      { type: 'text', eyebrow: '04 / 集蛋带', h2: '集蛋带', paras: ['农业农村部指导意见：聚丙烯牌号 PP5 及以上，高韧性全新料。', 'T/CAAA 152—2025 征求意见稿：缝合接头，两端搭接不小于 100 毫米，四周收边。', 'DB3201/T 1024—2020 第 5.2.9 条：集蛋系统破蛋率宜低于千分之五。'] },
+      { type: 'table', eyebrow: '05 / 分段', h2: '什么材质用在哪一段', head: ['位置', '常见材质', '标准依据'], rows: [
+        ['笼内纵向', 'PP，全新料', '农业农村部 2023 年指导意见要求全新 PP'],
+        ['尾端横向', '环形橡胶带，也有用 PVC', '三份文件都没有规定'],
+        ['出舍斜向', '环形橡胶带', '三份文件都没有规定'],
+      ], note: '三份文件都只写到笼内清粪带要用全新 PP，没有管横向和斜向段。供应商如果说横向带必须用橡胶，请让对方拿出文件——这组文件里没有。横向段和斜向段行业里常用环形橡胶带，那是通行做法，不是条文。' },
+      { type: 'list', eyebrow: '06 / 空白', h2: '三份文件都没有回答的问题', intro: '这些是买家问得最多的，但没有一份文件给出答案。这里是列出空白，不是替它们补答案。', items: ['<strong>带子寿命。</strong>三份都没有给数字。别处的说法通常不写测试条件。', '<strong>带子张多紧。</strong>没有张紧力数值。实际做法是紧到主动辊上不打滑即可，再查跑偏。', '<strong>接头强度。</strong>征求意见稿规定了搭接尺寸和温度，没有规定接头的最低拉断或剥离强度。', '<strong>跑偏公差。</strong>没有偏移量，也没有机架的对准公差。', '<strong>宽度和厚度。</strong>宽度跟着笼子走，没有统一值。层叠笼常见厚度 1.0 或 1.2 毫米，属行业做法，不是标准。', '<strong>层数。</strong>农业农村部指导意见把 4—12 层层叠笼养称为立体养殖，没有禁止其它层数，也没有一份文件规定最低层数。'] },
+      { type: 'steps', eyebrow: '07 / 现场用法', h2: '在供应商现场怎么用这页', intro: '把出处带上。下面三项都是直接从文件推出来的核对动作：', items: [
+        { t: '报价单上的用料', b: '请供应商把用料写在报价单上，并确认纵向带是全新 PP，不是加了填料的配料。农业农村部指导意见对全新 PP 写得明确。' },
+        { t: '接头规格', b: '问清搭接长度、焊接方法、当天环境温度。安装时现场低于 10 ℃，这件事要在穿带之前谈，不能等装完再谈。' },
+        { t: '跑偏', b: '问怎么监测和调整跑偏。南京规程要求每次清粪都查；说不清尾端张紧辊怎么调的，就是没为这件事做计划。' },
+      ] },
+      { type: 'text', eyebrow: '出处', h2: '参考资料', bullets: [
+        '农业农村部 / 国家蛋鸡产业技术体系《蛋鸡立体养殖技术指导意见》，2023 年 7 月。全文转载自中国饲料市场网：<a href="http://www.chinafeedm.com/h-nd-21485.html" rel="nofollow">chinafeedm.com</a>',
+        '南京市市场监督管理局 DB3201/T 1024—2020《产蛋鸡层叠式笼养管理技术规程》，2020 年 12 月。PDF：<a href="http://amr.nanjing.gov.cn/ztzl/bzhzl/tzgg/202012/P020201201407969771574.pdf" rel="nofollow">amr.nanjing.gov.cn</a>',
+        '中国畜牧业协会 T/CAAA 152—2025《层叠式蛋鸡笼养设备安装技术要求》。发布公告（中国畜牧业协会 2025 年第 42 号文，2025-12-11）：<a href="https://www.caaa.cn/uploadfile/2025/1212/20251212092607590.pdf" rel="nofollow">caaa.cn（PDF）</a>；协会新闻：<a href="https://www.caaa.cn/html/xh/dsj/2025/1211/733.html" rel="nofollow">caaa.cn</a>',
+        '湖北省农业农村厅《层叠式蛋鸡笼养成套设备建设规范（试行）》，2025 年，第 6.5 条：设备调试运行不少于 30 分钟。PDF：<a href="https://nyt.hubei.gov.cn/bmdt/ztzl/wqzt/njgjbtzl/gjbtgs/202504/P020250427620336885063.pdf" rel="nofollow">nyt.hubei.gov.cn</a>',
+      ] },
+    ],
+    faq: [
+      { q: '清粪带接头要多长？', a: 'T/CAAA 152—2025 征求意见稿要求搭接不小于 40 毫米，焊面平整、焊点均匀、四周封边。焊接环境温度宜不低于 10 ℃，低于 0 ℃ 不应焊接。' },
+      { q: '层叠笼的清粪带用什么材质？', a: '农业农村部 2023 年指导意见要求全新聚丙烯，具备防静电、抗老化、防跑偏功能。南京市 DB3201/T 1024—2020 允许纵向带用 PVC 或 PP，工作载荷不低于 4.8 kg/m²。' },
+      { q: '层叠笼的清粪带一天清几次？', a: '农业农村部指导意见建议每天清粪一次。DB3201/T 1024—2020 规定每天固定时间清一次，宜在午后。' },
+      { q: '集蛋带怎么接头？', a: 'T/CAAA 152—2025 征求意见稿规定缝合，两端搭接不小于 100 毫米，四周收边。农业农村部指导意见要求集蛋带用 PP5 及以上高韧性全新聚丙烯。' },
+      { q: '中国的指导意见允许多少层？', a: '农业农村部 2023 年指导意见把 4—12 层层叠笼养称为立体养殖，没有规定最低层数，这组文件里也没有一份禁止其它层数。' },
+    ],
+  },
+};
+
 /** Order on the hub page. */
-export const GUIDES: PageDef[] = [choose, material, tiers, quotes, arrival, welding];
+export const GUIDES: PageDef[] = [choose, material, tiers, quotes, arrival, welding, standards];
