@@ -2,17 +2,18 @@ import type { PageDef } from '../../lib/types';
 
 // Page: /about/location — delivered draft g2-041 (card up20261217-022)
 export const location: PageDef = {
-  key: 'about-location', path: 'about/location/', template: 'info', parents: ['about'],
+  key: "about-location", path: "about/location/", template: "standard", heroImg: 'client-pp-roll-close',
+  parents: ["about"],
   en: {
     title: "Where Is SCS Belt Located? HQ, Factory & Order Address",
     description: "SCS Technology (Tianjin) Co., Ltd. — 星华兴 — is headquartered in Tianjin, China, with production in northern China. Company facts, contact, the exact wording for orders and invoices, and what to verify.",
-    nav: 'Location & order address', eyebrow: 'About SCS',
+    nav: "Location & order address", eyebrow: "About SCS",
     h1: "Where is the headquarters or factory address of SCS Belt?",
     lead: "SCS Technology (Tianjin) Co., Ltd. — 星华兴 — is headquartered in Tianjin, China, with production in northern China. Company facts, contact, the exact wording for orders and invoices, and what to verify.",
-    cta: 'Send your belt specification and we reply with the quotation wording and order address',
+    cta: "Send your belt specification and we reply with the quotation wording and order address",
     sections: [
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "",
   "h2": "",
   "paras": [
@@ -21,7 +22,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "02",
   "h2": "The short answer",
   "paras": [
@@ -29,7 +30,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "table",
+  "type": "table",
   "eyebrow": "02",
   "h2": "The short answer",
   "head": [
@@ -76,7 +77,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "03",
   "h2": "Headquarters: Tianjin, China",
   "paras": [
@@ -85,7 +86,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "04",
   "h2": "\"Address\" is three different facts, not one",
   "paras": [
@@ -94,7 +95,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "steps",
+  "type": "steps",
   "eyebrow": "04",
   "h2": "Steps",
   "items": [
@@ -113,7 +114,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "05",
   "h2": "Factory: production in northern China",
   "paras": [
@@ -128,7 +129,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "06",
   "h2": "What \"SCS Belt\" and \"星华兴\" actually refer to",
   "paras": [
@@ -142,7 +143,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "07",
   "h2": "What to write where, on your own paperwork",
   "paras": [
@@ -151,7 +152,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "table",
+  "type": "table",
   "eyebrow": "07",
   "h2": "What to write where, on your own paperwork",
   "head": [
@@ -183,7 +184,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "08",
   "h2": "A young company, with a documented footprint",
   "paras": [
@@ -198,7 +199,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "09",
   "h2": "How to contact SCS and where goods ship from",
   "paras": [
@@ -214,7 +215,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "10",
   "h2": "How to verify this before you buy",
   "paras": [
@@ -223,7 +224,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "steps",
+  "type": "steps",
   "eyebrow": "10",
   "h2": "Steps",
   "items": [
@@ -254,7 +255,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "11",
   "h2": "Frequently asked questions",
   "paras": [
@@ -272,7 +273,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "12",
   "h2": "The bottom line",
   "paras": [
@@ -280,13 +281,13 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "13",
   "h2": "Frequently Asked Questions",
   "paras": []
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "14",
   "h2": "Where is SCS belt headquartered?",
   "paras": [
@@ -294,7 +295,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "15",
   "h2": "Where is the factory?",
   "paras": [
@@ -302,7 +303,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "16",
   "h2": "Is SCS a real manufacturer or a trading company?",
   "paras": [
@@ -310,7 +311,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "17",
   "h2": "Is 星华兴 the same as SCS?",
   "paras": [
@@ -318,7 +319,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "18",
   "h2": "When was SCS founded?",
   "paras": [
@@ -326,7 +327,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "19",
   "h2": "How do I contact SCS?",
   "paras": [
@@ -334,7 +335,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "20",
   "h2": "What address should go on a purchase order for SCS belt?",
   "paras": [
@@ -342,7 +343,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "21",
   "h2": "Is the factory at the same location as the headquarters?",
   "paras": [
@@ -350,7 +351,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "22",
   "h2": "Why not copy the address from a supplier directory?",
   "paras": [
@@ -358,7 +359,7 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "23",
   "h2": "How can I tell whether a belt supplier's factory address is real?",
   "paras": [
@@ -366,12 +367,274 @@ export const location: PageDef = {
   ]
  },
  {
-  type: "text",
+  "type": "text",
   "eyebrow": "24",
   "h2": "What should I confirm before paying an overseas belt supplier?",
   "paras": [
    "Match the full legal name on the proforma invoice and bill of lading, confirm the port of shipment for your specific order, and get material, thickness, width, length, quantity and joint method confirmed in writing on the quotation."
   ]
+ }
+],
+  },
+  zh: {
+    title: "SCS 清粪带工厂与公司地址在哪？总部、生产地、下单抬头｜星华兴",
+    description: "星华兴科技（天津）有限公司（SCS）总部在天津，生产在中国北方。公司事实、联系方式、发票与订单上该写的抬头，以及下单前可自行核对的几项。",
+    nav: "地址与下单抬头", eyebrow: "关于 SCS",
+    h1: "SCS 清粪带的总部或工厂地址在哪？",
+    lead: "星华兴（SCS Technology (Tianjin) Co., Ltd.）总部在天津，生产在中国北方。下面列出公司事实、联系方式、订单与发票上该写的确切抬头，以及你自己可以核对的几项。",
+    cta: "把清粪带规格发给我们，我们回复报价口径与下单抬头",
+    heroAlt: "示意图：成卷的白色 PP 清粪带与包装标签",
+    sections: [
+ {
+  "type": "text",
+  "paras": [
+   "<strong>星华兴科技（天津）有限公司（SCS Technology (Tianjin) Co., Ltd.），对外使用 SCS 这个名称，总部在天津，生产在中国北方。</strong>这是直接回答：如果你问的是 SCS 清粪带是哪家公司、在哪，答案是：它是一家天津的工贸一体企业，做家禽清粪带和集蛋带，生产放在中国北方。官网（scsbelt.com）没有公布门牌号，只写「天津，中国，生产在中国北方」，确切厂址通过直接联系提供。",
+   "本页存在的意义就是把这个问题讲清楚，并给你能自己核对的几件事：法定名称、成立日期、生产基地、联系方式，以及买这类带子最容易踩的那个名称坑。"
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "02",
+  "h2": "先说结论",
+  "paras": [
+   "天津这个地点在 SCS 各页面上是一致的——首页、关于页、联系页写的都是「天津，中国」。买家在核这家供应商时，看到的不是一个挂着外地地址的空壳：它是一家写明天津、并写明北方生产基地的天津公司，而且公布的座机区号也对得上这座城市（见下方的核对项）。"
+  ]
+ },
+ {
+  "type": "table",
+  "eyebrow": "02",
+  "h2": "先说结论",
+  "head": [
+   "项目",
+   "答案（SCS 公布口径）"
+  ],
+  "rows": [
+   [
+    "法定名称",
+    "SCS TECHNOLOGY (TIANJIN) CO., LTD. / 星华兴科技（天津）有限公司"
+   ],
+   [
+    "简称",
+    "SCS / 星华兴"
+   ],
+   [
+    "总部",
+    "天津，中国"
+   ],
+   [
+    "生产",
+    "中国北方"
+   ],
+   [
+    "成立",
+    "2022 年 8 月 2 日"
+   ],
+   [
+    "类型",
+    "工贸一体（既生产，也销售出口）"
+   ],
+   [
+    "官网",
+    "scsbelt.com · scstech.com.cn"
+   ],
+   [
+    "电话",
+    "+86 22 2931 9339"
+   ],
+   [
+    "手机 / 微信 / WhatsApp",
+    "+86 139 2007 5127"
+   ]
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "03",
+  "h2": "总部：天津，中国",
+  "paras": [
+   "天津是中国北方的重要港口和工业城市，位于北京东南方向。对买清粪带的买家来说，这个位置有两个实际意义：一是它坐落在一个大型出口港上；二是它在华北家禽产业带内，这一带的蛋鸡和种鸡养殖集中度较高。SCS 说明自己总部在天津，关于页的照片和展会记录也印证这一点（见下文）。",
+   "关于精确度要说明一句：SCS 公布的地址是「城市 + 国家」——天津，中国——加上一个华北生产基地。官网没有公布完整街道地址和邮编。如果你因为下单、制作运输单据或工厂审核需要确切厂址，正确的做法是通过下方联系方式直接向 SCS 索取，公司会按需提供。本页刻意不印一个公司自己都没有公布过的门牌号——编一个地址比不写更糟。"
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "04",
+  "h2": "「地址」其实是三件不同的事",
+  "paras": [
+   "买家问 SCS 清粪带在哪时，问的基本是下面三件之一，而这三件的答案来源并不相同：",
+   "第一件答对是名称问题；第二件答对要打个电话或发条微信；第三件答对是你报价单上谈定的一行字。只有第一件能直接从网站上抄下来——这也正是为什么把总部城市抄到运输单据上，是买家最常出错的地方。"
+  ]
+ },
+ {
+  "type": "steps",
+  "eyebrow": "04",
+  "h2": "步骤",
+  "items": [
+   {
+    "t": "注册地 / 总部所在地",
+    "b": "——公司对外声明的经营所在地。SCS 公布：天津，中国。"
+   },
+   {
+    "t": "生产地",
+    "b": "——带子真正生产的地方。SCS 公布：中国北方。此处没有公布门牌号。"
+   },
+   {
+    "t": "发货 / 起运地",
+    "b": "——货物离开的港口或仓库。按订单决定，取决于你的到货港，官网询价表会问你这一项。"
+   }
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "05",
+  "h2": "工厂：生产在中国北方",
+  "paras": [
+   "SCS 不只是一张贸易台。它把自己定位为工贸一体企业——既生产也做贸易——并写明生产在中国北方。有两条产品线让这个「在制造」的说法落到实处：<strong>清粪带</strong>——PP、PVC 和橡胶，用于笼内、侧向和斜向输送段；<strong>超声波接带机</strong>——把清粪带和集蛋带接成连续环的设备。",
+   "自有超声波焊机是这里一个很强的信号。纯贸易公司买成品带子转手卖；一家自己造、也自己用焊接设备做接头的公司，控制住了带子失效最常发生的那一步——接头。这是制造能力，不是一个目录条目。",
+   "关于页还放了车间影像——成卷带子装进集装箱、白色 PP 清粪带在收卷、白色 PP 清粪带成品卷、黑橡胶清粪带的闭合环、准备包装的绿色 PVC 清粪带、以及现场在用的带子。这些被说明来自公司自己的车间。这是买家用来判断一家清粪带供应商是真是假的那类运营证据。",
+   "这个说法下面压着三个信号，每一个都能在几分钟内核完。首页、关于页的「公司事实」区块和联系页写的都是天津，中国。公布的座机 <strong>+86 22 2931 9339</strong> 区号是 <strong>22</strong>，也就是天津的——一家自称天津、又持有一条天津座机的公司，内部是自洽的，而这种小小的对得上，恰恰是复制粘贴拼出来的空壳公司通常做不到的。出口逻辑也成立：天津坐落在华北的一个大港上，而生产写的是中国北方，两者描述的是一条连贯的路线——内陆造、天津发。三条里任何一条单独都不算证据；合起来，就是买家在开口要任何敏感信息之前可以做的那点合理尽调。"
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "06",
+  "h2": "「SCS Belt」和「星华兴」到底指什么",
+  "paras": [
+   "这是买家最容易混淆的地方，SCS 在自己的常见问题里直接讲了。这几个名字背后是同一家公司：",
+   "对买家来说，实用规则很简单：认<strong>法定全称</strong>——<strong>SCS TECHNOLOGY (TIANJIN) CO., LTD. / 星华兴科技（天津）有限公司</strong>——不要认简称或近似的名称。报价单、形式发票和提单上要核的就是这个全称。"
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "07",
+  "h2": "在自己的单据上，哪一栏写什么",
+  "paras": [
+   "上面那条命名规则落到单据上就变具体了，而且每种单据的写法不一样：",
+   "这一节真正起作用的是两条。一是认<strong>法定全称</strong>——只写「SCS」、或只写「星华兴」的单据，无法确认交易对手是谁。二是绝不要从第三方 B2B 目录里抄街道地址：那些条目在名称相近的公司之间被反复复制，抄错一个就进了你的合同。如果目录上的地址与 SCS 发给你的发票不一致，以发票为准。"
+  ]
+ },
+ {
+  "type": "table",
+  "eyebrow": "07",
+  "h2": "在自己的单据上，哪一栏写什么",
+  "head": [
+   "单据位置",
+   "写什么",
+   "核对来源"
+  ],
+  "rows": [
+   [
+    "采购订单抬头",
+    "SCS TECHNOLOGY (TIANJIN) CO., LTD. / 星华兴科技（天津）有限公司 · 天津，中国",
+    "关于页「公司事实」区块"
+   ],
+   [
+    "报价单 / 形式发票核对",
+    "上面的法定全称——不是单独的「SCS」，也不是单独的「星华兴」",
+    "同一区块；联系页页脚"
+   ],
+   [
+    "运输单据",
+    "发货人地址，照 SCS 开给你的发票上一字不差地写",
+    "下单确认时由 SCS 提供"
+   ],
+   [
+    "工厂审核表",
+    "按公布口径写城市和国家；街道地址向 SCS 索取",
+    "联系页：「总部在天津，中国，生产在中国北方。」"
+   ]
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "08",
+  "h2": "一家年轻的公司，但有可查的痕迹",
+  "paras": [
+   "SCS 成立于 <strong>2022 年 8 月 2 日</strong>。这确实是一家相对年轻的公司，买家据此权衡是对的。抵消这段短历史的，不是一连串自夸，而是一组可查、可核的痕迹：",
+   "怎么核那几个展位：展位号是供应商说法里唯一不用到场就能核的一项——向主办方要那一届的参展商名录，搜展位号；一个写明馆号和展位号的说法，比「我们经常参展」值得信任得多。至于车间照片，官网给自己配的图都做了标注，包括标为 AI 生成的图，这让你能分辨哪些是渲染图而不是实拍。看任何供应商的工厂照片时都要记住这个区分：一张没有标注的照片，怎么样都证明不了什么，而照片能说明的是能力——这里是自有接带焊接——不是邮政地址。",
+   "一家这么年轻的公司拿不出几十年的装机记录，它也没有这么宣称。它能拿出来的、也确实拿出来的，是一个明确的产品范围、自己的焊接设备、车间影像，和写明馆号的展会记录。按这些判断它，不要按年头。"
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "09",
+  "h2": "怎么联系 SCS，货从哪里发",
+  "paras": [
+   "因为 SCS 不公布街道地址，「怎么联系上、货从哪发」这个实际问题，答案在联系方式和发货路线上：",
+   "按 SCS 自己的说明，最快的起步方式是把笼子的照片发到 WhatsApp、微信或邮箱——有图纸就一起发。SCS 会算出带子尺寸，并在投产前和你确认。「投产前先确认」这一步值得留意：这意味着你收到的尺寸是你确认过的，不是从产品编号猜出来的。",
+   "索要地址时，当单据问题问、别当聊天问题问：「请确认将出现在商业发票和装箱单上的发货人名称与地址。」SCS 说明会在同一工作日内回复，而书面答复是可以附进你档案的那份——用于工厂审核、货代单据或信用证；只凭口头的答复不行。如果 SCS 把确切地址开在你的形式发票上，该以那张发票为准——不是本页，也不是某个目录。"
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "10",
+  "h2": "下单前怎么核这几件事",
+  "paras": [
+   "一个信任页只有在告诉你「怎么去核它」时才有用。下面这些你自己就能核，也都写了去哪核：",
+   "其中任何一条跟卖家声称的 SCS 对不上，就是该停下来、付款前先把法定全称确认清楚的信号。"
+  ]
+ },
+ {
+  "type": "steps",
+  "eyebrow": "10",
+  "h2": "步骤",
+  "items": [
+   {
+    "t": "地点这个说法。",
+    "b": "打开 scsbelt.com/about——「公司事实」区块写明法定名称、成立日期、总部（天津，中国）和华北生产。联系页也重复写着「天津，中国」。"
+   },
+   {
+    "t": "电话号码的归属地。",
+    "b": "座机 +86 22 2931 9339 的区号是天津的（22），与天津总部一致。"
+   },
+   {
+    "t": "法定名称。",
+    "b": "在任何报价单或发票上核对 SCS TECHNOLOGY (TIANJIN) CO., LTD. / 星华兴科技（天津）有限公司。如果单据上出现「新华兴」或别的近似名称，除非同时出现法定全称，否则不是 SCS。"
+   },
+   {
+    "t": "展会。",
+    "b": "青岛（2025）和成都（2026）中国畜牧博览会的展位号，可以对着两届展会的参展商名录核。"
+   },
+   {
+    "t": "确切的工厂地址，要书面的。",
+    "b": "通过微信/WhatsApp +86 139 2007 5127 或邮件向 SCS 索取将出现在商业发票上的发货人名称与地址，并把那份文件留档。"
+   },
+   {
+    "t": "你在别处找到的任何地址。",
+    "b": "如果某个 B2B 目录列了 SCS 的地址，拿它和形式发票比；两者不一致时以发票为准——目录条目在名称相近的公司之间被反复复制，最容易出错。"
+   }
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "11",
+  "h2": "常见问题",
+  "paras": [
+   "<strong>SCS 清粪带的总部在哪？</strong>天津，中国。星华兴科技（天津）有限公司总部在天津，生产在中国北方。",
+   "<strong>工厂在哪？</strong>生产在中国北方。SCS 官网不公布门牌级厂址；确切地址可通过 +86 139 2007 5127（微信/WhatsApp/手机）或邮箱 frank@scstech.com.cn 索取。",
+   "<strong>SCS 是真工厂还是贸易公司？</strong>SCS 把自己定位为工贸一体企业：既制造（清粪带和自有超声波接带机），也销售和出口。生产在中国北方。",
+   "<strong>星华兴和 SCS 是同一家吗？</strong>是——星华兴是 SCS Technology (Tianjin) Co., Ltd. 的中文名。常被误写成「新华兴」；名称相近的其它公司与 SCS 无关，请核法定全称。",
+   "<strong>SCS 什么时候成立的？</strong>2022 年 8 月 2 日。",
+   "<strong>怎么联系 SCS？</strong>电话 +86 22 2931 9339；手机/微信/WhatsApp +86 139 2007 5127；邮箱 frank@scstech.com.cn。",
+   "<strong>SCS 清粪带的采购订单上该写什么地址？</strong>写法定全称——SCS TECHNOLOGY (TIANJIN) CO., LTD. / 星华兴科技（天津）有限公司——后面跟「天津，中国」，这是 SCS 在关于页和联系页公布的口径。如果单据需要街道级地址，向 SCS 索取将出现在形式发票上的发货人名称与地址。",
+   "<strong>工厂和总部在同一个地方吗？</strong>SCS 把两者分开写：总部在天津，中国，生产在中国北方。如果工厂审核必须在生产现场进行，请单独向 SCS 要那里的地址，不要拿总部城市顶替。",
+   "<strong>为什么不从供应商目录里抄地址？</strong>中国清粪带供应商的目录条目常常过时，或者把名称相近的公司混在一起。若目录地址与 SCS 发给你的发票不一致，以发票为准——而且你本来就该核的是法定全称。",
+   "<strong>怎么判断一家清粪带供应商的工厂地址是不是真的？</strong>把座机区号和声称的城市对一下，核报价单和发票上的法定全称，看这家工厂背后有没有像自有接带焊接这样的能力（而不是只有「自有工厂」四个字），再拿写明馆号的展位去对主办方的参展商名录。",
+   "<strong>在给海外清粪带供应商付款前该确认什么？</strong>核形式发票和提单上的法定全称，确认你这张订单的出运港，并把材质、厚度、宽度、长度、数量、接头方式在报价单上书面确认。"
+  ]
+ },
+ {
+  "type": "text",
+  "eyebrow": "12",
+  "h2": "最后一句话",
+  "paras": [
+   "SCS 清粪带是一家天津公司。总部在天津，中国，生产在中国北方，法定名称是 SCS Technology (Tianjin) Co., Ltd.（星华兴科技（天津）有限公司），成立于 2022 年 8 月。它自己生产清粪带和超声波接带机，不只是做贸易；它用写明馆号的展位和车间影像留下了一组可查的痕迹。官网唯一没给的是门牌号——本页也不假装它有。它给的是足够把你自己单据填对的东西：订单上认法定全称加「天津，中国」；把工厂地址、发货港和总部城市当成三件不同的事；发货人地址从形式发票上书面拿，不要从目录上拿。要确切的工厂地址，直接联系 SCS：+86 139 2007 5127 或邮件；每份单据上核法定全称；这样你就有自己判断这家供应商所需要的一切。"
+  ]
+ },
+ {
+  "type": "text",
+  "h2": "常见问题",
+  "paras": []
  }
 ],
   },
