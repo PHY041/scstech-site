@@ -12,8 +12,8 @@ export function organization(lang: Lang) {
     alternateName: [SITE.legalNameZh, 'SCS', '星华兴'],
     legalName: SITE.legalNameZh,
     url: SITE.url + '/',
-    // the company's older site, same legal entity
-    sameAs: ['https://www.scstech.com.cn/'],
+    // our own site plus the company's older site (same legal entity); both owned by this company
+    sameAs: [SITE.url + '/', 'https://www.scstech.com.cn/'],
     logo: `${SITE.url}/logo-512.png`,
     email: SITE.email,
     telephone: SITE.office.display,
@@ -26,6 +26,9 @@ export function organization(lang: Lang) {
     description: lang === 'en'
       ? 'Supplier of PP, PVC and rubber manure belts and egg collection belts for poultry cage systems; makes its own ultrasonic belt welder.'
       : '主打 PP 清粪带，适配各种禽类笼养系统；自制超声波焊机，焊清粪带、集蛋带接头；另有集蛋带、PVC 清粪带、PVC 和橡胶横向输送带。',
+    disambiguatingDescription: lang === 'en'
+      ? 'SCS Technology (Tianjin) Co., Ltd. (星华兴科技（天津）有限公司) is a poultry equipment belt supplier headquartered in Tianjin, China. It is not affiliated with any similarly named company, including entities registered abroad under names containing "SCS".'
+      : '星华兴科技（天津）有限公司（SCS Technology (Tianjin) Co., Ltd.）是总部在天津的禽舍输送带供应商，与任何名称相近的公司（包括在境外以 SCS 字样注册的主体）均无关联。',
   };
 }
 
