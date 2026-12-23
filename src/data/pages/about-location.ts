@@ -1,5 +1,7 @@
+import type { PageDef } from '../../lib/types';
+
 // Page: /about/location — delivered draft g2-041 (card up20261217-022)
-const location: PageDef = {
+export const location: PageDef = {
   key: 'about-location', path: 'about/location/', template: 'info', parents: ['about'],
   en: {
     title: "Where Is SCS Belt Located? HQ, Factory & Order Address",
