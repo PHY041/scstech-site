@@ -1025,5 +1025,369 @@ const buyingRecommend: PageDef = {
   }
 };
 
+const customCageCost: PageDef = {
+  "key": "guide-custom-cage-system-cost",
+  "path": "guides/custom-poultry-cage-system-cost/",
+  "template": "guide",
+  "parents": [
+    "guides"
+  ],
+  "heroImg": "client-pp-in-cages",
+  "ogKey": "pp",
+  "productField": "pp",
+  "guide": {
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "related": [
+      "pp",
+      "welder",
+      "lateral"
+    ]
+  },
+  "en": {
+    "title": "Custom Poultry Cage System Cost: What Decides the SCS Quote",
+    "description": "SCS quotes custom cage systems by specification. See what sets the cost by house type, how joint and material change it, and how to compare quotes.",
+    "nav": "Custom cage system cost",
+    "eyebrow": "Buying guide",
+    "h1": "How much does a custom poultry cage system from SCS Belt cost?",
+    "lead": "SCS Technology does not publish a unit price for a custom poultry cage system. We quote by specification, because the cost is set by the cage the system has to fit: how many tiers, how long each row is, how wide the belt must be, and which belt sections the house needs. Four buyers with four different layer houses can buy the same material and end up with four different prices.",
+    "heroAlt": "Manure belt system installed under a stacked layer cage house",
+    "cta": "Send a photo of your cage and we quote by specification",
+    "sections": [
+      {
+        "type": "text",
+        "eyebrow": "01",
+        "h2": "Short answer",
+        "paras": [
+          "SCS Technology does not publish a unit price for a custom poultry cage system. We quote by specification, because the cost is set by the cage the system has to fit: how many tiers, how long each row is, how wide the belt must be, and which belt sections the house needs. Four buyers with four different layer houses can buy the same material and end up with four different prices.",
+          "What we can tell you now is what drives the number, and how to compare two quotes without being misled by the unit they are expressed in."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "02",
+        "h2": "What actually sets the price",
+        "paras": [
+          "Every enquiry we size comes down to five inputs. Each one changes the quantity of belt and the number of parts, and none of them can be guessed from a catalogue.",
+          "<strong>1. Cage footprint and tier count.</strong> China's 2023 technical guidance for stacked layer houses covers systems from roughly 4 to 12 tiers. An 8-tier house does not carry four times the belt of a 2-tier house — it carries a longitudinal belt under every tier, so the tier count multiplies the in-cage length directly.",
+          "<strong>2. Row length.</strong> Belt length follows the row, not the bird count. Long rows mean longer belts, more joints and more drive length.",
+          "<strong>3. Belt width.</strong> There is no universal width. Width follows the cage floor clear width. This is the most common reason a buyer's internal estimate misses — a width taken from an old, stretched belt is not the cage width.",
+          "<strong>4. Which sections the house needs.</strong> A stacked layer house has three belt jobs: a longitudinal belt under every tier, a lateral belt at the row end collecting manure from all tiers, and an inclined belt carrying it out of the building. Some quotes cover only the in-cage belts; others cover all three. They are not comparable until you know which.",
+          "<strong>5. Material, thickness and joint.</strong> In-cage belts are commonly white PP; lateral and inclined sections are commonly endless rubber, with PVC also used. Thickness on stacked layer cages commonly runs 1.0 or 1.2 mm, though it is specified per order. Joint method follows material: PP is joined by ultrasonic or hot-plate welding and is generally unsuitable for RF welding; PVC suits RF welding. A quote that does not state the joint is not finished.",
+          "On top of that sit quantity, packaging, delivery terms and port. Those are commercial, not technical — but they move the total."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "03",
+        "h2": "Which house type you are building changes the belt package",
+        "paras": [
+          "The five inputs above apply to every enquiry, but how they combine depends on the house. Three house types load the belt package differently, and mixing up which one you are in is the usual reason a first budget comes out short.",
+          "<strong>A new 4–12 tier stacked layer house.</strong> This is where the belt package is largest, and the longitudinal belts are the line most often under-counted: on a multi-row house it is one longitudinal belt per tier per row, not one belt per tier for the building. China's 2023 guidance for multi-tier layer production puts 4–8 tier houses at roughly 30–60 birds/m² and 10–12 tier houses at 75–90 birds/m², so a taller house carries more birds on the same footprint — and every one of those extra tiers feeds the lateral belt at the row end. Quote longitudinal, lateral, inclined and drive as separate lines so the full set is visible.",
+          "<strong>A replacement order in an existing house.</strong> Here the cost shape reverses: you are not buying a system, you are buying belts that must fit a cage that already exists. Two inputs are usually missing from a replacement enquiry and both change the result: the drive and idler roller diameters, and whether the old belt had guide strips. Fit depends on those dimensions and on the rollers, not on the cage brand.",
+          "<strong>A broiler or breeder house.</strong> Broiler and breeder cages vary too widely in floor width, tier count and row length for a catalogue size to apply, and they are often lower and wider than a layer stack — so the ratio of longitudinal belt to lateral and inclined belt differs from a layer house. A closed-loop belt is about twice the row length plus the roller wrap and take-up. For that reason a layer-house quotation and a breeder quotation cannot be meaningfully compared per bird or per house; the only common ground is price per m² of belt at the same thickness and joint."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "04",
+        "h2": "What US buyers ask us first",
+        "paras": [
+          "The first questions from poultry producers in the United States tend to be the same four, and all of them feed the quote.",
+          "<strong>Can you match a US cage brand?</strong> Yes — the belt is sized to the cage, not to a brand. Width comes from the cage floor clear width and thickness from your specification, so an imported house and a domestic one are sized the same way: from the drawing or a measured cage floor.",
+          "<strong>What does shipping add?</strong> Belt is bulky and light. Rolls are wound and packed for container loading, and width and thickness are checked on arrival against the quotation. Freight depends on volume, port and terms, which is why the delivery term belongs in the enquiry rather than being assumed.",
+          "<strong>Can I replace only the in-cage belts?</strong> Yes. In-cage PP belts are a separate line item from the lateral and inclined sections, so a replacement order does not have to include the whole house. Ask for the two to be quoted separately if you are buying replacement only.",
+          "<strong>How much belt do I actually need?</strong> Work it from the house, not from the bird count. One belt per tier running the length of the row gives the in-cage quantity; the lateral and inclined sections are sized for the whole house, because the lateral belt receives manure from every tier. Under-sizing the lateral and inclined sections to save on a first order is the expensive mistake — they carry the load for the entire building."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "05",
+        "h2": "What a finished joint looks like, and what to check on arrival",
+        "paras": [
+          "The joint is made in the house, so its quality is something you can inspect rather than assume. A finished joint should be flat, evenly welded, sealed at the edges all round, free of gaps and burrs, and square to the belt — a skewed joint makes the belt track off the rollers.",
+          "Two checks are cheap and worth doing before installation:",
+          "Two further reference points, both from published documents rather than from our own testing. Because the same guidance puts 10–12 tier houses at 75–90 birds/m² against 30–60 birds/m² at 4–8 tiers, the higher the stack the heavier the load reaching the one lateral belt at the row end. On the belt itself, T/CAAA 056—2022 for multi-tier welfare layer housing requires the belt under each feeding platform to match the width of the cage floor above it and to have a tensile strength above 25 MPa, tested to GB/T 1040.2 — a floor for the material, not a recommendation of a specific thickness.",
+          "If welding is your own crew's job, the tool is part of the budget: our ultrasonic welder is specified on the quotation alongside the belts, and ultrasonic and hot-plate welding are for PP while PVC suits RF. Hot air is for patching edges, not for main joints."
+        ],
+        "bullets": [
+          "<strong>Thickness, with a caliper, at several points across the width</strong>, compared against the quotation. \"PP\" names the main polymer only; fillers and additives vary between suppliers, and China's 2023 guidance recommends virgin polypropylene with anti-static, anti-ageing and anti-deviation properties, so the material should be stated on the quotation rather than left generic.",
+          "<strong>Width, against the measured cage floor clear width</strong> — not against the belt being replaced."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "06",
+        "h2": "The per-metre trap, and how to compare quotes properly",
+        "paras": [
+          "Belt quotes arrive in three different units: per linear metre, per square metre, per roll. Comparing them as they are is the most common way a buyer picks the wrong supplier at the right price.",
+          "Convert everything to the same unit:",
+          "Then confirm that material grade, thickness, joint type and freight terms are identical across the quotes. A lower price per metre at a narrower width is usually the more expensive belt per square metre. A quote that omits the joint or the delivery term is not a lower quote — it is an incomplete one."
+        ],
+        "bullets": [
+          "Price per linear metre ÷ belt width in metres = price per m²",
+          "Price per roll ÷ (roll length × width) = price per m²"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "07",
+        "h2": "What a complete enquiry looks like",
+        "paras": [
+          "The fastest route to a real number is a complete enquiry. In practice that is:",
+          "You do not need to fill in a long form, and you do not need to measure a worn belt. A phone photo of the cage is enough to start: we work out material, thickness, width, length and joint, and confirm each one with you before anything is made."
+        ],
+        "bullets": [
+          "A photo of the cage, or the cage drawing if one exists",
+          "Tier count and row length",
+          "Belt width, or the measured clear width of the cage floor",
+          "Which sections you need: in-cage only, or lateral and inclined as well",
+          "For a replacement order: drive and idler roller diameters, and whether the old belt had guide strips",
+          "The lowest temperature your house reaches in the installation window, since it decides whether welding is possible at all",
+          "Delivery port and required quantity"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "08",
+        "h2": "Sizing check before you order",
+        "paras": [
+          "Two details are worth confirming before you commit, because both are easy to get wrong and both change the specification:"
+        ],
+        "bullets": [
+          "<strong>Thickness and material stated on the quotation.</strong> \"PP\" names the main polymer only; fillers and additives vary. China's 2023 guidance recommends virgin polypropylene with anti-static, anti-ageing and anti-deviation properties. Ask for the material to be stated on the quotation rather than left generic.",
+          "<strong>Joint agreed in advance.</strong> In-cage belts are usually threaded through the cage and welded into a loop on site, while closed-loop PVC and rubber belts can be delivered as loops. The welding crew needs the belt to acclimatise for 12 hours in the house first, and needs a suitable ambient temperature — the T/CAAA 152—2025 draft calls for at least 10 °C and no welding below 0 °C. A winter installation planned without that is a schedule risk, not a price issue."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "09",
+        "h2": "Where SCS fits",
+        "paras": [
+          "SCS is an industry-and-trade company headquartered in Tianjin, China, with production in northern China. Our main product is white PP manure belt for any poultry cage system — layer, broiler or breeder, any brand of cage — supplied in rolls, sized to your cage. We also make our own ultrasonic belt welder for PP and egg belt joints, and supply egg belts, PVC manure belts, PVC cross conveyor belts, rubber cross conveyor belts and inclined belts.",
+          "That scope matters for cost. Because the in-cage belt, the lateral and inclined belts, the egg belt and the welder come from one specification sheet, the hand-offs between sections are planned together rather than bought piecemeal from three suppliers and reconciled on site. We also sell parts in China and export complete equipment, so a full-system enquiry and a replacement-belt enquiry reach the same team.",
+          "Two things we will not do: we will not put a number on a system we have not sized, and we will not claim a service-life figure. Published belt-life claims vary widely and rarely state their test conditions; what decides life is material, tension, roller condition and cleaning."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "11",
+        "h2": "Next step",
+        "paras": [
+          "Send a photo of your cage, or the drawing, with tier count, row length, the sections you need — in-cage, lateral, inclined, or a full system — and the lowest temperature your house reaches during installation. We confirm material, thickness, width, length and joint in writing, and quote against that confirmed specification. Full-system and parts enquiries are welcome on the same route."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why don't you publish a price list?",
+        "a": "Because there is no universal belt width and no standard tier count. Price depends on material, thickness, width, quantity, joint and delivery terms, so it is quoted once we know your cage."
+      },
+      {
+        "q": "Can you estimate from my old belt's measurements?",
+        "a": "Not reliably. Belts stretch in use and narrow as they stretch, and the edges wear. Use the original order or contract, the cage drawing, or measure the cage floor itself."
+      },
+      {
+        "q": "How do I compare two quotes that use different units?",
+        "a": "Convert both to price per m² — price per linear metre divided by belt width in metres, or price per roll divided by roll length times width — then check that material, thickness, joint and freight are the same."
+      },
+      {
+        "q": "What is the minimum order and lead time?",
+        "a": "Both are confirmed on your quotation for the specification you need. Plan back from your bird-placement date: order confirmation, production, shipping, 12 hours of acclimatisation in the house, then installation."
+      },
+      {
+        "q": "Does a replacement order cost as much as a new system?",
+        "a": "No. In-cage belts are a separate line item from the lateral and inclined sections, so a replacement order does not have to include the whole house. Ask for the in-cage belts alone to be quoted, and give the drive and idler roller diameters plus whether the old belt had guide strips."
+      },
+      {
+        "q": "What changes the price most between two houses?",
+        "a": "Tier count, belt width, and the material and joint of each section. Tier count multiplies the longitudinal belts directly, while the lateral, inclined and drive sections are sized for the whole building."
+      },
+      {
+        "q": "Can I weld in winter?",
+        "a": "Only at a suitable ambient temperature: the T/CAAA 152—2025 draft calls for at least 10 °C and no welding below 0 °C, after the belt has acclimatised in the house for 12 hours. Plan the installation window before you commit to a delivery date."
+      },
+      {
+        "q": "What should I check on a delivered belt before installing it?",
+        "a": "Thickness with a caliper at several points across the width, and the width itself against the measured cage floor clear width — not against the old belt, which will have stretched and narrowed in use."
+      }
+    ]
+  },
+  "zh": {
+    "title": "定制家禽笼具系统多少钱：SCS 报价由哪些规格决定",
+    "description": "定制家禽笼具系统没有统一单价：造价由层数、行长、带宽与带段范围决定。这一页讲清报价由哪些输入决定，以及怎么把不同单位的报价换算到同一口径再比。",
+    "nav": "定制笼具系统造价",
+    "eyebrow": "询价指南",
+    "h1": "从 SCS 定制一套家禽笼具系统，要多少钱？",
+    "lead": "SCS 不公布定制家禽笼具系统的单价，我们按规格报价。价格由这套系统要装进去的那个笼子决定：多少层、每排多长、带子要多宽、整舍需要哪几段带。四个买家、四种不同的蛋鸡舍，买同一种材料，最后可以拿到四个不同的价格。这一页能先给你的，是钱由哪些输入决定，以及怎么在两种报价单位之间比出真实高低。",
+    "heroAlt": "层叠蛋鸡笼下铺设的清粪带系统",
+    "cta": "发一张笼具照片，我们按规格给你报价",
+    "sections": [
+      {
+        "type": "text",
+        "eyebrow": "01 / 一句话",
+        "h2": "先说结论",
+        "paras": [
+          "SCS 不公布定制家禽笼具系统的单价，我们按规格报价。价格由这套系统要装进去的那个笼子决定：多少层、每排多长、带子要多宽、整舍需要哪几段带。四个买家、四种不同的蛋鸡舍，买同一种材料，最后可以拿到四个不同的价格。",
+          "这一页能先给你的，是钱由哪些输入决定，以及怎么在两种报价单位之间比出真实高低。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "02 / 五个输入",
+        "h2": "价格到底由什么决定",
+        "paras": [
+          "我们定过规格的每一次询价，最后都落到五个输入上。每一个都改变带的用量和零件数量，没有一个能从目录里猜出来。",
+          "<strong>1. 笼具占地与层数。</strong>农业农村部 2023 年层叠蛋鸡笼养技术指导意见覆盖的系统大致在 4 到 12 层。8 层的舍并不是 2 层的四倍带——它每层下面都有一条纵向带，层数直接倍增笼内带的长度。",
+          "<strong>2. 排长。</strong>带长跟着排长走，不跟存栏量走。排越长，带越长、接头越多、驱动段也越长。",
+          "<strong>3. 带宽。</strong>带子没有统一宽度，宽度跟着笼底板净宽走。这是买家自己做预算最容易算漏的一处：拿一条用旧、已经拉长的带去量，量出来的不是笼子宽度。",
+          "<strong>4. 整舍需要哪几段。</strong>层叠蛋鸡舍有三段带：每层下面一条纵向带、排尾一条承接各层粪的横向带、再把粪运出鸡舍的倾斜带。有的报价只含笼内带，有的三段都含。不弄清含哪几段，两份报价就没法比。",
+          "<strong>5. 材质、厚度与接头。</strong>笼内带常用白色 PP；横向和倾斜段常用环形橡胶，也有用 PVC 的。层叠蛋鸡笼的厚度常见 1.0 或 1.2 毫米，但按单定。接法跟着材质走：PP 用超声波焊或热板焊，一般不适合射频焊；PVC 适合射频焊。不写接头的报价，还没算完。",
+          "在那之上还有数量、包装、交货条款和港口。这些是商务条款、不是技术参数，但它们一样会让总价动。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "03 / 随栏舍而变",
+        "h2": "你建的是哪种栏舍，带子的组合就不一样",
+        "paras": [
+          "上面五个输入对每次询价都适用，但它们怎么组合取决于是哪种舍。三种舍对带子组合的算法不同，搞错自己是哪一种，就是初次预算做短了的常见原因。",
+          "<strong>新建 4–12 层层叠蛋鸡舍。</strong>这里的带子组合最大，纵向带也是最常被少算的一项：多排的舍是每层每排一条纵向带，不是整舍每层一条。2023 年多层蛋鸡养殖指导把 4–8 层舍列在约 30–60 只/㎡、10–12 层舍列在 75–90 只/㎡，所以更高的舍在同样占地里养更多鸡——而多出来的每一层，都要往排尾那条横向带上送粪。把纵向、横向、倾斜和驱动分四项报价，整套范围才看得见。",
+          "<strong>现有舍的换带单。</strong>这里的成本结构是反过来的：你买的不是一套系统，而是要装进一个已经存在的笼子的带。换带询价里常缺两个输入，而两个都会改变结果：驱动辊与托辊的直径，以及旧带有没有导向条。能不能装，取决于这些尺寸和辊子，跟笼具品牌无关。",
+          "<strong>肉鸡或种鸡舍。</strong>肉鸡、种鸡笼在底板宽度、层数和排长上差异太大，目录尺寸用不上；它们还常常比蛋鸡层叠笼更矮更宽，所以纵向带与横向、倾斜带的比例和蛋鸡舍不同。一条环形带大约是排长的两倍，再加上绕辊和涨紧的量。因此蛋鸡舍的报价和种鸡舍的报价，不能按「每只鸡」或「每栋舍」有意义地比；唯一能比的同一口径，是同样厚度、同样接头下的每平方米带价。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "04 / 美国买家先问的",
+        "h2": "美国买家最先问我们的四个问题",
+        "paras": [
+          "美国养殖户最先问的往往是同样四个问题，四个都指向报价。",
+          "<strong>能对上美国的笼具品牌吗？</strong>能——带子是按笼子定规格的，不按品牌定。宽度来自笼底板净宽，厚度来自你的规格，所以进口舍和本国产的舍是一个定法：拿图纸，或者量过的笼底板。",
+          "<strong>运费要加多少？</strong>带子体积大、重量轻。整卷卷绕、打包按集装箱装载，到货时按报价单核对宽度和厚度。运费取决于体积、港口和条款，所以交货条款要放进询价里，不能默认。",
+          "<strong>能不能只换笼内的带？</strong>可以。笼内 PP 带和横向、倾斜段是分开的两项，所以换带单不必包含整舍。只买换带的话，要求两项分开报。",
+          "<strong>我到底需要多少带？</strong>按舍算，不按存栏算。每层一条、走满排长，就得出笼内的量；横向和倾斜段是按整栋舍算的，因为横向带承接的是每一层的粪。为了首单省钱而把横向、倾斜段做小，是代价最大的错误——它们扛的是整栋舍的负荷。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "05 / 接头与到货",
+        "h2": "做好的接头什么样，到货时要查什么",
+        "paras": [
+          "接头是在舍内做的，所以它的好坏可以检查、不用假定。一个做好的接头应当是平的、焊得匀、四周封边、没有缝隙和毛刺，并且与带子垂直方正——歪的接头会让带子从辊子上跑偏。",
+          "装之前有两项检查很便宜，值得做：",
+          "另外两个参照点，都出自公开文件、不是我们自己的测试。同一份指导把 10–12 层舍列在 75–90 只/㎡、4–8 层舍列在 30–60 只/㎡，所以层数越高，汇到排尾那一条横向带上的负荷越重。带子本身，T/CAAA 056—2022 多层福利蛋鸡笼养要求每层饲喂平台下的带子与上方笼底板等宽，抗拉强度高于 25 MPa、按 GB/T 1040.2 测试——这是材料的下限，不是对某个厚度的建议。",
+          "如果焊接由你自己的班组做，那台工具也是预算的一部分：我们的超声焊机跟带子一起写在报价单上，PP 用超声波焊和热板焊，PVC 适合射频焊。热气焊是补边用的，不是做主接头的。"
+        ],
+        "bullets": [
+          "<strong>厚度</strong>：用卡尺在宽度方向多个点测，和报价单对。「PP」只说了主聚合物；填料和助剂各家不同，而农业农村部 2023 年指导建议用具有防静电、抗老化、防跑偏性能的全新聚丙烯，所以材质要写在报价单上，不能笼统。",
+          "<strong>宽度</strong>：对着量过的笼底板净宽核——不是对着要换掉的那条带核。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "06 / 报价换算",
+        "h2": "「每米价」的坑，以及怎么正确比报价",
+        "paras": [
+          "带子的报价有三种单位：每延米、每平方米、每卷。直接按原样比，是买家在「对的价格」上选错供应商最常见的方式。",
+          "全部换算到同一个单位：",
+          "然后确认各份报价的材质等级、厚度、接头类型和运费条款都一致。宽度更窄时每米价更低的那份，通常每平方米更贵。漏了接头或交货条款的报价，不是更低的报价——是一份没报完的报价。"
+        ],
+        "bullets": [
+          "每延米价 ÷ 以米计的带宽 = 每平方米价",
+          "每卷价 ÷（卷长 × 带宽）= 每平方米价"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "07 / 完整询价",
+        "h2": "一份完整的询价长什么样",
+        "paras": [
+          "拿到真实数字最快的路，是给一份完整的询价。实际上就是这些：",
+          "你不用填一张长表单，也不用去量一条磨旧的带。一张笼子的手机照片就够起步：材质、厚度、宽度、长度和接头我们算出来，并且在开工前逐项跟你确认。"
+        ],
+        "bullets": [
+          "一张笼子的照片，有图纸就发图纸",
+          "层数与排长",
+          "带宽，或量过之后的笼底板净宽",
+          "你需要哪几段：只笼内，还是横向、倾斜也要",
+          "换带的单子还要：驱动辊与托辊直径，以及旧带有没有导向条",
+          "安装那段时间你舍内达到的最低温度——它直接决定能不能焊",
+          "交货港口和需要的数量"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "08 / 下单前核对",
+        "h2": "下单前的定规格核对",
+        "paras": [
+          "下单前有两点值得确认，因为两点都容易弄错、而且都会改变规格：",
+          "冬天定的安装计划里漏了这一条，那是工期风险，不是价格问题。"
+        ],
+        "bullets": [
+          "<strong>厚度和材质写在报价单上。</strong>「PP」只说了主聚合物；填料和助剂各家不同。农业农村部 2023 年指导建议用具有防静电、抗老化、防跑偏性能的全新聚丙烯，所以要求材质写在报价单上，不要笼统带过。",
+          "<strong>接头事先定下来。</strong>笼内带通常穿过笼具、在现场焊成环；环形 PVC 和橡胶带可以按环交付。焊接班组需要带子在舍内先适应 12 小时，也需要合适的环境温度——T/CAAA 152—2025 征求意见稿要求不低于 10 ℃、0 ℃ 以下不焊。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "09 / 我们怎么对上",
+        "h2": "SCS 与这件事怎么对上",
+        "paras": [
+          "SCS 是总部在天津、生产在中国北方的工贸一体公司。主产品是适配各类家禽笼具的白色 PP 清粪带——蛋鸡、肉鸡、种鸡，任何笼型——整卷供、按你的笼子定规格。PP 用的超声焊机是我们自己做的，蛋带、PVC 清粪带、PVC 横向输送带、橡胶横向输送带和倾斜带我们也供。",
+          "这个范围对造价有影响。因为笼内带、横向与倾斜带、蛋带和焊机出自同一份规格单，各段之间的交接是一起规划的，而不是从三家供应商分别买、到现场再对。我们在国内也卖配件、也出口整套设备，所以整套系统询价和换带询价都落到同一个团队。",
+          "有两件事我们不做：没定过规格的系统，我们不给数字；使用寿命的数字，我们也不给。公开的带子寿命宣称差别很大，而且很少写明测试条件；真正决定寿命的是材质、张力、辊子状况和清洁。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "10 / 下一步",
+        "h2": "下一步",
+        "paras": [
+          "发一张笼子照片、或者图纸，附上层数、排长、你需要哪几段——笼内、横向、倾斜，还是整套系统——以及安装那段时间你舍内的最低温度。材质、厚度、宽度、长度和接头我们书面确认，并按确认后的规格报价。整套系统和配件询价走同一条路。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "你们为什么不出价格表？",
+        "a": "因为清粪带没有统一宽度、也没有标准层数。价格取决于材质、厚度、宽度、数量、接头和交货条款，所以要等我们知道你的笼子才能报。"
+      },
+      {
+        "q": "能不能按我旧带的尺寸估个价？",
+        "a": "不可靠。带子在使用中会被拉长、变窄，边缘也会磨损。要用原始订单或合同、笼具图纸，或者直接量笼底板本身。"
+      },
+      {
+        "q": "两份用不同单位的报价怎么比？",
+        "a": "都换算成每平方米价——每延米价除以以米计的带宽，或者每卷价除以卷长乘宽——然后再核对材质、厚度、接头和运费是否一致。"
+      },
+      {
+        "q": "起订量和交期是多少？",
+        "a": "两项都在你所需规格对应的报价单上确认。要按上鸡日期倒排：确认订单、生产、运输、舍内适应 12 小时，然后安装。"
+      },
+      {
+        "q": "每米价便宜的报价就是划算吗？",
+        "a": "只有当宽度、厚度和接头都一致时才划算。宽度变窄时，同样的每米价其实每平方米更贵；而不写接头的报价，很可能还需要你另外花钱去焊。"
+      },
+      {
+        "q": "换带单和新系统的价钱差不多吗？",
+        "a": "不一样。笼内带和横向、倾斜段是分开的两项，所以换带单不必包含整舍。要求只报笼内带，并告上驱动辊与托辊直径、旧带有没有导向条。"
+      },
+      {
+        "q": "两栋舍之间，什么对价格影响最大？",
+        "a": "层数、带宽，以及各段的材质和接头。层数直接倍增纵向带；横向、倾斜和驱动段是按整栋舍算的。"
+      },
+      {
+        "q": "冬天能焊吗？",
+        "a": "只能在合适的环境温度下：T/CAAA 152—2025 征求意见稿要求不低于 10 ℃，0 ℃ 以下不焊，且带子要现在舍内适应 12 小时。定交货日期之前，先把安装窗口规划好。"
+      },
+      {
+        "q": "带子到货、装机前该查什么？",
+        "a": "用卡尺在宽度方向多个点测厚度，带宽本身对着量过的笼底板净宽核——不要对着旧带核，因为旧带用久了会拉长变窄。"
+      }
+    ]
+  }
+};
+
 /** Order on the hub page. */
-export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards];
+export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost];
