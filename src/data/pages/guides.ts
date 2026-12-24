@@ -533,5 +533,497 @@ const standards: PageDef = {
   },
 };
 
+const buyingRecommend: PageDef = {
+  "key": "guide-buying-recommend",
+  "path": "guides/poultry-manure-belt-buying-guide/",
+  "template": "guide",
+  "parents": [
+    "guides"
+  ],
+  "heroImg": "client-pp-in-cages",
+  "ogKey": "pp",
+  "productField": "pp",
+  "guide": {
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "related": [
+      "pp",
+      "welder",
+      "egg-belts"
+    ]
+  },
+  "en": {
+    "title": "Which Poultry Manure Belts to Buy: PP Belts, Joints & Sizing",
+    "description": "How to specify a poultry manure belt: why PP suits in-cage belts, why the joint must be ultrasonic or hot-plate, and the checks that prevent failures.",
+    "nav": "Which manure belts to buy",
+    "eyebrow": "Buying guide",
+    "h1": "Which poultry manure belts would you recommend?",
+    "lead": "<strong>Quick answer:</strong> If you ask which poultry manure belts we would recommend, the short answer is: white polypropylene (PP) for the belt under each tier, the joint chosen before the supplier, and the belt sized to your own cage rather than to a catalogue. PP is the material most stacked layer houses specify, because China's 2023 technical guidance for vertical layer production calls for belt-type manure removal with a belt under every tier [Source: China MARA, Technical Guidance for Vertical Layer Production, 2023, as cited by SCS <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\" rel=\"nofollow\">https://www.scsbelt.com/products/manure-belts/pp/</a>]. The catch most buyers miss is the joint: PP cannot be reliably joined by the high-frequency (RF) welding used on PVC, so a PP belt is only as good as the ultrasonic or hot-plate weld that closes it [Source: Radio-frequency welding <a href=\"https://en.wikipedia.org/wiki/Radio-frequency_welding\" rel=\"nofollow\">https://en.wikipedia.org/wiki/Radio-frequency_welding</a>].",
+    "heroAlt": "White PP manure belts installed under a multi-tier poultry cage system",
+    "cta": "Send a photo of your cage and we recommend the belt",
+    "sections": [
+      {
+        "type": "text",
+        "eyebrow": "01",
+        "h2": "Which manure belt should you actually specify?",
+        "paras": [
+          "If you are choosing a manure belt today, the recommendation is not a brand name. It is a short set of checks that will tell you in an afternoon whether a belt will survive five flocks or fail in the first year. This page sets out those checks, in the order they affect cost and downtime.",
+          "There are three belt positions in a stacked layer house, and they do not use the same specification:",
+          "[Source for the three positions and their materials: SCS, \"One manure line, three belt sections\" <a href=\"https://www.scsbelt.com/\" rel=\"nofollow\">https://www.scsbelt.com/</a>]",
+          "A single supplier for all three is worth more than it looks. The hand-offs between longitudinal, lateral and inclined belts are where manure spills and belts mistrack, and those hand-offs are planned as one system or not at all."
+        ],
+        "bullets": [
+          "<strong>Longitudinal (in-cage):</strong> one belt per tier, running the full length of the row beneath the cage floor. The upper run carries manure, the lower run returns. This is where PP is the default.",
+          "<strong>Lateral:</strong> at the end of the row, collects manure falling from every tier. Endless rubber is common here; PVC is also used.",
+          "<strong>Inclined:</strong> carries manure out of the house. Its angle depends on the height difference and the horizontal run — there is no universal value."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "02",
+        "h2": "The duty the belt runs under: drying, dwell and winter load",
+        "paras": [
+          "Before the material question, there is a question the belt has to survive: how much water it carries, and how long the manure sits on it. The figures below come from University of Georgia Extension's poultry tips on manure drying in layer houses; they are the numbers to tell a supplier, because they change the load far more than the datasheet does.",
+          "<strong>Run interval: every 3 to 4 days.</strong> In manure-belt houses the belts are run every 3–4 days so fresh manure can dry in the house air before it is stored [Source: UGA Extension Poultry Tips, \"Manure Drying Methods in Layer Houses\", Dr Lilong Chai, 1 June 2022, <a href=\"https://site.extension.uga.edu/poultrytips/2022/06/manure-drying-methods-in-layer-houses/\" rel=\"nofollow\">https://site.extension.uga.edu/poultrytips/2022/06/manure-drying-methods-in-layer-houses/</a>]. Running the belt daily moves wet manure out before it has dried, so the belt carries a different duty.",
+          "<strong>Summer: about 75% down to 20–30% moisture over 3–4 days.</strong> With the interval kept, summer drying takes fresh manure from roughly 75% moisture to 20–30% before it reaches storage [same source].",
+          "<strong>Winter: still 60–65% after 3–4 days.</strong> When ventilation drops with the weather, manure \"could still be 60-65% after 3 to 4 days in the layer house\" [same source]. This is the condition to specify a belt for, not the summer one: heavier manure, more load on the drive and the joints.",
+          "<strong>Duct heating over the belt reports 10–20% in cold weather</strong>, and the same source notes more work is needed on duct-hole number and size and on optimum air temperature and speed over fresh manure [same source]. A supplier who says a belt alone solves winter drying has gone past the published evidence.",
+          "<strong>Added salt in the feed raises manure moisture.</strong> Farms that add salt to manage pecking raise the birds' water intake, which the same source states \"will increase manure moisture content\" [same source]. If your ration carries added salt, size for a wetter load.",
+          "None of this is a belt specification on its own. It is the input to one: the run interval, the winter moisture you actually see, and whether the house has a drying tunnel or a duct determine the duty, and the width, thickness and joint are chosen against that duty."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "03",
+        "h2": "Why polypropylene is the default for the in-cage belt",
+        "paras": [
+          "Three properties make PP the common choice under the cage:",
+          "The limits are real and worth stating plainly: PP becomes more brittle at low temperatures, and it creeps — it slowly stretches under constant tension, more so in summer heat. If your house runs cold in winter, the minimum temperature belongs in the specification, not in a follow-up email."
+        ],
+        "bullets": [
+          "<strong>It is light.</strong> PP density is between 0.895 and 0.93 g/cm³ — lighter than water, and the lowest-density commodity plastic [Source: Polypropylene <a href=\"https://en.wikipedia.org/wiki/Polypropylene\" rel=\"nofollow\">https://en.wikipedia.org/wiki/Polypropylene</a>]. Lighter belt means less unsupported span sag and less load on the drive.",
+          "<strong>It resists manure chemistry.</strong> PP is resistant to the non-oxidising acids and alkalis present in poultry manure [Source: SCS, PP manure belt material notes <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\" rel=\"nofollow\">https://www.scsbelt.com/products/manure-belts/pp/</a>].",
+          "<strong>Guidance points to it.</strong> The 2023 MARA technical guidance for stacked layer housing states that manure conveyor belts should preferably use virgin polypropylene with anti-static, anti-ageing and anti-deviation properties [Source: China MARA 2023, as cited by SCS <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\" rel=\"nofollow\">https://www.scsbelt.com/products/manure-belts/pp/</a>]."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "04",
+        "h2": "The joint decides whether a PP belt lasts",
+        "paras": [
+          "This is the part buyers most often get wrong, and it is where most belt failures start.",
+          "RF welding (also called dielectric or high-frequency welding) heats a plastic by making its molecular dipoles rotate in an alternating electric field. It works only on plastics that have a dipole. PVC, with its asymmetric atoms, has a strong dipole and is an excellent RF-welding material. Polypropylene does not: RF welding \"can only be conducted on dipole molecules\", and non-polar plastics like polyethylene cannot be joined this way at all [Source: Radio-frequency welding <a href=\"https://en.wikipedia.org/wiki/Radio-frequency_welding\" rel=\"nofollow\">https://en.wikipedia.org/wiki/Radio-frequency_welding</a>].",
+          "So if a PP belt quote mentions RF or high-frequency joining as the method, that is a question worth asking before the belt is made. PP is joined by <strong>ultrasonic welding or hot-plate welding</strong>. An ultrasonic welder joins the belt ends with high-frequency mechanical vibration rather than an electric field, which is why it suits a non-polar material.",
+          "Practical consequence: a supplier who sells you a PP belt but not a way to join it has handed you half a system. When you cut and join a belt on site, the weld is the weakest point in the whole loop. Ask what welder closes the loop, and whether the same supplier makes it."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "05",
+        "h2": "The checks that separate a good belt from a cheap one",
+        "paras": [
+          "Run these before you place an order:"
+        ],
+        "bullets": [
+          "<strong>Is the width sized to your cage, not picked from a list?</strong> There is no universal belt width — it follows the cage. A supplier who asks for a drawing or a photo of the cage floor is sizing properly; one who quotes from a stock list is guessing.",
+          "<strong>Is thickness specified per order?</strong> Stacked layer cages commonly use 1.0 or 1.2 mm, and international catalogues list 0.8 / 1.0 / 1.2 / 1.5 mm [Source: SCS, PP belt specification table <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\" rel=\"nofollow\">https://www.scsbelt.com/products/manure-belts/pp/</a>]. \"Standard thickness\" is not a specification.",
+          "<strong>Is the joint method named?</strong> Ultrasonic or hot-plate for PP. RF is for PVC.",
+          "<strong>Is length measured on the installed path, or copied from the old belt?</strong> A stretched old belt gives you a stretched length.",
+          "<strong>Does the quote cover the lateral and inclined belts too, or only the in-cage belt?</strong> Half a manure line is a false saving.",
+          "<strong>Is the belt supplied in rolls or as a joined loop?</strong> In-cage belts are commonly supplied in rolls and welded into a loop on site [Source: SCS <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\" rel=\"nofollow\">https://www.scsbelt.com/products/manure-belts/pp/</a>]."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "06",
+        "h2": "Installation conditions that cause avoidable failures",
+        "paras": [
+          "Even a correctly specified belt fails if it is installed badly. These rules cut most of the avoidable failures:",
+          "These are the same conditions that recur in published belt-maintenance guidance. One belting manufacturer's field guide describes the two most common failure points in a manure system as weak joints and lateral drift, both of which trace back to weld method, alignment and tension [attributed view, not a measured study: <a href=\"https://www.annilte.net/news/manure-belt-welding-tracking-guide-optimizing-poultry-removal-systems-annilte/\" rel=\"nofollow\">https://www.annilte.net/news/manure-belt-welding-tracking-guide-optimizing-poultry-removal-systems-annilte/</a>]."
+        ],
+        "bullets": [
+          "Let new belt acclimatise in the house for about 12 hours before installing. Cold belt installed cold is belt installed stretched.",
+          "Weld joints inside the temperature window, not \"when the crew arrives\". For stacked layer cage equipment the T/CAAA 152—2025 draft calls for welding at 10 °C or above and no welding below 0 °C [Source: T/CAAA 152—2025 draft on installation of stacked layer cage equipment, as cited on SCS, PP manure belt <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\" rel=\"nofollow\">https://www.scsbelt.com/products/manure-belts/pp/</a>]. If installation lands in a cold month, the joint — not the delivery — is what moves the date.",
+          "Do the weld somewhere sheltered and warm, and check the ambient temperature at the belt, not at the door. The cut ends need a square 90-degree cut and correct alignment; a weld is only as good as the operator's alignment and the temperature it was made at.",
+          "Tension evenly on both sides, and only until the belt stops slipping. Over-tensioning stretches the belt and stops it tracking.",
+          "Run the belt empty for a full cycle before birds go in.",
+          "Lock out power before adjusting tension, cleaning rollers or making a joint."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "07",
+        "h2": "What a good manure belt specification actually looks like",
+        "paras": [
+          "The checks above are easier to apply when you can see the document they produce. A workable manure belt specification has six lines on it, and every line is agreed before production:",
+          "A quote that leaves any of these lines blank has not been specified yet — it has been priced. That distinction is worth more than a few cents a metre.",
+          "Arrival is where the written numbers pay off: measure thickness with a caliper at several points across the width, measure the width with a tape, and compare both against the quotation before the belt goes on the machine [Source: SCS, quality and inspection <a href=\"https://www.scsbelt.com/quality/\" rel=\"nofollow\">https://www.scsbelt.com/quality/</a>]. That check only works if the quotation carries the numbers to check against."
+        ]
+      },
+      {
+        "type": "table",
+        "eyebrow": "07 / spec",
+        "h2": "What a good manure belt specification actually looks like — the six lines",
+        "head": [
+          "Line",
+          "What to write",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Position",
+            "Longitudinal, lateral or inclined — one line per belt",
+            "The three positions do not take the same material or the same sizing method"
+          ],
+          [
+            "Material",
+            "White PP for the in-cage belt; rubber or PVC named for the rest",
+            "PP is the default under the cage; the lateral belt is often endless rubber"
+          ],
+          [
+            "Width",
+            "Measured from your cage drawing or cage floor",
+            "There is no universal width — a stock width is a guess"
+          ],
+          [
+            "Thickness",
+            "For example 1.0 mm or 1.2 mm, agreed per order",
+            "Common on stacked layer cages, but it should be a decision, not a default"
+          ],
+          [
+            "Length",
+            "Measured on the installed path, not from the old belt",
+            "An old belt has already stretched, so copying it copies the error"
+          ],
+          [
+            "Joint",
+            "Ultrasonic or hot-plate weld, and who does it",
+            "The weld is the weakest point in the loop, so naming the method matters"
+          ],
+          [
+            "Check on arrival",
+            "The width and thickness the roll will be measured against",
+            "A belt that arrives at 1.0 mm against a 1.2 mm quotation is a different part, not a small variance"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "08",
+        "h2": "The two failure modes to design out",
+        "paras": [
+          "Manure belt failures cluster into two groups, and both are visible in the specification above.",
+          "<strong>Joint failure.</strong> When a belt snaps, it usually snaps at the weld. The causes are an unsuitable weld method for the material, imprecise heat or pressure at the weld, or a joint that is bulkier than the belt and catches on the scraper. For PP, the method is ultrasonic or hot-plate, not RF. Beyond the method, a weld is only as good as the operator's alignment and the temperature it was made at — a perfect 90-degree cut and a warm, sheltered place to work are not optional extras.",
+          "<strong>Mistracking.</strong> A belt that drifts sideways rubs against the frame, frays at the edge and eventually fails. Mistracking traces back to uneven tension on the two sides, over-tensioning, an out-of-square frame, or a belt installed before it had acclimatised. None of these is solved by a better belt — they are solved by installing the belt correctly.",
+          "Both failure modes are cheap to design out at specification time and expensive to fix after the birds are in. That is why the recommendation in this guide is less about which belt to buy and more about which questions to settle before you buy it."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "09",
+        "h2": "How the material choice changes with the house",
+        "paras": [
+          "PP is the right default for a stacked layer house, but the choice is not automatic in every operation. Two cases are worth naming:",
+          "In both cases the answer is the same: tell the supplier the condition, and have the belt sized to the cage. A belt chosen from a list for a standard house, installed in a house that is not standard, is a belt waiting to mistrack."
+        ],
+        "bullets": [
+          "<strong>Cold houses.</strong> PP becomes more brittle at low temperatures, so if the house runs cold in winter, the minimum temperature belongs in the specification. A formulation chosen for that condition behaves differently from a generic PP belt.",
+          "<strong>Mixed or non-standard houses.</strong> If you run broiler or breeder cages, or a cage brand that is not common in your region, sizing matters more than the catalogue, because the belt has to fit a cage the supplier may not have seen before."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "10",
+        "h2": "If you also buy egg belts, the spec is not the same one",
+        "paras": [
+          "Houses that run egg belts tend to price them in the same order as the manure belt, and they are not the same product. Egg belts are polypropylene too, but China's 2023 technical guidance for stacked layer housing specifies high-toughness virgin PP of grade PP5 or above for them, and their joints are usually sewn — ends overlapping at least 10 cm with all edges finished — per the T/CAAA 152—2025 draft [Source: China MARA 2023 guidance and T/CAAA 152—2025 draft, as cited on SCS FAQ <a href=\"https://www.scsbelt.com/faq/\" rel=\"nofollow\">https://www.scsbelt.com/faq/</a>]. A manure belt quote that says nothing about the egg belt leaves half the belt line unspecified."
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "11",
+        "h2": "Questions to ask before you sign",
+        "paras": [
+          "If you take one thing from this page, take this list into the quote conversation:",
+          "Each of these questions has a concrete answer, and the answers together tell you more about a supplier than any brochure. One who can answer all of them is working from your cage; one who cannot is working from a catalogue."
+        ],
+        "bullets": [
+          "Which joint method will be used on the PP belt, and who makes the welder?",
+          "Is the width measured from my cage, or chosen from your stock list?",
+          "What thickness are you proposing, and why that one for my house?",
+          "Will you supply the lateral and inclined belts, or only the in-cage belt?",
+          "What is the minimum temperature the belt is specified for — and at what ambient temperature will the joint be welded?",
+          "How often will you run these belts, and what winter manure moisture should the belt be sized for?",
+          "Is the belt supplied in rolls or as a joined loop, and who joins it on site?"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "12",
+        "h2": "How SCS fits this recommendation",
+        "paras": [
+          "SCS is a manufacturer, not a trading company. The main product is white PP manure belt for any poultry cage system — layer, broiler or breeder, any brand of cage — supplied in rolls, sized to your cage. The ultrasonic welder that closes the PP loop is made in-house, and the belt series around the main belt (egg belt, PVC manure belt, PVC and rubber cross conveyor belts) comes from the same team [Source: SCS <a href=\"https://www.scsbelt.com/\" rel=\"nofollow\">https://www.scsbelt.com/</a>].",
+          "The practical difference is in the sizing step: you send a photo of the cage, or the drawing if you have one, and the belt is worked out and confirmed with you — material, thickness, width, length and joint — before anything is made. There is no universal belt width, so the conversation starts from your cage rather than from a catalogue.",
+          "If you are specifying a manure line, the belt page has the full specification table and the installation notes: <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\">PP manure belt</a>. For the whole line, see <a href=\"https://www.scsbelt.com/solutions/layer-cages/\">the layer-cage solution</a>, and if you are still deciding between materials, <a href=\"https://www.scsbelt.com/products/manure-belts/pvc/\">PVC manure belt</a> and <a href=\"https://www.scsbelt.com/products/ultrasonic-welder/\">the ultrasonic welder</a> are the two pages to read next.",
+          "<em>If you are unsure which belt you need, send a photo of your cage on WhatsApp, WeChat or email — sizing the belt is the first step, not the last.</em>"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which manure belt material should I choose for a stacked layer house?",
+        "a": "White polypropylene (PP) is the common choice for the in-cage longitudinal belt, and China's 2023 MARA technical guidance for stacked layer housing calls for belt-type removal with a belt under every tier and prefers virgin PP with anti-static, anti-ageing and anti-deviation properties. The lateral and inclined belts are often rubber or PVC."
+      },
+      {
+        "q": "Can PP manure belts be joined by high-frequency welding?",
+        "a": "No. RF, dielectric and high-frequency welding all depend on molecular dipoles, and PP is non-polar, so it is generally unsuitable for RF welding. PP belts are joined by ultrasonic or hot-plate welding instead."
+      },
+      {
+        "q": "What thickness of PP manure belt is typical?",
+        "a": "Stacked layer cages commonly use 1.0 or 1.2 mm, and international catalogues list 0.8, 1.0, 1.2 and 1.5 mm. Thickness should be specified per order against your cage, not assumed from a stock list."
+      },
+      {
+        "q": "Is there a standard manure belt width?",
+        "a": "No. Belt width follows the cage, so it has to be sized from your cage drawing or a measured photo of the cage floor rather than chosen from a list."
+      },
+      {
+        "q": "What are the most common causes of manure belt failure?",
+        "a": "Weak joints and mistracking. Both trace back to the weld method, tension and installation temperature, which is why the joint and the tensioning step matter more than the material name alone."
+      },
+      {
+        "q": "How often should manure belts run, and why does it matter when buying one?",
+        "a": "UGA Extension guidance for manure-belt houses describes belts run every 3–4 days so fresh manure dries in the house before storage. Running them daily moves wetter manure, so the belt carries a different duty and should be sized for it."
+      },
+      {
+        "q": "How wet is manure on the belt in winter?",
+        "a": "With the same 3–4 day interval, summer drying takes manure from about 75% moisture to 20–30%, but when winter ventilation drops the same source notes manure can still be at 60–65% after 3–4 days. Specify for the winter load, not the summer one."
+      },
+      {
+        "q": "At what temperature can a PP belt joint be welded?",
+        "a": "The T/CAAA 152—2025 draft on installation of stacked layer cage equipment calls for welding at 10 °C or above and no welding below 0 °C. The new belt should also acclimatise about 12 hours in the house first."
+      },
+      {
+        "q": "Why not measure the old belt and order the same width?",
+        "a": "Belts stretch in use and narrow as they stretch, and the edges wear, so an old belt measures short of the true width. Use the original order or cage drawing, or measure the clear width of the cage floor."
+      },
+      {
+        "q": "What should I check when a manure belt arrives?",
+        "a": "Measure thickness with a caliper at several points across the width, measure the width with a tape, and compare both with the quotation before installing. That only works if the quotation states the numbers to check against."
+      }
+    ]
+  },
+  "zh": {
+    "title": "家禽清粪带怎么买：PP 材质、接头与规格选择｜星华兴（SCS）",
+    "description": "家禽清粪带怎么选：笼内为什么用 PP、接头为什么不能用高频焊接、到货与安装要核对什么。每一条判断都写明出处。",
+    "nav": "清粪带怎么选",
+    "eyebrow": "选购指南",
+    "h1": "家禽清粪带，我们建议怎么买",
+    "lead": "问「清粪带选哪种」，结论很短：每层笼下用白色聚丙烯（PP）带，接头在选供应商之前就定下来，宽度按你自己的鸡笼定、不要照目录挑。PP 是层叠笼用得最多的材质，因为农业农村部 2023 年蛋鸡立体养殖技术指导意见要求每层设带、用带式清粪。多数买家漏掉的是接头：PP 不能用 PVC 那种高频（射频）焊接可靠地接上，一条 PP 带的寿命，取决于收口的超声焊或热板焊做得好不好。",
+    "heroAlt": "多层鸡笼下安装的白色 PP 清粪带",
+    "cta": "发一张鸡笼照片，我们帮你定带子规格",
+    "sections": [
+      {
+        "type": "text",
+        "eyebrow": "01 / 三个位置",
+        "h2": "到底该配哪种清粪带？",
+        "paras": [
+          "层叠蛋鸡舍里，带子按位置分三种，规格并不相同：",
+          "三段由一个供应商做全，比看上去更值：纵向、横向、倾斜之间的交接处，正是漏粪和跑偏最容易发生的地方，这几处要么当成一套系统一次规划好，要么就没规划。"
+        ],
+        "bullets": [
+          "<strong>纵向（笼内）：</strong>每层一条，沿整排笼底走。上面一层运粪、下面一层回程。这里默认用 PP。",
+          "<strong>横向：</strong>在排尾，承接各层落下来的粪。这里常用环形橡胶，也有用 PVC 的。",
+          "<strong>倾斜：</strong>把粪运出鸡舍。角度取决于高差和水平距离，没有统一值。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "02 / 运行工况",
+        "h2": "带子要扛住的工况：干燥、停留期与冬季负荷",
+        "paras": [
+          "在问材质之前，先问一件带子必须熬过去的事：它要带多少水，粪在它上面停多久。下面的数字来自佐治亚大学推广（UGA Extension）关于蛋鸡舍粪污干燥的资料，是要告诉供应商的数字——它们对负荷的影响，比参数表大得多。",
+          "<strong>跑带间隔：每 3 到 4 天一次。</strong>在用粪带的鸡舍里，带子每 3–4 天跑一次，让新粪在舍内空气里先干一干，再送去存储。天天跑带，等于把没干的湿粪提前运走，带子的负荷就不一样了。",
+          "<strong>夏季：3–4 天里含水率从约 75% 降到 20–30%。</strong>间隔保持不变时，夏季干燥能把新粪从约 75% 含水率降到 20–30%，然后才进存储。",
+          "<strong>冬季：3–4 天后仍在 60–65%。</strong>天冷通风一下降，同样 3–4 天，粪仍可能停在 60–65%。要按这个工况定带子，不是按夏季那个：粪更重，对驱动和接头的负荷更大。",
+          "<strong>在带上方的风管加热，报告可降 10–20%</strong>，同一份资料也指出风孔数量与尺寸、以及新鲜粪上方最合适的空气温度和风速，都还需要继续研究。说「光靠一条带子就能解决冬季干燥」的供应商，已经超出了已发表的证据。",
+          "<strong>饲料加盐会抬高粪的含水率。</strong>为了管啄癖在饲料里加盐的场，鸡喝水量上升，同一份资料说这会「增加粪的含水率」。如果你的配方加了盐，就按更湿的负荷来算。",
+          "以上没有一条单独就是带子规格。它们是规格的输入：跑带间隔、你实际看到的冬季含水率、鸡舍有没有干燥隧道或风管，共同决定工况；宽度、厚度和接头，是照着工况来定的。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "03 / 为何是 PP",
+        "h2": "为什么笼内带默认用聚丙烯",
+        "paras": [
+          "笼下之所以普遍选 PP，靠的是三个特性：",
+          "它的局限也是真的，值得直说：PP 在低温下会更脆，而且会蠕变——恒定张力下慢慢被拉长，夏季高温更明显。如果你的鸡舍冬天偏冷，最低温度就该写进规格，不能留在后续的邮件里。"
+        ],
+        "bullets": [
+          "<strong>它轻。</strong>PP 密度在 0.895 到 0.93 g/cm³ 之间——比水轻，是常见塑料里密度最低的。带子轻，跨距下垂少，驱动负荷也小。",
+          "<strong>它耐粪污的化学环境。</strong>PP 能耐受鸡粪里存在的非氧化性酸和碱。",
+          "<strong>指导意见也指向它。</strong>农业农村部 2023 年层叠蛋鸡笼养技术指导意见明确：粪污输送带宜采用具有防静电、抗老化、防跑偏性能的全新聚丙烯。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "04 / 接头",
+        "h2": "接头决定一条 PP 带能不能用久",
+        "paras": [
+          "这是买家最容易弄错的一环，也是大多数带子失效的起点。",
+          "射频焊接（也叫介电焊接、高频焊接）是靠交变电场让塑料的分子偶极子转动来发热。它只对带偶极的塑料有效。PVC 因为原子不对称、偶极强，是很好的射频焊材料。聚丙烯不是：射频焊「只能作用于偶极分子」，而聚乙烯这类非极性塑料根本无法用这种方式连接。",
+          "所以，如果一份 PP 带的报价把射频或高频作为接法，这件事在带子做出来之前就该问清楚。PP 要用<strong>超声波焊接或热板焊接</strong>。超声焊机靠高频机械振动、而不是电场，把带子两端接起来——这就是它适合非极性材料的原因。",
+          "落到实际：一个只卖你 PP 带、却不给你接头办法的供应商，等于给了你半个系统。现场裁切、接头时，焊缝就是整个环路里最弱的点。要问清楚用什么焊机收口，是不是同一个供应商做的。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "05 / 核对项",
+        "h2": "区分一条好带和一条便宜带的检查项",
+        "paras": [
+          "下单前先过这几条："
+        ],
+        "bullets": [
+          "<strong>宽度是按你的鸡笼定的，还是从清单里挑的？</strong>清粪带没有统一宽度——它跟着鸡笼走。要你发图纸或鸡笼底板照片的，是在正经定规格；照着库存清单报价的，是在猜。",
+          "<strong>厚度是按单定的吗？</strong>层叠蛋鸡笼常见 1.0 或 1.2 毫米，国际目录里列 0.8 / 1.0 / 1.2 / 1.5 毫米。「标准厚度」不是规格。",
+          "<strong>接头方法写明了没有？</strong>PP 用超声焊或热板焊，射频是给 PVC 的。",
+          "<strong>长度是按实际安装路径量的，还是照旧带抄的？</strong>旧带已经拉长了，照抄就是抄了个错数。",
+          "<strong>报价只含笼内带，还是横向、倾斜也含？</strong>半条粪线，是假的省钱。",
+          "<strong>是整卷供，还是接好成环供？</strong>笼内带通常整卷供、现场焊成环。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "06 / 安装",
+        "h2": "哪些安装条件会造成本可避免的失效",
+        "paras": [
+          "规格定对了，装得不好照样失效。下面几条能挡掉大部分本可避免的失效：",
+          "这些也正是各类带子维护资料里反复出现的条件。一家制带商的现场手册把粪污系统最常失效的两处说成「接头偏弱」和「横向跑偏」，两者都能追到焊接方法、对位和张力上（这是转述观点，不是实测研究）。"
+        ],
+        "bullets": [
+          "新带进舍后先在舍内适应约 12 小时再装。冷带冷装，就是装了一条被拉长的带。",
+          "接头要在温度窗口内焊，不是「等班组到了就焊」。对层叠蛋鸡笼设备，T/CAAA 152—2025 征求意见稿要求焊接环境不低于 10 ℃，0 ℃ 以下不焊。安装赶在冷月，决定日期的就是接头，不是到货。",
+          "在避风保暖处焊，量带子处的环境温度，不是门口的温度。切口要成直角、对位要准；焊缝的好坏，只取决于操作对位和当时的温度。",
+          "两侧均匀张紧，紧到带子不打滑为止。张得过紧会拉长带子，反而会更跑偏。",
+          "上鸡之前，空载跑一个整圈。",
+          "调张力、清辊、接头之前，先断电挂牌。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "07 / 规格单",
+        "h2": "一份合格的清粪带规格单到底长什么样",
+        "paras": [
+          "把上面那些检查项落到纸面上，就更容易用。一份能用的清粪带规格单有六行，每行都在生产前定下来：",
+          "哪一行留空，这份报价就还没「定规格」——只是「报了价」。这个区别，比每米便宜几分钱更值钱。",
+          "到货是纸面数字兑现的地方：用卡尺在宽度方向多个点测厚度，用卷尺测宽度，装机前都和报价单对一遍。这个核对能成立的前提，是报价单上写了可对的数字。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "08 / 两种失效",
+        "h2": "要在设计阶段就消掉的两种失效",
+        "paras": [
+          "清粪带的失效集中在两类，两类在上面那份规格单里都能看到苗头。",
+          "<strong>接头失效。</strong>带子断，通常断在焊缝。原因是用错了与材质不配的焊接方法、焊时热量或压力不准，或者接头比带体厚、被刮板刮住。对 PP，方法是超声焊或热板焊，不是射频。除方法之外，焊缝的好坏只取决于操作对位和它是在什么温度下焊的——一个精确的 90° 切口和一个保暖避风的工作处，都不是可选项。",
+          "<strong>跑偏。</strong>带子往侧面跑，蹭机架、边缘起毛，最后失效。跑偏追根到底是不均匀张力、过张紧、机架不方正，或者带子还没适应就装上了。这些都不是换一条更好的带能解决的——是装对了才解决。",
+          "这两种失效，在定规格时挡掉很便宜，等上了鸡再修很贵。所以这份指南的重点不是买哪条带，而是买之前把哪些问题定下来。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "09 / 随鸡舍而变",
+        "h2": "材质选择怎么随鸡舍变化",
+        "paras": [
+          "PP 是层叠蛋鸡舍合适的默认值，但不是每个场的自动答案。有两种情况值得点名：",
+          "两种情况的答案一样：把工况告诉供应商，让带子按你的鸡笼定。照标准鸡舍的清单挑来的带，装进一个不标准的鸡舍，就是一条迟早会跑偏的带。"
+        ],
+        "bullets": [
+          "<strong>偏冷的鸡舍。</strong>PP 在低温下更脆，所以鸡舍冬天偏冷的话，最低温度要写进规格。为这个工况选的配方，表现会和一条通用 PP 带不一样。",
+          "<strong>混合或非标准鸡舍。</strong>如果你用肉鸡笼或种鸡笼，或者用的是你所在地区不常见的笼型，规格比目录更重要，因为带子要装进一个供应商可能没见过的笼子。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "10 / 蛋带不同",
+        "h2": "如果同时买蛋带，规格不是同一条",
+        "paras": [
+          "用蛋带的鸡舍，常把蛋带和清粪带放在一张单里报价，而它们不是同一种产品。蛋带也是聚丙烯，但农业农村部 2023 年层叠蛋鸡笼养技术指导意见为蛋带规定的是 PP5 及以上的高韧性全新聚丙烯，接头通常用缝合——两端搭接不小于 10 厘米、四周收边——这是按 T/CAAA 152—2025 征求意见稿的要求。一份完全不提蛋带的清粪带报价，等于半条带线没定规格。"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "11 / 签单前的问题",
+        "h2": "签字之前要问的问题",
+        "paras": [
+          "如果这一页只带走一样东西，就把这张清单带进报价对话：",
+          "每一条都有具体答案，这些答案合起来，比任何宣传册都更能说明一个供应商。全答得出的，是从你的鸡笼出发；答不出的，是从目录出发。"
+        ],
+        "bullets": [
+          "PP 带用哪种接法，焊机是谁做的？",
+          "宽度是按我的鸡笼量的，还是从你的库存清单挑的？",
+          "你打算用多厚，为什么这厚度适合我的鸡舍？",
+          "横向、倾斜带你们也供，还是只供笼内带？",
+          "这条带的最低适用温度是多少——接头会在多少环境温度下焊？",
+          "这些带你们建议多久跑一次，冬季粪的含水率按多少来定带？",
+          "整卷供还是接好成环供，现场谁来接？"
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "12 / 我们怎么对上",
+        "h2": "SCS 与这套建议怎么对上",
+        "paras": [
+          "SCS 是制造商，不是贸易商。主产品是适配各类家禽笼具的白色 PP 清粪带——蛋鸡、肉鸡、种鸡，任何笼型——整卷供、按你的鸡笼定规格。收口用的超声焊机是自制的，主带周边的一整套带子（蛋带、PVC 清粪带、PVC 与橡胶横向输送带）都出自同一个团队。",
+          "实际差别在定规格这一步：你发一张鸡笼照片，或者有图纸就发图纸，我们把材质、厚度、宽度、长度和接头跟你一起算出来、确认好，然后再开工。清粪带没有统一宽度，所以对话是从你的鸡笼开始，不是从目录开始。",
+          "如果你在定一条粪线，清粪带页面上有完整的规格表和安装说明。要看整套，见层叠笼方案；如果还在两种材质之间犹豫，接下来该读的是 PVC 清粪带和超声焊机两页。",
+          "如果不确定该用哪种带，把鸡笼照片发到 WhatsApp、微信或邮箱——定带子规格是开头，不是最后一步。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "层叠蛋鸡舍的清粪带该选什么材质？",
+        "a": "笼内纵向带普遍选白色聚丙烯（PP）；农业农村部 2023 年层叠蛋鸡笼养技术指导意见要求每层设带、用带式清粪，并优先采用具有防静电、抗老化、防跑偏性能的全新聚丙烯。横向和倾斜带常用橡胶或 PVC。"
+      },
+      {
+        "q": "PP 清粪带能用高频焊接吗？",
+        "a": "不能。射频、介电、高频三种叫法都依赖分子偶极子，而 PP 是非极性的，一般不适合射频焊。PP 带要用超声波焊接或热板焊接。"
+      },
+      {
+        "q": "PP 清粪带常见的厚度是多少？",
+        "a": "层叠蛋鸡笼常见 1.0 或 1.2 毫米，国际目录里列 0.8、1.0、1.2、1.5 毫米。厚度应按订单、对着你的鸡笼定，不要从库存清单里假定。"
+      },
+      {
+        "q": "清粪带有统一宽度吗？",
+        "a": "没有。带子宽度跟着鸡笼走，所以要按你的笼具图纸、或者量过的笼底板照片来定，而不是从清单里挑。"
+      },
+      {
+        "q": "清粪带最常见的失效原因是什么？",
+        "a": "接头偏弱和跑偏。两者都能追到焊接方法、张力和安装温度上，这也是为什么接头和张紧这一步，比单看材质名更重要。"
+      },
+      {
+        "q": "清粪带多久跑一次，这对买带子有什么影响？",
+        "a": "佐治亚大学推广关于粪带鸡舍的资料写明每 3–4 天跑一次，让新粪在舍内先干、再存储。天天跑，运的是更湿的粪，带子的工况就不一样，应按此定规格。"
+      },
+      {
+        "q": "冬季带上的粪有多湿？",
+        "a": "在同样 3–4 天的间隔下，夏季干燥能把粪从约 75% 含水率降到 20–30%；而冬季通风一下降，同一份资料指出 3–4 天后粪仍可能在 60–65%。要按冬季负荷定规格，不是按夏季。"
+      },
+      {
+        "q": "PP 带接头能在多少度焊？",
+        "a": "T/CAAA 152—2025 层叠蛋鸡笼设备安装技术要求征求意见稿要求焊接环境不低于 10 ℃，0 ℃ 以下不焊。新带还应在舍内先适应约 12 小时。"
+      },
+      {
+        "q": "为什么不量旧带、照同样的宽度下单？",
+        "a": "带子在使用中会被拉长、变窄，边缘也会磨损，所以旧带量出来的宽度小于真实宽度。要用原始订单或笼具图纸，或者量笼底板的净宽。"
+      },
+      {
+        "q": "清粪带到货时该检查什么？",
+        "a": "用卡尺在宽度方向多个点测厚度，用卷尺测宽度，装机前都和报价单对一遍。这只有在报价单写明了可对的数字时才成立。"
+      }
+    ]
+  }
+};
+
 /** Order on the hub page. */
-export const GUIDES: PageDef[] = [choose, material, tiers, quotes, arrival, welding, standards];
+export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards];
