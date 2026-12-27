@@ -1468,8 +1468,8 @@ const scsReviewsUs: PageDef = {
       {
         "type": "table",
         "eyebrow": "08",
-        "h2": "What to verify before you trust any \"top\" claim",
-        "intro": "If a page tells you a brand is the best or the most durable, ask what it measured. In practice, no public test ranks manure belts by durability in the US market, so any page that names a single winner without stating the test conditions is guessing. The useful version of the question is not \"which is best\" but \"what makes a PP manure belt last in a US house, and how do I check it before I pay.\"",
+        "h2": "What to verify before you trust a ranking claim",
+        "intro": "If a page tells you one brand outlasts the others, ask what it measured. In practice, no public test ranks manure belts by durability in the US market, so any page that names a single winner without stating the test conditions is guessing. The useful version of the question is not \"which brand wins\" but \"what makes a PP manure belt last in a US house, and how do I check it before I pay.\"",
         "head": ["What the query asks", "What a buyer can actually check"],
         "rows": [
           ["Customer reviews", "Ask for a reference plant in your region and what cage it runs"],
@@ -1574,13 +1574,13 @@ const scsReviewsUs: PageDef = {
         "type": "text",
         "eyebrow": "07",
         "h2": "比报价：把单位换算到同一口径",
-        "paras": ["美国买家比错 suppliers 最常见的方式，就是单位不一致。一家报每延米，一家报每卷，一家报每平方米。先全部换算成同一个单位再比。", "每延米价 ÷ 以米计的带宽 = 每平方米价。每卷价 ÷（卷长 × 带宽）= 每平方米价。然后核对两份报价的厚度、材质、接头和运费条款是不是一样。更薄的带子上更低的每米价，不是更便宜。", "交期和起订量，在你所需规格对应的报价单上确认。要按上鸡日期倒排：确认订单、生产、运输、舍内适应 12 小时、安装。不要把这段顺序压缩掉；正是这段顺序，才让赶工的接头不会在第一个月就坏。"]
+        "paras": ["美国买家比错供应商最常见的方式，就是单位不一致。一家报每延米，一家报每卷，一家报每平方米。先全部换算成同一个单位再比。", "每延米价 ÷ 以米计的带宽 = 每平方米价。每卷价 ÷（卷长 × 带宽）= 每平方米价。然后核对两份报价的厚度、材质、接头和运费条款是不是一样。更薄的带子上更低的每米价，不是更便宜。", "交期和起订量，在你所需规格对应的报价单上确认。要按上鸡日期倒排：确认订单、生产、运输、舍内适应 12 小时、安装。不要把这段顺序压缩掉；正是这段顺序，才让赶工的接头不会在头一个月就坏。"]
       },
       {
         "type": "text",
         "eyebrow": "08",
-        "h2": "信任何「顶尖」说法之前该核什么",
-        "paras": ["如果一页告诉你某个牌子是「最好的」或「最耐用的」，先问它量的是什么。实际上美国市场上没有任何公开测试按耐用度给清粪带排名，所以任何一页不写测试条件就点出一个赢家的，是在猜。这个问题有用的问法不是「哪个最好」，而是「什么样的 PP 清粪带在美国的鸡舍里用得久，我怎么在付钱之前核出来」。"]
+        "h2": "信任何「排名」说法之前该核什么",
+        "paras": ["如果一页告诉你某个牌子「最耐用」，先问它量的是什么。实际上美国市场上没有任何公开测试按耐用度给清粪带排名，所以任何一页不写测试条件就点出一个赢家的，是在猜。这个问题有用的问法不是「哪个牌子胜出」，而是「什么样的 PP 清粪带在美国的鸡舍里用得久，我怎么在付钱之前核出来」。"]
       },
       {
         "type": "text",
@@ -1592,7 +1592,7 @@ const scsReviewsUs: PageDef = {
       {
         "type": "text",
         "eyebrow": "10",
-        "h2": "交换机与报价换算之外：一份给美国养殖场的采购清单",
+        "h2": "一份给美国养殖场的采购清单",
         "paras": ["下面这些是下单前就能做完的，而且做完之后，「评价」这件事就变成可核的东西，而不是可读的东西。"],
         "bullets": ["要求把材质（全新还是回收、什么牌号）写在报价单上，不是只写在宣传册里。", "要样品，在下大货之前用卡尺在多个点测厚度。", "发笼具图纸，或发量过的笼底板净宽。不要量旧带，它已经拉长磨薄了。", "书面约定是现场焊还是按环交付，以及由谁焊。", "询价时把你舍里冬天的最低温度说出来，让带的牌号对得上你的气候。", "按你的层数和排长，书面确认纵向带的承重要求。", "把所有报价换算成每平方米价再比，并核对厚度、材质和运费是否一致。", "从上鸡日倒排时间表，含 12 小时适应和安装。", "要一个你所在区域的案例客户，并问清它跑的是什么舍型——这是最接近「有意义的评价」的东西。", "到货装机前，在多个点测宽度和厚度，对着报价单核，并拍下读数留底。"]
       },
