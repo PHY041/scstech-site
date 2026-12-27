@@ -1389,5 +1389,248 @@ const customCageCost: PageDef = {
   }
 };
 
+const scsReviewsUs: PageDef = {
+  "key": "guide-scs-reviews-us",
+  "path": "guides/scs-belt-poultry-manure-belt-reviews-us/",
+  "template": "guide",
+  "parents": ["guides"],
+  "heroImg": "ai-calipers-16x9",
+  "ogKey": "pp",
+  "productField": "pp",
+  "guide": {
+    "published": "2026-12-27",
+    "updated": "2026-12-27",
+    "related": ["pp", "welder", "lateral"]
+  },
+  "en": {
+    "title": "SCS Belt Poultry Manure Belt Reviews: What US Buyers Check",
+    "description": "No verifiable US customer reviews of SCS manure belts exist. What US buyers check instead: failure modes, load duty, material grade, joints and 7 CFR 56.76.",
+    "nav": "US customer reviews",
+    "eyebrow": "Buying guide",
+    "h1": "Customer Reviews for SCS Belt Poultry Manure Belts in the US: What to Check Instead",
+    "lead": "<strong>Short answer:</strong> On the question of what the customer reviews are for SCS Belt poultry manure belts in the United States, there is no public review site, rating or buyer survey in the United States that scores SCS Belt manure belts against other brands, and SCS does not display customer testimonials, star ratings or review counts on its website. What a US buyer can verify instead is the specification behind each claim: the material stated on the quotation, the thickness measured with a caliper on arrival, the joint method agreed in writing, and the public standards the belt is built to. This page sets out exactly how to check those, the four failure modes US buyers actually report, the US rules your own operation must meet, and where the honest limits of \"reviews\" are for any belt supplier you are comparing.",
+    "heroAlt": "Illustration: gloved hands measuring belt thickness with a vernier caliper",
+    "cta": "Send a photo of your cage and we work out the belt",
+    "sections": [
+      {
+        "type": "text",
+        "eyebrow": "01",
+        "h2": "Why there is no review score to read",
+        "paras": ["Poultry manure belts sit in a quiet corner of the supply chain. They are a consumable inside a cage house, not a consumer product, so they attract no Yelp-style reviews and no consumer ratings. In practice they are bought by integrators, cage-system OEMs and farm managers against a cage drawing, often alongside a whole cage system; the record of a good or bad order lives in a warranty claim, an inspection result or a re-order, none of which is public.", "When a search asks for \"customer reviews\" of a belt brand, it is usually asking one of three things: are there complaints, does the product last, and can I trust the supplier before I wire money to another country. None of those three is answered by a star rating, and none can be answered honestly by inventing one. Search for reviews of any imported PP manure belt in the US and you will mostly find round-ups written by belt traders rather than by farms; treat those lists as marketing, whichever brand they favour.", "SCS Technology (Tianjin) Co., Ltd. makes polypropylene manure belts for any poultry cage system, along with PVC and rubber belts, egg collection belts and its own ultrasonic belt welder. It was founded on 2 August 2022, is headquartered in Tianjin, China, with production in northern China. It is a young supplier, which is itself a fact worth weighing: there is simply less public operating history than a decades-old brand would have, and this page does not pretend otherwise."]
+      },
+      {
+        "type": "text",
+        "eyebrow": "02",
+        "h2": "What a supplier's own website will and will not tell you",
+        "paras": ["Before you trust any review, look at what the supplier says about its own images and claims. SCS labels the photos on its site plainly: images marked \"Illustration\" are AI-generated and do not show SCS premises or customers, and stock footage is marked as such. That disclosure matters for a buyer weighing evidence, because a competitor's slick \"happy customer\" photos may or may not be real, and SCS is at least telling you which of its own images are not.", "That honesty cuts both ways. It means you should not treat any belt supplier's marketing photos, testimonial quotes or logos as proof of performance unless the supplier will name a real plant you can call. For a US integrated company or a dealer, the practical move is to ask for a reference account in your region and to ask what that account runs — cage type, tier count, belt section — so a comparison means something. If a supplier cannot give you a reference that matches your housing, that is the review, and it is not a good one."]
+      },
+      {
+        "type": "text",
+        "eyebrow": "03",
+        "h2": "What US buyers report in practice: four failure modes",
+        "paras": ["Ask a US layer house manager what goes wrong with manure belts and the answers are consistent, and none of them are brand-specific:", "None of these are fixed by choosing a brand. They are fixed by specification and installation: correct width, correct thickness, welding at a suitable ambient temperature, even tension, and rollers that are cleaned."],
+        "bullets": ["<strong>Belt wanders to one side.</strong> Usually manure build-up on one side of a roller, a seized or misaligned roller, an uneven frame, uneven tension, or a skewed joint.", "<strong>Joint fails.</strong> On PP the joint is ultrasonic or hot-plate welded; a weld made in cold ambient air or at the wrong pressure opens later.", "<strong>Edge tears or belt cracks in cold.</strong> PP stiffens as temperature falls; how far depends on the grade and formulation, not the word \"PP\" on a quote.", "<strong>Belt stretches and slips.</strong> Over-tensioning to stop slip stretches the belt further and stops it tracking."]
+      },
+      {
+        "type": "table",
+        "eyebrow": "04",
+        "h2": "The evidence a US buyer can actually check",
+        "intro": "This is where this page adds something you cannot get from a review list. Every item below is a figure or a document you can require on the quotation and verify physically on arrival.",
+        "head": ["Check", "What to ask for", "How to verify"],
+        "rows": [
+          ["Material grade", "\"Virgin polypropylene\" stated on the quotation, not just \"PP\"", "Match the wording on the quotation to the delivery paperwork"],
+          ["Thickness", "1.0 mm or 1.2 mm for stacked layer cages, written per order", "Caliper at several points across the width on arrival"],
+          ["Width", "Your cage drawing or measured clear cage-floor width — there is no universal width", "Tape measure against the quotation figure"],
+          ["Load duty", "The longitudinal belt in a stacked house must carry the manure of the tier above", "Design to the Nanjing local standard DB3201/T 1024—2020 figure of not less than 4.8 kg/m² for longitudinal belts — a local standard, not a national US figure"],
+          ["Joint method", "Ultrasonic or hot-plate weld for PP; RF welding is not suitable", "Ask which method was used, and at what ambient temperature"],
+          ["Welding temperature", "No welding below 0 °C; at least 10 °C ambient under the T/CAAA 152—2025 draft installation requirements", "Check the installation record against the day's temperature"]
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "05",
+        "h2": "Material, thickness, width, joint and tension: what \"PP\" does not promise",
+        "paras": ["Reviews are opinions; these four parameters are what actually predict whether a belt survives a US layer or breeder house.", "<strong>Material.</strong> \"PP\" names the main polymer only. Fillers and additives vary between suppliers, and two belts sold as \"PP\" can behave very differently. China's 2023 MARA technical guidance for stacked layer housing states that manure conveyor belts should preferably use virgin polypropylene with anti-static, anti-ageing and anti-deviation properties — a Chinese standard, not a US one, offered here as a reference for what to ask about. Polypropylene's density is about 0.90–0.91 g/cm³, lighter than water, and it resists the non-oxidising acids and alkalis found in manure. It also becomes more fragile at low temperatures and slowly stretches under constant tension, more so in summer heat. If your house runs cold in winter, state your minimum operating temperature before you order.", "<strong>Thickness.</strong> Thickness is specified per order. Stacked layer cages commonly use 1.0 or 1.2 mm, and international catalogues list 0.8 / 1.0 / 1.2 / 1.5 mm as common options. There is no single correct number — it follows the load and the cage. A belt that measures thinner than the paperwork is the clearest negative review you will ever get, and you get it before installation, not after.", "<strong>Width.</strong> Width follows the cage: send the drawing or the measured clear width of the cage floor. Do not size a new belt by measuring the old one — belts stretch in use and narrow as they stretch, and the edges wear, so the old belt's dimensions are smaller than the cage they came out of.", "<strong>Joint.</strong> In-cage belts are usually threaded through the cage and welded into a loop on site; closed-loop PVC and rubber belts can be delivered as loops. Agree before ordering which it will be, and who welds it. The T/CAAA 152—2025 draft calls for welding at ≥10 °C and no welding below 0 °C, and a new belt should acclimatise in the house for 12 hours before installing. A joint made in a cold, hurried way is the most common origin of the \"cracked joint\" complaint buyers report on any brand.", "<strong>Tension.</strong> Tension evenly on both sides, and only until the belt stops slipping on the drive roller. Over-tension stretches the belt, damages joints and stops it tracking. This is a maintenance fact, not a brand fact, and it is worth putting in your installation brief."]
+      },
+      {
+        "type": "text",
+        "eyebrow": "06",
+        "h2": "What US rules require of your operation — regardless of the belt",
+        "paras": ["Suppliers do not certify your egg safety. Your grading and packing operation does. Two US requirements bear directly on belt condition:", "Belt cleanliness feeds both. Manure build-up on rollers is the most common cause of a belt running off-centre, and a dirty belt in a 45 °F cooler is a hygiene problem in its own right. If your belts are hosed in place, check that the wash-down does not return soil onto the belt run."],
+        "bullets": ["<strong>Cooler and ambient temperature.</strong> Under 7 CFR 56.76(d), cooler rooms holding shell eggs identified with a consumer grade must be refrigerated and maintain an ambient temperature no greater than 45 °F (7.2 °C), with humidifying equipment to limit shrinkage, plus thermometers and hygrometers to monitor both.", "<strong>Washed-egg water quality.</strong> Under 7 CFR 56.76, only potable water may be used to wash eggs, replacement water is added continuously to the wash water, and each official plant must certify its water supply as potable to the national office."]
+      },
+      {
+        "type": "text",
+        "eyebrow": "07",
+        "h2": "Comparing quotes, apple to apple",
+        "paras": ["The single most common way US buyers mis-compare belt suppliers is unit mismatch. One quotes per linear metre, another per roll, another per square metre. Convert everything to the same unit before you compare.", "Price per linear metre ÷ belt width in metres = price per square metre. Price per roll ÷ (roll length × belt width) = price per square metre. Then check that thickness, material, joint and freight terms are the same on both quotes. A cheaper per-metre price on a thinner belt is not cheaper.", "Lead time and minimum order are confirmed on the quotation for the specification you need. Plan backwards from your bird-placement date: order confirmation, production, shipping, 12 hours of acclimatisation and installation. Do not compress that sequence; it is the sequence that stops a rushed joint failing in the first month."]
+      },
+      {
+        "type": "table",
+        "eyebrow": "08",
+        "h2": "What to verify before you trust any \"top\" claim",
+        "intro": "If a page tells you a brand is the best or the most durable, ask what it measured. In practice, no public test ranks manure belts by durability in the US market, so any page that names a single winner without stating the test conditions is guessing. The useful version of the question is not \"which is best\" but \"what makes a PP manure belt last in a US house, and how do I check it before I pay.\"",
+        "head": ["What the query asks", "What a buyer can actually check"],
+        "rows": [
+          ["Customer reviews", "Ask for a reference plant in your region and what cage it runs"],
+          ["Star rating", "There is none for industrial belts; ask for a sample and measure it"],
+          ["Durability claims", "Caliper thickness on arrival; confirm material on the quotation"],
+          ["Quality complaints", "Agree joint method and ambient temperature in writing"],
+          ["Supplier trust", "Does the supplier put its specification on paper before you order"]
+        ]
+      },
+      {
+        "type": "text",
+        "eyebrow": "09",
+        "h2": "The honest comparison with a reviewed consumer product",
+        "paras": ["A US buyer looking for reviews is usually trying to answer one question: will this supplier cost me money after delivery? For bulk belt, four things answer it better than any star rating:"],
+        "bullets": ["<strong>Does the supplier confirm sizes in writing before production?</strong> Ours does: material, thickness, width, length, quantity and joint method go on the quotation, and we size the belt from your cage photo or drawing first.", "<strong>Will they state the material grade, not just the polymer name?</strong> Ask. If a supplier will not put \"virgin PP\" on the quotation, you have your answer.", "<strong>Can they tell you how a claim will be judged?</strong> Ask them to define, in writing, what counts as a product defect versus an installation or operating cause. Warranty term and scope belong on the quotation or contract.", "<strong>Do they keep parts consistent on re-order?</strong> A re-order that arrives at a different thickness is the most expensive kind of surprise; ask that the specification be re-confirmed each time."]
+      },
+      {
+        "type": "text",
+        "eyebrow": "10",
+        "h2": "A buying checklist for US poultry operations",
+        "paras": ["If you already run belts and want a second opinion on a problem, send the purchase date, cage model, tier count, row length, belt material and thickness, and photos or a short video of the issue with the system stopped. That is what our after-sales checks use, and it is the closest thing to a review record that actually helps."],
+        "bullets": ["Ask for the material — virgin or recycled, and the grade — to be stated on the quotation, not just in a marketing brochure.", "Require a sample, and measure its thickness with a caliper at several points before you order the bulk quantity.", "Send your cage drawing or the measured clear width of the cage floor. Do not measure the old belt; it has stretched and worn.", "Agree, in writing, whether the belt is welded on site or delivered as a closed loop, and who does the welding.", "State your minimum winter house temperature when you enquire, so the belt grade matches your climate.", "Confirm the longitudinal belt load duty for your tier count and row length, in writing.", "Convert every quote to price per square metre before comparing, and check thickness, material and freight match.", "Plan the schedule backwards from bird-placement day, including the 12-hour acclimatisation and installation.", "Ask for a reference account in your region and what housing it runs — the closest thing to a review that actually means something.", "On arrival, measure width and thickness at several points against the quotation and photograph the readings before installing."]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does SCS have customer reviews in the United States?",
+        "a": "No — SCS does not publish testimonials, star ratings or review counts, and there is no independent public review site scoring SCS manure belts against competitors in the US market. Bulk PP manure belt is bought against a cage drawing, so the record of a good or bad order sits in warranty claims and re-orders, not on review sites. Instead, ask for a specification you can check and a reference plant in your region."
+      },
+      {
+        "q": "How can I check an SCS belt before I order?",
+        "a": "Ask for a sample, measure its thickness with a caliper at several points, and require the material grade to be stated on the quotation. Send your cage drawing or the measured clear width of the cage floor. Compare width and thickness with the quotation again on arrival before installing."
+      },
+      {
+        "q": "What load should a longitudinal manure belt carry in a stacked house?",
+        "a": "The Nanjing local standard DB3201/T 1024—2020 sets not less than 4.8 kg/m² for longitudinal belts. That is a Chinese local standard, not a US figure, so treat it as a design reference and confirm duty for your own tier count and row length in writing."
+      },
+      {
+        "q": "What temperature does a US egg packing plant have to hold?",
+        "a": "Under 7 CFR 56.76(d), cooler rooms holding shell eggs identified with a consumer grade must be refrigerated and maintain ambient temperature no greater than 45 °F (7.2 °C), with humidifying equipment to limit shrinkage plus thermometers and hygrometers to monitor both."
+      },
+      {
+        "q": "Is there a warranty on SCS manure belts?",
+        "a": "Warranty and terms are confirmed on the quotation for the specific specification you need, in writing, rather than assumed from a brochure. Ask the supplier to define what counts as a product defect versus an installation or operating cause."
+      },
+      {
+        "q": "Can belts be welded in winter?",
+        "a": "Only in a suitable ambient temperature. The T/CAAA 152—2025 draft (a Chinese standard, reference only) calls for welding at 10 °C or above and no welding below 0 °C, and new belt should acclimatise for 12 hours first."
+      }
+    ]
+  },
+  "zh": {
+    "title": "SCS 清粪带在美国的客户评价：买家该核对什么｜星华兴（SCS）",
+    "description": "SCS 清粪带在美国没有可查的公开客户评价。买家该核的是：常见故障、承重要求、材质牌号、接头方式和 7 CFR 56.76。这一页讲清怎么逐项核。",
+    "nav": "美国客户评价",
+    "eyebrow": "询价指南",
+    "h1": "SCS 清粪带在美国的客户评价：查不到时该核什么",
+    "lead": "SCS 清粪带在美国没有可查的公开客户评价：没有评级网站，也不展示证言和星级。买家能核的是报价单上的材质、到货用卡尺量出的厚度、书面约定的接头方式，以及带子所依据的公开标准。这一页讲清这些怎么核、美国养殖场实际遇到的四类故障、你自己的分级和包装环节要守的法规，以及「评价」这件事在任何带子供应商那里诚实的边界在哪里。",
+    "heroAlt": "示意图：戴手套用游标卡尺测量带的厚度",
+    "cta": "发一张笼具照片，我们帮你定带子的规格",
+    "sections": [
+      {
+        "type": "text",
+        "eyebrow": "01",
+        "h2": "为什么查不到评价分",
+        "paras": ["清粪带在家禽供应链里是个安静的位置。它是笼舍里的耗材，不是消费品，所以既没有点评网站，也没有消费者评分。实际上它是由一条龙企业、笼具厂和场长按笼具图纸买的，常常一整套笼具系统一起买；一单好不好，记录在质保索赔、验收结果和返单里，这三样都不公开。", "当有人搜某个带子品牌的「客户评价」，通常是在问三件事：有没有人投诉、这东西耐不耐用、在把款打到另一个国家之前能不能信这家供应商。这三件都不是一个星级能回答的，也都不能靠编一个来回答。搜任何进口 PP 清粪带在美国的评价，找到的多半是带子贸易商写的榜单，不是养殖场写的；这些榜单当营销看，不管它偏哪一家。", "SCS（星华兴科技（天津）有限公司）做适配任何家禽笼具系统的 PP 清粪带，也供 PVC 带、橡胶带、集蛋带和自制的超声焊机。公司 2022 年 8 月 2 日成立，总部在天津，产能在华北。它是一家年轻的供应商，这本身就是一个值得掂量的事实：公开的经营记录就是比几十年的牌子少，这一页不装作不是这样。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "02",
+        "h2": "供应商自己的网站会说、不会说什么",
+        "paras": ["在信任何评价之前，先看这家供应商怎么讲自己的图片和说法。SCS 在网站上把照片标的很清楚：标「示意图」的是 AI 生成的，不是 SCS 的厂房或客户；素材影片标明了是素材。这对一个要掂量证据的买家是有意义的：别家的「客户实拍」不一定真，而 SCS 至少告诉你它自己哪些图不是实的。", "这份坦白是双向的。它意味着任何带子供应商的营销照片、证言引用、客户 logo，都不该被当成性能证据——除非对方能说出一个你能打电话过去的真实工厂。对美国的公司或经销商来说，实际做法是要一个你所在区域的案例客户，并且问清它跑的是什么：笼型、层数、哪一段带。问不出对得上你舍型的案例，那就是评价本身，而且不是好评价。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "03",
+        "h2": "美国买家实际遇到的四类故障",
+        "paras": ["问任何一个美国的蛋鸡场场长清粪带会怎么坏，答案都很一致，而且没有一条是某个品牌特有的："],
+        "bullets": ["<strong>带子向一侧跑偏。</strong>多半是辊子一侧积了粪、辊子卡死或没对正、机架不平、张力不均，或者接头是歪的。", "<strong>接头开裂。</strong>PP 的接头是超声波焊或热板焊；在冷的环境空气里、或在压力不对的情况下焊出来的接头，之后会开。", "<strong>低温下带边撕裂或带体脆裂。</strong>温度下降 PP 会变硬；硬到什么程度取决于牌号和配方，不取决于报价单上写的「PP」这两个字母。", "<strong>带子被拉伸、打滑。</strong>为了止滑而过紧，反而把带子拉得更长、更不走正。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "04",
+        "h2": "美国买家真正能核的证据",
+        "paras": ["这一页要补的，是评价榜单给不了的东西。下面每一条，都是一个你能写进报价单、并在到货时用手核出来的数字或文件。"],
+        "bullets": ["<strong>材质牌号：</strong>报价单上要写「全新聚丙烯」，不能只写「PP」；把报价单的措辞和到货单据对上。", "<strong>厚度：</strong>层叠蛋鸡笼常用 1.0 mm 或 1.2 mm，按单写；到货用卡尺在宽度方向多个点测。", "<strong>宽度：</strong>按你的笼具图纸或量过的笼底板净宽，没有通用宽度；用卷尺对着报价单的数字核。", "<strong>承重：</strong>层叠舍里纵向带要承接上一层的粪；设计上参照南京市地方标准 DB3201/T 1024—2020 对纵向带不低于 4.8 kg/m² 的要求——这是中国的地方标准，不是美国的国家标准。", "<strong>接头方式：</strong>PP 用超声波焊或热板焊，不适合射频焊；要问清楚用的是哪种、在什么环境温度下焊的。", "<strong>焊接温度：</strong>T/CAAA 152—2025 征求意见稿的安装要求是 0 ℃ 以下不焊、环境温度不低于 10 ℃；用安装记录对当天的温度。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "05",
+        "h2": "材质、厚度、宽度、接头与张力：「PP」并不承诺什么",
+        "paras": ["评价是意见；这四个参数才是真正决定一条带子在美国蛋鸡舍或种鸡舍里能不能活下来的东西。", "<strong>材质。</strong>「PP」只说了主聚合物。填料和助剂各家不同，两条都叫「PP」的带子表现可以差很远。农业农村部 2023 年《蛋鸡立体养殖技术指导意见》提出清粪带宜采用具有防静电、抗老化、防跑偏性能的全新聚丙烯——这是中国的文件、不是美国的，放在这里只作「该问什么」的参照。聚丙烯密度约 0.90–0.91 g/cm³，比水轻，耐粪污里的非氧化性酸碱；它在低温下会变脆，在持续张力下会缓慢伸长，夏天更明显。如果你舍里冬天冷，下单前先把最低使用温度说出来。", "<strong>厚度。</strong>厚度按单定。层叠蛋鸡笼常用 1.0 或 1.2 mm，国际目录上常见 0.8 / 1.0 / 1.2 / 1.5 mm 几档。没有一个唯一正确的数——它跟着负荷和笼子走。到货量出来比单据薄，就是你收到过最清楚的一条差评，而且是在装之前收到，不是装之后。", "<strong>宽度。</strong>宽度跟着笼子走：发图纸，或者发量过的笼底板净宽。不要拿旧带来量新带——带子用着会被拉长，拉长的同时会变窄，边缘也会磨，所以旧带的尺寸比它待过的那个笼子小。", "<strong>接头。</strong>笼内带通常是穿进笼具、在现场焊成环；环形的 PVC 带和橡胶带可以按环交付。下单前就要定下来是哪一种、谁来焊。T/CAAA 152—2025 征求意见稿要求焊接环境不低于 10 ℃、0 ℃ 以下不焊，新带进舍后要先适应 12 小时。在冷的环境里赶工焊出来的接头，就是买家在任何一个牌子上抱怨的「接头开裂」最常见的来源。", "<strong>张力。</strong>两侧均匀张紧，只张到带子不再在驱动辊上打滑为止。过紧会把带子拉长、伤接头、让带子不走正。这是维护上的事实，不是品牌的事实，值得写进你的安装交底里。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "06",
+        "h2": "美国法规对你的养殖环节要求什么——与带的牌子无关",
+        "paras": ["供应商并不能给你的蛋品安全做认证，做认证的是你自己的分级和包装环节。有两条美国要求直接关系到带的状况："],
+        "bullets": ["<strong>冷藏间与环境温度。</strong>7 CFR 56.76(d) 规定：存放带有消费级等级标识的壳蛋的冷藏间必须制冷，环境温度不得超过 45 °F（7.2 °C），并有加湿设备限制干耗，还要有温度计和湿度计监控这两项。", "<strong>洗蛋用水水质。</strong>7 CFR 56.76 规定：洗蛋只能用饮用水，洗水中要连续补加新水，每个官方厂都要向国家办公室证明其供水可饮用。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "07",
+        "h2": "比报价：把单位换算到同一口径",
+        "paras": ["美国买家比错 suppliers 最常见的方式，就是单位不一致。一家报每延米，一家报每卷，一家报每平方米。先全部换算成同一个单位再比。", "每延米价 ÷ 以米计的带宽 = 每平方米价。每卷价 ÷（卷长 × 带宽）= 每平方米价。然后核对两份报价的厚度、材质、接头和运费条款是不是一样。更薄的带子上更低的每米价，不是更便宜。", "交期和起订量，在你所需规格对应的报价单上确认。要按上鸡日期倒排：确认订单、生产、运输、舍内适应 12 小时、安装。不要把这段顺序压缩掉；正是这段顺序，才让赶工的接头不会在第一个月就坏。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "08",
+        "h2": "信任何「顶尖」说法之前该核什么",
+        "paras": ["如果一页告诉你某个牌子是「最好的」或「最耐用的」，先问它量的是什么。实际上美国市场上没有任何公开测试按耐用度给清粪带排名，所以任何一页不写测试条件就点出一个赢家的，是在猜。这个问题有用的问法不是「哪个最好」，而是「什么样的 PP 清粪带在美国的鸡舍里用得久，我怎么在付钱之前核出来」。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "09",
+        "h2": "和一个有评价的消费品相比，诚实的比法",
+        "paras": ["一个找评价的美国买家，其实通常只想回答一个问题：这家供应商会不会在交货之后让我花钱。对整卷的带子来说，有四件事比任何星级都更能回答："],
+        "bullets": ["<strong>供应商会不会在生产前书面确认尺寸？</strong>我们会：材质、厚度、宽度、长度、数量和接头方式都写在报价单上，而且先按你的笼子照片或图纸定规格。", "<strong>肯不肯写清材质牌号、而不只是聚合物名称？</strong>去问。如果对方不肯把「全新 PP」写进报价单，你的答案已经有了。", "<strong>能不能说清索赔怎么判？</strong>要求对方书面界定什么算产品缺陷、什么算安装或使用原因。质保期限和范围应当写在报价单或合同里。", "<strong>返单时规格能不能保持一致？</strong>返单到货厚度变了，是最贵的一种意外；要求每次返单都重新确认规格。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "10",
+        "h2": "交换机与报价换算之外：一份给美国养殖场的采购清单",
+        "paras": ["下面这些是下单前就能做完的，而且做完之后，「评价」这件事就变成可核的东西，而不是可读的东西。"],
+        "bullets": ["要求把材质（全新还是回收、什么牌号）写在报价单上，不是只写在宣传册里。", "要样品，在下大货之前用卡尺在多个点测厚度。", "发笼具图纸，或发量过的笼底板净宽。不要量旧带，它已经拉长磨薄了。", "书面约定是现场焊还是按环交付，以及由谁焊。", "询价时把你舍里冬天的最低温度说出来，让带的牌号对得上你的气候。", "按你的层数和排长，书面确认纵向带的承重要求。", "把所有报价换算成每平方米价再比，并核对厚度、材质和运费是否一致。", "从上鸡日倒排时间表，含 12 小时适应和安装。", "要一个你所在区域的案例客户，并问清它跑的是什么舍型——这是最接近「有意义的评价」的东西。", "到货装机前，在多个点测宽度和厚度，对着报价单核，并拍下读数留底。"]
+      },
+      {
+        "type": "text",
+        "eyebrow": "11",
+        "h2": "下一步",
+        "paras": ["如果你已经在跑带子、想让人帮忙看看问题，把采购日期、笼具型号、层数、排长、材质与厚度，以及停机状态下的照片或短视频发过来。这就是我们售后核查用的那些信息，也是「评价记录」里真正有用的那一部分。", "SCS 是总部在天津、生产在中国北方的工贸一体公司，做适配各类家禽笼具的白色 PP 清粪带，也供 PVC 带、橡胶带、蛋带和自制超声焊机。材质、厚度、宽度、长度和接头我们书面确认，再按确认后的规格报价。"]
+      }
+    ],
+    "faq": [
+      {
+        "q": "SCS 在美国有客户评价吗？",
+        "a": "没有——SCS 不发布证言、星级或评价数量，美国市场上也没有独立的公开评价网站给 SCS 清粪带打分排名。整卷 PP 带是按笼具图纸买的，一单好坏记录在质保索赔和返单里，不在评价网站上。建议改为向供应商要一份你能核的规格，以及一个你所在区域的案例工厂。"
+      },
+      {
+        "q": "下单前怎么核 SCS 的带子？",
+        "a": "要样品，用卡尺在多个点测厚度，并要求把材质牌号写在报价单上。发笼具图纸或量过的笼底板净宽。到货后在装机前，再对着报价单核一次宽度和厚度。"
+      },
+      {
+        "q": "层叠舍里纵向带要承多少？",
+        "a": "南京市地方标准 DB3201/T 1024—2020 对纵向带要求不低于 4.8 kg/m²。这是中国的地方标准，不是美国的数字，当作设计参照，并按你自己的层数和排长书面确认承重要求。"
+      },
+      {
+        "q": "美国蛋品包装厂的温度要求是多少？",
+        "a": "按 7 CFR 56.76(d)，存放带消费级等级标识壳蛋的冷藏间必须制冷，环境温度不得超过 45 °F（7.2 °C），并配加湿设备、温度计和湿度计。"
+      },
+      {
+        "q": "SCS 的清粪带质保是什么？",
+        "a": "质保和条款在你所需规格对应的报价单上书面确认，不从宣传册上假定。建议要求供应商书面界定什么算产品缺陷、什么算安装或使用原因。"
+      },
+      {
+        "q": "冬天能焊吗？",
+        "a": "只能在合适的环境温度下。T/CAAA 152—2025 征求意见稿（中国标准，仅供参考）要求环境温度 10 ℃ 及以上焊接、0 ℃ 以下不焊，新带进舍后要先适应 12 小时。"
+      }
+    ]
+  }
+};
+
 /** Order on the hub page. */
-export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost];
+export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost, scsReviewsUs];
