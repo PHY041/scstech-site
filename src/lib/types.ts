@@ -10,6 +10,13 @@ export interface Img {
 
 export interface QA { q: string; a: string }
 
+/**
+ * Which fields take HTML (<strong>, <em>, <a href="…">):
+ *   text `paras` and `bullets` · table `rows` and `note` · list `items` · FAQ `a`
+ * Every other string is printed exactly as typed (title, description, h1, lead, h2, every `intro`, callout, steps, points,
+ * facts, diagram, cards `note`, captions, alt), so a tag there reaches the visitor as code. `npm run check:copy` fails on it.
+ * A source link goes in `paras` or `bullets`, not in `lead` or `intro`.
+ */
 export type Section =
   | { type: 'text'; id?: string; eyebrow?: string; h2: string; paras?: string[]; bullets?: string[]; img?: Img; flip?: boolean; link?: { href: string; label: string }; dark?: boolean }
   | { type: 'table'; id?: string; eyebrow?: string; h2: string; intro?: string; head: string[]; rows: string[][]; note?: string; spec?: boolean; thumbs?: string[] }

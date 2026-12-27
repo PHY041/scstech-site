@@ -5,6 +5,7 @@ import type { PageDef } from '../../lib/types';
  * Rules: English and Chinese both; only facts already on the product / quality / FAQ pages or with a named public source;
  * no prices, service life in years, cold ratings, lead times; no other supplier's name. Bump `updated` when the text changes.
  * Links inside Chinese text start with /zh/. `heroImg` is a key in media.json; `ogKey` borrows another page's share image.
+ * `lead`, `h2`, `intro` and callouts are plain text: no <strong>, no <a>. Fields that take HTML are listed in src/lib/types.ts.
  */
 
 const MARA = 'China MARA, Technical Guidance for Vertical Layer Production (2023)';
