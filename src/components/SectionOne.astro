@@ -117,11 +117,11 @@ const figRatio = s.type === 'text' && s.img ? (s.img.ratio ?? (textLen < 520 ? '
           {s.eyebrow && <p class="ss__no">{s.eyebrow}</p>}
           <h2 class="ss__t">{s.h2}</h2>
           {s.intro && <p class="ss__intro">{s.intro}</p>}
-          {s.img && <ol class="checklist">{s.items.map((it) => <li set:html={it} />)}</ol>}
+          {s.img && <ol class="checklist">{s.items.map((it) => <li><span set:html={it} /></li>)}</ol>}
         </div>
         {s.img
           ? <Img k={s.img.img} alt={s.img.alt} caption={s.img.caption} fig={figLabel(figs[idx][0])} lang={lang} ratio={s.img.ratio ?? '4/5'} pos={s.img.pos} sizes="(min-width: 960px) 46vw, 100vw" class="ss__fig" />
-          : <ol class="checklist checklist--solo">{s.items.map((it) => <li set:html={it} />)}</ol>}
+          : <ol class="checklist checklist--solo">{s.items.map((it) => <li><span set:html={it} /></li>)}</ol>}
       </div>
     </section>)}
 {(s.type === 'cards') && (
