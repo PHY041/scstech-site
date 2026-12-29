@@ -1633,4 +1633,191 @@ const scsReviewsUs: PageDef = {
 };
 
 /** Order on the hub page. */
-export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost, scsReviewsUs];
+const eggSpec: PageDef = {
+  key: 'guide-egg-belt-spec', path: 'guides/egg-belt-specification-and-arrival-check/', template: 'guide', parents: ['guides'], heroImg: 'ai-belt-macro-16x9', ogKey: 'quality', productField: 'egg',
+  guide: { published: '2026-12-29', updated: '2026-12-29', related: ['pp', 'welder'] },
+  en: {
+  "title": "Egg Belt Specification & Arrival Check | SCS",
+  "description": "How an egg collection belt is specified and checked: width from the channel, PP grade, sewn joint overlap, and seven arrival checks before the belt is hung.",
+  "nav": "Egg belt specification",
+  "eyebrow": "Buying guide",
+  "h1": "Egg belt specification and arrival check",
+  "lead": "An egg belt is specified from the egg channel, not from the old belt, and checked against the order before it is hung. Here is what we confirm and what to measure.",
+  "heroAlt": "Illustration: an egg collection belt running in a layer cage channel",
+  "cta": "Send us a photo of your cage channel",
+  "sections": [
+    {
+      "type": "text",
+      "h2": "Specification notes",
+      "paras": [
+        "<strong>Updated 2026-12-29.</strong> An egg collection belt is checked the same way as a manure belt: against something written down before the belt was made. This guide sets out what SCS confirms on an egg belt order, what to measure when the roll arrives, and what to run before the birds go back in. It is written for our own belts; the checks apply to any belt you buy, from any supplier."
+      ],
+      "bullets": [
+        "<strong>Source.</strong> Width and length are taken from your egg channel, not from a stock list. Send the cage drawing, or measure the clear width of the channel and confirm it with us; if you have neither, send a photo of the cage and the channel with a rule held across it.",
+        "<strong>Width range in catalogues.</strong> International catalogues list egg belt widths of 92, 115, 127, 150 and 205 mm. That range is a reference for checking your own channel against, not a list to order from. SCS confirms the width per order.",
+        "<strong>Material.</strong> Woven polypropylene. China's 2023 MARA technical guidance for vertical layer production asks for high-toughness virgin polypropylene of grade PP5 or above for egg belts; ask for the material to be stated on the quotation.",
+        "<strong>Joint.</strong> Egg belts are usually joined by sewing, with the two ends overlapping at least 100 mm and every edge finished, as set out in the T/CAAA 152—2025 draft on stacked layer cage installation. Where a welded joint is wanted, the PP joint is made with our <a href=\"/products/ultrasonic-welder/\">ultrasonic welder</a>.",
+        "<strong>What we do not publish.</strong> No service life in years, no tension figure to work to, no stock table of finished widths. Life depends on the material, the tension, the condition of the rollers, and whether the belt edge rubs the frame."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Why an old belt is not a template",
+      "paras": [
+        "Do not take the width from the belt you are replacing. Belts stretch in use and narrow as they stretch, and the edges wear — so the old belt is a picture of how the last one fitted, not a specification. Use the original order, the contract or the cage drawing instead.",
+        "It matters most when the old belt never fitted well. If it tracked to one side, was re-sewn at the seam more than once, or sat off-centre against the guide rails, the measurement that produced it is already suspect. Take the clear width of the channel at the start of the run, at the end and in the middle, order against the smallest of the three, and write that figure on the purchase order."
+      ]
+    },
+    {
+      "type": "list",
+      "h2": "Arrival checks, before the belt is hung",
+      "items": [
+        "<strong>Length against the run.</strong> Unroll and measure the full length, then compare it with the row length on the drawing plus the overlap the joint needs. A belt cut short cannot be extended.",
+        "<strong>Width at three points.</strong> Measure across the width at both ends and the middle of the roll. A narrow spot is where the belt will sit tight in the guide rails.",
+        "<strong>Material and weight, if stated.</strong> If the order names a weight or a weave, weigh a measured piece and check it. If the order is silent, ask for the figure in writing before ordering rather than after delivery.",
+        "<strong>Joint materials supplied.</strong> A sewn joint needs the thread, the needle and finished ends to go with it; ask who supplies them. If your crew has neither a sewing setup nor access to a welder, that is a cost to add before the belt is hung, not after.",
+        "<strong>Edges.</strong> Run a hand along both edges over the full length. A rough or frayed edge catches a guide rail and starts the belt tracking off centre.",
+        "<strong>Roll direction and acclimatisation.</strong> Keep the roll as supplied and let a new belt stand in the house for about 12 hours before installing.",
+        "<strong>The empty run.</strong> After tensioning, run the belt empty for a full revolution before the birds go back in. A seam that is going to open, or a belt that runs to one side, usually shows it in the first few metres. The same checks for a manure belt are set out in <a href=\"/guides/how-to-check-a-manure-belt-on-arrival/\">how to check a belt on arrival</a>; belt questions we answer most often are on the <a href=\"/faq/\">FAQ page</a>."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "What a good first run looks like",
+      "paras": [
+        "Tension only until the belt stops slipping on the drive roller. Over-tensioning stretches the belt, damages the joint and stops it tracking. Expect a settle-in period, one re-tension, and then a long stretch without adjustment. If a belt needs re-tensioning every few weeks from the first day, the cause is usually a roller or an alignment problem rather than the belt itself.",
+        "When a belt runs to one side, check in this order: manure build-up on one side of a roller, a seized or misaligned roller, an uneven frame, uneven tension on the two sides, a skewed joint. The correction at the idler end is to tighten the side the belt has run towards, a little at a time, then run it and watch from outside the guard."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Put the acceptance items on the order",
+      "paras": [
+        "Write them onto the purchase order before the belt is made: full length against the run, width at three points, material and grade, the joint method and who supplies the materials, edges finished, and the settle-in and re-tension point. A belt cannot be checked against \"standard width\" or \"as agreed\". See <a href=\"/guides/how-to-compare-manure-belt-quotes/\">what a manure belt quotation should state</a>, and the <a href=\"/products/egg-belts/\">egg belt product page</a> for the widths we make."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "What to send if something does not match",
+      "paras": [
+        "Stop before cutting. Photograph the reading on the tape or caliper, the roll and the paperwork, and send them with the cage model, tier count and row length."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What width egg belt should I order?",
+      "a": "The width follows your egg channel, not a catalogue. Measure the clear width of the channel at three points and order against the smallest; or send the cage drawing and we work it out with you."
+    },
+    {
+      "q": "Can I use your egg belt on a cage system from another maker?",
+      "a": "Yes, if the width and the joint suit your channel. Egg belts are not locked to a cage brand: the clear width, the material and how the belt is joined decide the fit."
+    },
+    {
+      "q": "How are SCS egg belts joined?",
+      "a": "Usually sewn, with the ends overlapping at least 100 mm and all edges finished. Where a welded joint is wanted, the PP joint is made with our ultrasonic welder."
+    },
+    {
+      "q": "How long does an egg belt last?",
+      "a": "There is no reliable single figure. Material, tension, roller condition, manure and dust build-up, and whether the edge rubs the frame all decide it."
+    },
+    {
+      "q": "What should I check when the belt arrives?",
+      "a": "Full length against the run plus the joint overlap, width at both ends and the middle, the material and grade, who supplies the joint materials, both edges along the full length — then run the belt empty for a full revolution before the birds go in."
+    }
+  ]
+},
+  zh: {
+  "title": "集蛋带规格与到货检查｜星华兴（SCS）",
+  "description": "集蛋带怎么定规格、怎么验收：宽度按集蛋槽量、PP 等级、缝接搭接量，以及上机前的七项到货检查。",
+  "nav": "集蛋带规格",
+  "eyebrow": "选型指南",
+  "h1": "集蛋带规格与到货检查",
+  "lead": "集蛋带的宽度按集蛋槽定，不照旧带子量；上机之前，拿订单逐项对一遍。这篇写清我们确认哪几项、到货量什么。",
+  "heroAlt": "示意图：蛋鸡笼集蛋槽里运行的集蛋带",
+  "cta": "把您的集蛋槽照片发给我们",
+  "sections": [
+    {
+      "type": "text",
+      "h2": "规格说明",
+      "paras": [
+        "<strong>更新于 2026-12-29。</strong> 集蛋带的验收，和清粪带是同一套逻辑：装之前先有一份写下来的规格，到货拿它逐项对。这篇讲清 SCS 在集蛋带订单上确认哪几项、带子送到时量什么、上机前跑什么。讲的是我们自己的带子；这几项检查，买谁家的带子都用得上。"
+      ],
+      "bullets": [
+        "<strong>尺寸从哪来。</strong> 宽度和长度按您的集蛋槽来定，不按库存表。发来笼具图纸，或者自己量出集蛋槽净宽和我们确认；两样都没有，就拍一张笼子照片，把尺子横着压在集蛋槽上一起拍进来。",
+        "<strong>目录常见宽度。</strong> 国际目录上常见的集蛋带宽度有 92、115、127、150、205 mm。这个区间是用来核对自己槽宽的参考，不是拿来直接下单的货号表；宽度 SCS 按每张订单确认。",
+        "<strong>材质。</strong> 编织聚丙烯（PP）。农业农村部《蛋鸡立体养殖技术指导意见》（2023）对集蛋带要求高韧性原生聚丙烯，等级 PP5 或以上；材质请写在报价单上。",
+        "<strong>接头。</strong> 集蛋带通常用缝接，两端搭接不少于 100 mm，四条边都要收边，依据是 T/CAAA 152—2025《层叠式蛋鸡笼养设备安装技术要求》（征求意见稿）。需要焊接接头时，PP 带用我们自产的<a href=\"/zh/products/ultrasonic-welder/\">超声波焊机</a>焊。",
+        "<strong>我们不承诺的。</strong> 不写使用年限，也不给一个固定的张紧数值，没有成品宽度的库存表。寿命取决于材质、张力、托辊状态，以及带边是否磨到机架。"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "旧带子不是模板",
+      "paras": [
+        "不要照旧带子量宽度。带子用着会拉伸，拉长就变窄，边也会磨薄——旧带子只能说明上一根装成什么样，不能当规格用。正确的依据是最初的订单、合同，或者笼具图纸。",
+        "旧带子本来就没装好的时候，这一点最要紧。如果它一直往一边跑、接头缝过不止一次、或者压在导轨内侧偏着走，那当初量出来的尺寸本身就靠不住。这时在槽头、槽尾和中间各量一次集蛋槽净宽，按三者中最小的那个下单，并把这个数字写进采购单。"
+      ]
+    },
+    {
+      "type": "list",
+      "h2": "到货检查，在带子上机之前",
+      "items": [
+        "<strong>长度对得上行程。</strong> 展开量全长，再和图纸上的笼列长度加上接头的搭接量对一遍。切短了接不回来。",
+        "<strong>宽度量三点。</strong> 卷的两头和中间各横量一次。窄的那一处，就是带子会在导轨里夹紧的地方。",
+        "<strong>材质与克重（如果写了）。</strong> 订单写明了克重或织法，就剪一小块量过再称；订单没写，在制作前书面问清楚，不要等货到了再说。",
+        "<strong>接头材料谁出。</strong> 缝接要配线、针和收好边的端口，先问清由谁提供。班组既没有缝接条件、也用不上焊机，这笔费用要在上带子之前算，不是之后。",
+        "<strong>带边。</strong> 整根用手指顺两条边摸一遍。毛边或没收拾干净的边会挂住导轨，带子接着就开始跑偏。",
+        "<strong>卷向与适应温度。</strong> 按交付时的卷法放，新带子在鸡舍里放约 12 小时再安装。",
+        "<strong>空跑。</strong> 张紧以后先空转一整圈，再让鸡回笼。要开的接头、要跑偏的带子，头几米就能看出来。清粪带的同类检查见<a href=\"/zh/guides/how-to-check-a-manure-belt-on-arrival/\">到货怎么验</a>；常问的问题在<a href=\"/zh/faq/\">常见问题</a>页。"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "上机之后几天该是什么样",
+      "paras": [
+        "张力只加到带子不再打滑为止。拉得过紧会拉伸带子、拉伤接头，反而让带子跑不正。正常的节奏是：一段磨合期，重新张紧一次，之后很长一段时间不用再动。要是从装上那天起每隔几周就得重新张紧，毛病一般在托辊或机架对不正，不在带子本身。",
+        "带子往一边跑，按这个顺序查：托辊一侧堆了粪、托辊卡死或装歪、机架不平、两侧张力不均、接头歪。纠偏在尾轮端做——带子往哪边跑，就把哪边稍微收紧一点，然后开起来，站在防护罩外面看。"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "把验收项写进订单",
+      "paras": [
+        "制作之前就写进采购单：全长对行程、宽度量三点、材质与等级、接头做法和材料由谁提供、四边收边、磨合与重新张紧的时间点。带子不能拿\"标准宽度\"或者\"按协商\"当依据来验收。报价单该写清哪些项，见<a href=\"/zh/guides/how-to-compare-manure-belt-quotes/\">清粪带报价怎么比</a>；我们做的宽度范围在<a href=\"/zh/products/egg-belts/\">集蛋带产品页</a>。"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "对不上怎么办",
+      "paras": [
+        "先别剪。把尺子或卡尺上的读数、卷材和单据拍下来，连同笼具型号、层数、笼列长度一起发给供应商。"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "集蛋带该订多宽？",
+      "a": "宽度跟着您的集蛋槽走，不跟目录走。在槽头、槽尾、中间各量一次净宽，按最小那个下单；或者发来笼具图纸，尺寸我们来配。"
+    },
+    {
+      "q": "你们家的集蛋带能用在别家的笼具上吗？",
+      "a": "可以，只要宽度和接头对得上您的集蛋槽。集蛋带不锁品牌：槽的净宽、材质、接头做法这三样决定合不合。"
+    },
+    {
+      "q": "SCS 的集蛋带怎么接头？",
+      "a": "通常缝接，两端搭接不少于 100 mm，四条边都收边。需要焊接接头时，PP 带用我们自产的超声波焊机焊。"
+    },
+    {
+      "q": "集蛋带能用几年？",
+      "a": "没有可靠的单一数字。材质、张力、托辊状态、粪污与粉尘堆积、带边是否磨到机架，这些一起决定。"
+    },
+    {
+      "q": "带子送到时该查什么？",
+      "a": "全长对不对行程和搭接量、两头和中间的宽度、材质与等级、接头材料由谁提供、整根的两条边；然后在鸡回笼前空转一整圈。"
+    }
+  ]
+},
+};
+
+export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost, scsReviewsUs, eggSpec];
