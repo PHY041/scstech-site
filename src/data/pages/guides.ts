@@ -2787,7 +2787,7 @@ const welderByBelt: PageDef = {
         "· Sonitek 手持式家禽带焊机页：重量一栏写 N/A，价格显示 1.00 美元（购物车占位），页面写缺货。",
         "· Hog Slat 2025 产品目录第 299 页：P500R 额定 500 瓦、「for higher power applications」，电源 10 磅、焊枪 1.5 磅，120 VAC/60 Hz，电缆 10 英尺。",
         "· scsbelt.com 本网站：超声波接带机页（焊接方法、20/40 kHz、接头检查、PVC 与橡胶不用超声波）、PP 清粪带页（笼内 1.0 / 1.2 毫米）。"
-      ]]
+      ]
     },
     {
       "type": "list",
