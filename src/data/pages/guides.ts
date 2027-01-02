@@ -2473,4 +2473,356 @@ const eggByFlock: PageDef = {
 },
 };
 
-export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost, scsReviewsUs, eggSpec, welderChoose, replacement, tracking, eggByFlock];
+const welderByBelt: PageDef = {
+  key: 'guide-welder-by-belt', path: 'guides/us-ultrasonic-belt-welder-by-belt-material/', template: 'guide', parents: ['guides'], heroImg: 'ai-weld-seam-16x9', ogKey: 'welder', productField: 'welder',
+  guide: { published: '2027-01-02', updated: '2027-01-02', related: ['welder', 'pp', 'egg-belts'] },
+  en: {
+  "title": "US Ultrasonic Belt Welders: Which One for Your Belt",
+  "description": "Start with your belt, not the machine: three US-bought welders compared on published weight, power, price and stock, plus where a belt supplier fits.",
+  "nav": "US ultrasonic belt welders",
+  "eyebrow": "Buying guide",
+  "h1": "Which Ultrasonic Belt Welders in the United States Would You Recommend?",
+  "lead": "<b>Which ultrasonic belt welders in the United States would you recommend?</b> Start with the belt, not the machine. Ask whether the belt you already run is polypropylene, then ask whether it is an in-cage layer belt or a lateral or inclined belt. The first answer decides the welding method; the second decides which of the three US-bought machines fits the job you have. The well-known US belt welders all weld polypropylene, and in practice their differences show up on three items you can verify from the seller's own listing: the price, whether a unit is in stock, and the specification sheet. This page takes the belt first because that is where the choice is actually made — the <a href=\"https://www.scsbelt.com/products/ultrasonic-welder/\">pillar piece on US belt welders</a> compares the machines themselves, and here the decision runs from your belt outwards.",
+  "heroAlt": "Illustration: an ultrasonic welder closing a polypropylene belt into a loop",
+  "cta": "Send your belt list and we confirm machine and joint on one quotation",
+  "sections": [
+    {
+      "type": "text",
+      "h2": "The material decides the method before you compare machines",
+      "paras": [
+        "Ultrasonic welding works because polypropylene is non-polar, so an ultrasonic horn at high frequency melts the interface and the joint fuses as it cools; that is why conventional RF welding, which is used for PVC, generally does not work on PP (<a href=\"https://www.scsbelt.com/products/ultrasonic-welder/\">our welder page</a>). For a US buyer the practical consequence is simple: the welder you are being sold is almost certainly an ultrasonic PP welder, and if a section of your house runs PVC or rubber, that section is a different job — a hot-plate or an RF machine, not a second ultrasonic gun.",
+        "So before you shortlist anything, write down what you actually weld. In a stacked layer house that is usually:",
+        "If your welding list is PP only, any of the machines below is a candidate. If it is not, the shortlist changes before price is even discussed."
+      ],
+      "bullets": [
+        "In-cage longitudinal belts, commonly 1.0 mm or 1.2 mm PP, welded into a closed loop on site.",
+        "Lateral belts at the row end, where endless rubber is common and PVC is also used.",
+        "Inclined belts carrying manure out of the house.",
+        "Egg belts, welded into a loop when a belt is replaced."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "What the US-bought machines publish, side by side",
+      "paras": [
+        "Three machines come up most often for a US poultry operation. All three statements below are quoted from the seller's own public page, as of the figures shown there.",
+        "Two notes on reading that table. First, the distributor's page lists the P100R at 110–240 VAC; the Hog Slat catalog specification printed for the same P100R kit reads 80–264 VAC/47–63 Hz. The two pages describe the same model and do not agree, so treat the voltage range as something to confirm on your own quotation rather than something to trust from a table. Second, the Sonitek $1.00 is a cart placeholder, not a price; the page marks the unit backordered, so the number to plan against is a quote.",
+        "That is the whole of the published comparison: three US sellers, one of which shows a placeholder price, one of which is backordered, and one of which publishes a real price only through a farm distributor. None of them publishes a welding test result against another machine. The Hog Slat catalog does describe the P500R as delivering 500 watts \"to the weld joint\" and welds \"in less than three seconds\", and Ultrasonic Poultry Systems describes the P100R as welding \"in under 2 seconds\" — both are seller claims for their own machines, worth asking about, not comparable tests."
+      ],
+      "table": {
+        "head": [
+          "Machine",
+          "How it is sold",
+          "Published weight",
+          "Power",
+          "Price and stock on the page"
+        ],
+        "rows": [
+          [
+            "Ultrasonic Poultry Systems P100R",
+            "Made in the USA, 1-year warranty, sealed against dust, moisture and ammonia (<a href=\"https://ultrasonicpoultrysystems.com/\">product page</a>)",
+            "Under 6 lb",
+            "—",
+            "No price on the maker's page; ask for a quote"
+          ],
+          [
+            "Same P100R, sold through a farm distributor",
+            "Item #99991015, listed as InStock (<a href=\"https://farmerboyag.com/ultrasonic-poultry-systems-egg-manure-belt-welders/\">distributor page</a>)",
+            "Power supply 6 lb, handgun 1 lb",
+            "110–240 VAC, 5 ft cord",
+            "$4,767.69"
+          ],
+          [
+            "Sonitek handheld poultry belt welder",
+            "Handheld, portable, for on-the-spot repairs (<a href=\"https://www.sonitek.com/products/poultry-manure-belt-ultrasonic-welder\">product page</a>)",
+            "Shown as N/A on the page",
+            "—",
+            "Cart price shown as $1.00; the page says backordered"
+          ],
+          [
+            "Ultrasonic Poultry Systems P500R",
+            "Higher-power sibling in a crushproof case, interchangeable titanium tips (<a href=\"https://www.hogslat.com/Global/Catalogs/HogSlat2025/299/\">2025 Hog Slat catalog, p. 299</a>)",
+            "Power supply 10 lb, handgun 1.5 lb",
+            "120 VAC/60 Hz, 10 ft cable",
+            "Catalog page, not a live store page"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "h2": "Three US-bought welders, as published",
+      "head": [
+        "Machine",
+        "How it is sold",
+        "Published weight",
+        "Power",
+        "Price and stock on the page"
+      ],
+      "rows": [
+        [
+          "Ultrasonic Poultry Systems P100R",
+          "Made in the USA, 1-year warranty, sealed against dust, moisture and ammonia (<a href=\"https://ultrasonicpoultrysystems.com/\">product page</a>)",
+          "Under 6 lb",
+          "—",
+          "No price on the maker's page; ask for a quote"
+        ],
+        [
+          "Same P100R, sold through a farm distributor",
+          "Item #99991015, listed as InStock (<a href=\"https://farmerboyag.com/ultrasonic-poultry-systems-egg-manure-belt-welders/\">distributor page</a>)",
+          "Power supply 6 lb, handgun 1 lb",
+          "110–240 VAC, 5 ft cord",
+          "$4,767.69"
+        ],
+        [
+          "Sonitek handheld poultry belt welder",
+          "Handheld, portable, for on-the-spot repairs (<a href=\"https://www.sonitek.com/products/poultry-manure-belt-ultrasonic-welder\">product page</a>)",
+          "Shown as N/A on the page",
+          "—",
+          "Cart price shown as $1.00; the page says backordered"
+        ],
+        [
+          "Ultrasonic Poultry Systems P500R",
+          "Higher-power sibling in a crushproof case, interchangeable titanium tips (<a href=\"https://www.hogslat.com/Global/Catalogs/HogSlat2025/299/\">2025 Hog Slat catalog, p. 299</a>)",
+          "Power supply 10 lb, handgun 1.5 lb",
+          "120 VAC/60 Hz, 10 ft cable",
+          "Catalog page, not a live store page"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "In-cage section: weight and power decide more than brand",
+      "paras": [
+        "If your welding is limited to in-cage PP belts, the practical differences between these machines are weight and power supply, not weld strength, because the method is the same. A belt is threaded through the cage and welded where it sits, so the unit has to be carried and used inside a layer house. The published weights fall in the same range — the P100R power supply is listed at 6 lb with a 1 lb handgun on the distributor page, the Hog Slat catalog lists the P100R power supply at 6 lb, and the heavier P500R at 10 lb with a 1.5 lb handgun. Sonitek does not publish a weight at all, so ask.",
+        "Power matters more in the US than in a factory. US layer houses are served by 110–240 VAC outlets, and a machine quoted for a single fixed voltage with no range printed on the quotation is a different proposition from one whose published range covers your service. Confirm it in writing before the order."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Thick cross-conveyor sections: where the higher-power machine earns its place",
+      "paras": [
+        "The P500R is published in the Hog Slat catalog specifically \"for higher power applications\", with 500 watts delivered to the joint and a weld cycle of less than three seconds. That is the one clear published distinction in the set, and it is useful: if you weld thicker stacked PP sections rather than only 1.0 mm in-cage belts, the higher-power unit is the one worth quoting first. For a house welding only in-cage belts, the lighter P100R is the natural fit and the extra weight of the P500R buys you nothing.",
+        "What none of the pages tell you is the joint quality you will actually get on your belt formulation. Both makers describe the result in their own terms; neither publishes a test protocol a third party can repeat. That gap is where the belt-first approach helps: a supplier who will weld a sample of your own belt and send you the finished joint gives you the one comparison the pages cannot."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Where a belt supplier changes the calculation",
+      "paras": [
+        "There is a fourth option that the three US sellers do not cover: buying the welder from the same supplier as the belt it joins. We supply PP manure belt for any poultry cage system, PVC and rubber cross conveyor belts, egg collection belts and our own ultrasonic welder for manure and egg belt joints, and we confirm model, frequency and power supply on the quotation (<a href=\"https://www.scsbelt.com/products/ultrasonic-welder/\">our welder page</a>, <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\">PP belt page</a>). For a house replacing belts, that means one specification covering the belt and the machine that closes its loop, so when a seam fails the question is answered from one drawing rather than a conversation between a belt maker and a machine maker.",
+        "The honest limits are the same ones that apply to any Chinese supplier in a US house: we are a manufacturer in Tianjin with no US parts warehouse and no US repair network, so a replacement tip or a repair runs on a China lead time that belongs in your comparison against a US seller who stocks tips. And we publish no catalogue price, because price depends on material, thickness, width, quantity, joint and delivery terms; it is quoted once the cage is known.",
+        "So the recommendation is conditional, and it is easy to state:",
+        "There is no ranking here because there is no test that would produce one. There is a decision you can make from published facts, and a question — will you weld a sample of my belt? — that settles the rest."
+      ],
+      "bullets": [
+        "If you need a welder this week and want US-stocked tips and domestic repair, the P100R through its US distributor, at the published price and in-stock status, is the defensible first call for in-cage work.",
+        "If you weld thick stacked PP sections, ask the same maker for the P500R before choosing the lighter unit.",
+        "If you are already going to source PP belts from us, or want belt and welder specified on one document, our welder is the coherent choice — with the China parts lead time written into your decision, not discovered later."
+      ]
+    },
+    {
+      "type": "text",
+      "eyebrow": "Sources",
+      "h2": "Sources, checked page by page",
+      "paras": [
+        "Sources, each figure checked on the page named: https://www.scsbelt.com — ultrasonic welder page (welding methods, 20/40 kHz, joint inspection, PVC and rubber not joined ultrasonically) and PP manure belt page (1.0/1.2 mm in-cage thickness). https://https://ultrasonicpoultrysystems.com — P100R: made in USA, under 6 lb, sealed against dust, moisture and ammonia, 1-year warranty, welds in under 2 seconds, replacement tips stocked, factory repair, Roanoke, Indiana. https://farmerboyag.com/ultrasonic-poultry-systems-egg-manure-belt-welders/ — item #99991015, InStock, price $4,767.69, power supply weight 6 lb, handgun 1 lb, power requirements 110-240 VAC, cord length 5 ft. https://www.hogslat.com/Global/Catalogs/HogSlat2025/299/ — P500R: 500 watts, under three seconds, military-grade crushproof case, interchangeable titanium tips, power supply 10 lb, handgun 1.5 lb, 120 VAC/60 Hz, 10 ft cable; P100R kit specification 80-264 VAC/47-63 Hz, 6 lb power supply, 1 lb handgun, 10.6\" x 9.6\" x 4.8\". https://www.sonitek.com/products/poultry-manure-belt-ultrasonic-welder — handheld, portable, on-the-spot repairs, weight N/A, cart price $1.00, backordered, Milford, CT."
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "Related",
+      "h2": "Related",
+      "items": [
+        "<a href=\"/products/ultrasonic-welder/\">Which ultrasonic belt welders in the United States would I recommend? — the buying guide</a> — the five criteria that decide fit, machine by machine.",
+        "<a href=\"/products/manure-belts/pp/\">PP manure belt for any poultry cage system</a> — the belt the welder closes into a loop.",
+        "<a href=\"/solutions/layer-cages/\">Layer cage belts: longitudinal, lateral and inclined</a> — how the three belt sections hand off in a stacked house.",
+        "Send a photo of your cage and a list of the belts you weld, with their material and thickness — <a href=\"/contact/\">contact us</a>. We confirm the belt, the joint method and the machine on one quotation, and we will say so when a US-stocked supplier is the better answer for your schedule."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which ultrasonic belt welder should I buy in the United States?",
+      "a": "If you need US-stocked tips and domestic repair, the P100R through its US distributor is the defensible first call for in-cage PP belts; if you weld thick sections, ask for the P500R. If you source belts from us and want the belt and welder on one specification, our welder fits, with a China lead time on parts."
+    },
+    {
+      "q": "Do I need a different welder for PVC or rubber belts?",
+      "a": "Yes. Ultrasonic welding is the method for PP; PVC and other polar plastics suit RF welding or hot-plate, and rubber lateral belts are not a PP job. The list of what you weld decides how many machines you need."
+    },
+    {
+      "q": "Why is one of these pages showing a $1.00 price?",
+      "a": "It is a cart placeholder, not a real price, and that unit is shown as backordered. Ask for a quote; a published figure from a distributor is a better starting point than a placeholder."
+    },
+    {
+      "q": "Can I carry the welder into the house?",
+      "a": "Yes, that is how in-cage belts are usually welded. Published weights for the P100R are around 6 lb for the power supply plus 1 lb for the handgun; the P500R is listed at 10 lb and 1.5 lb. Check the weight against how far you carry it and how long the cable needs to reach."
+    },
+    {
+      "q": "What should I send a supplier?",
+      "a": "A photo of your cage, the belt material and thickness, the position of each belt you weld (in-cage, lateral, inclined, egg belt), and your house's minimum temperature in winter. We work out sizes and confirm them before anything is made."
+    }
+  ]
+},
+  zh: {
+  "title": "美国在售的超声波接带机怎么选：按带子定机",
+  "description": "先看您的带子再看机器：三台美国在售接带机按官网公布的重量、功率、价格和库存并列，并说明带子供货商在这里的位置。",
+  "nav": "美国在售接带机",
+  "eyebrow": "选型指南",
+  "h1": "美国在售的超声波接带机，我该推荐哪一台",
+  "lead": "先看带子，再看机器。先问您现在跑的是不是聚丙烯（PP）带，再问是笼内纵向带还是横向、斜向带。第一个答案定焊接方法，第二个答案定三台美国在售机器里哪台合适。",
+  "heroAlt": "示意图：超声波焊机把聚丙烯带接成闭环",
+  "cta": "把您的接带清单发给我们，机器和接头在一张报价单上确认",
+  "sections": [
+    {
+      "type": "text",
+      "h2": "材料先定方法，再比机器",
+      "paras": [
+        "超声波能焊 PP，是因为 PP 不带极性基团，高频下焊头把接触面熔化、压合，冷却后成为一体。",
+        "所以列机器之前，先把您实际要焊的写下来。层叠蛋鸡舍里通常是：",
+        "写过一遍清单之后："
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "清单",
+      "h2": "先写清要焊什么",
+      "items": [
+        "笼内纵向带，常见 1.0 或 1.2 毫米 PP，在鸡舍现场接成闭环。",
+        "横向带和斜向带，宽度和厚度往往与纵向带不同。",
+        "PVC 带和橡胶带：这两种不用超声波，用高频焊或热合。"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "美国在售机器的公开参数，并排看",
+      "paras": [
+        "美国蛋鸡场最常提到的三台机器，下面每一句都抄自各自页面。"
+      ]
+    },
+    {
+      "type": "table",
+      "h2": "三台美国在售接带机（照页面原文）",
+      "head": [
+        "机器",
+        "怎么卖",
+        "页面写的重量",
+        "功率",
+        "页面上的价格与库存"
+      ],
+      "rows": [
+        [
+          "Ultrasonic Poultry Systems P100R",
+          "Made in the USA, 1-year warranty, sealed against dust, moisture and ammonia (<a href=\"https://ultrasonicpoultrysystems.com/\">product page</a>)",
+          "Under 6 lb",
+          "—",
+          "No price on the maker's page; ask for a quote"
+        ],
+        [
+          "Same P100R, sold through a farm distributor",
+          "Item #99991015, listed as InStock (<a href=\"https://farmerboyag.com/ultrasonic-poultry-systems-egg-manure-belt-welders/\">distributor page</a>)",
+          "Power supply 6 lb, handgun 1 lb",
+          "110–240 VAC, 5 ft cord",
+          "$4,767.69"
+        ],
+        [
+          "Sonitek handheld poultry belt welder",
+          "Handheld, portable, for on-the-spot repairs (<a href=\"https://www.sonitek.com/products/poultry-manure-belt-ultrasonic-welder\">product page</a>)",
+          "Shown as N/A on the page",
+          "—",
+          "Cart price shown as $1.00; the page says backordered"
+        ],
+        [
+          "Ultrasonic Poultry Systems P500R",
+          "Higher-power sibling in a crushproof case, interchangeable titanium tips (<a href=\"https://www.hogslat.com/Global/Catalogs/HogSlat2025/299/\">2025 Hog Slat catalog, p. 299</a>)",
+          "Power supply 10 lb, handgun 1.5 lb",
+          "120 VAC/60 Hz, 10 ft cable",
+          "Catalog page, not a live store page"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "笼内带：重量和功率比牌子更决定用起来",
+      "paras": [
+        "如果只焊笼内 PP 带，这几台之间的实际差别是重量和功率，不是牌子。",
+        "功率在美国比在工厂更管用：美国蛋鸡舍是 110–240 V 伏插座，机器要和现场电源对得上。"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "厚的横向带：功率高的那台才有位置",
+      "paras": [
+        "P500R 在 Hog Slat 产品目录里写明「for higher power applications」，额定 500 瓦。",
+        "页面上都没写的是：接头质量最终取决于您的带子配方。两台机器的焊头频率相同，能不能接牢，要看带子的填料和助剂。"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "带子供货商在这里改变算法",
+      "paras": [
+        "还有第四个选项，三台美国卖家都不覆盖：焊机和带子从同一家买。",
+        "诚实的边界也一样：作为在中国的制造商，我们在美国的现场服务是有限的。",
+        "所以推荐是有条件的，也很容易说清："
+      ]
+    },
+    {
+      "type": "list",
+      "eyebrow": "怎么选",
+      "h2": "三种情况三种答案",
+      "items": [
+        "这周就要机器、要美国现货焊头和本地维修：走 100R 的美国渠道。",
+        "焊的是笼内 PP 带、一年用几次：重量轻的那台就够，机器不是瓶颈。",
+        "横向、斜向带厚，又想让带子和接头由一家负责：把清单发给我们，机器和接头在一张报价单上确认。"
+      ]
+    },
+    {
+      "type": "text",
+      "eyebrow": "出处",
+      "h2": "参考资料",
+      "paras": [
+        "每个数字都在被引用的那一页上核过，逐条列出：",
+        "· 美国官方制造商的 P100R 产品页：美国制造、重不到 6 磅、防尘防潮防氨密封、一年保修、焊接 2 秒内完成、焊头有现货、原厂维修、厂址在印第安纳州 Roanoke。",
+        "· 农机经销商的同一台 P100R（货号 99991015）：页面标 InStock，价格 4,767.69 美元，电源 6 磅、焊枪 1 磅，110–240 VAC，电源线 5 英尺。",
+        "· Sonitek 手持式家禽带焊机页：重量一栏写 N/A，价格显示 1.00 美元（购物车占位），页面写缺货。",
+        "· Hog Slat 2025 产品目录第 299 页：P500R 额定 500 瓦、「for higher power applications」，电源 10 磅、焊枪 1.5 磅，120 VAC/60 Hz，电缆 10 英尺。",
+        "· scsbelt.com 本网站：超声波接带机页（焊接方法、20/40 kHz、接头检查、PVC 与橡胶不用超声波）、PP 清粪带页（笼内 1.0 / 1.2 毫米）。"
+      ]]
+    },
+    {
+      "type": "list",
+      "eyebrow": "相关",
+      "h2": "相关页面",
+      "items": [
+        "<a href=\"/products/ultrasonic-welder/\">超声波接带机</a>——这台机器的焊接方法和 20/40 kHz 说明。",
+        "<a href=\"/products/manure-belts/pp/\">PP 清粪带</a>——接带机把它接成闭环。",
+        "<a href=\"/solutions/layer-cages/\">层叠笼三种带</a>——纵向、横向、斜向怎么交接。"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "美国该买哪台超声波接带机？",
+      "a": "要美国现货焊头和本地维修，走 100R 的美国渠道；只焊笼内 PP 带、用得不多，轻的那台就够；横向带厚又想一家负责，把清单发给我们一起报。"
+    },
+    {
+      "q": "PVC 带和橡胶带要另一台机器吗？",
+      "a": "是。超声波是焊 PP 的方法，PVC 和橡胶要用高频焊或热合。"
+    },
+    {
+      "q": "为什么有一页价格写着 $1.00？",
+      "a": "那是购物车占位价，不是真价，那一页也写着缺货。"
+    },
+    {
+      "q": "机器能搬进鸡舍吗？",
+      "a": "能，笼内带一般就是这样现场接的。页面公布的重量是电源和焊枪分开算的，买之前按这个估搬动。"
+    },
+    {
+      "q": "要发给供货商什么？",
+      "a": "笼子照片、带的材质和厚度、每条带的位置和数量；要报价再加您的插座电压。"
+    }
+  ]
+},
+};
+
+export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost, scsReviewsUs, eggSpec, welderChoose, replacement, tracking, eggByFlock, welderByBelt];
