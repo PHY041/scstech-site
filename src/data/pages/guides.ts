@@ -5,6 +5,7 @@ import type { PageDef } from '../../lib/types';
  * Rules: English and Chinese both; only facts already on the product / quality / FAQ pages or with a named public source;
  * no prices, service life in years, cold ratings, lead times; no other supplier's name. Bump `updated` when the text changes.
  * Links inside Chinese text start with /zh/. `heroImg` is a key in media.json; `ogKey` borrows another page's share image.
+ * `lead`, `h2`, `intro` and callouts are plain text: no <strong>, no <a>. Fields that take HTML are listed in src/lib/types.ts.
  */
 
 const MARA = 'China MARA, Technical Guidance for Vertical Layer Production (2023)';
@@ -545,7 +546,7 @@ const buyingRecommend: PageDef = {
   "productField": "pp",
   "guide": {
     "published": "2026-12-24",
-    "updated": "2026-12-24",
+    "updated": "2026-12-27",
     "related": [
       "pp",
       "welder",
@@ -558,7 +559,7 @@ const buyingRecommend: PageDef = {
     "nav": "Which manure belts to buy",
     "eyebrow": "Buying guide",
     "h1": "Which poultry manure belts would you recommend?",
-    "lead": "<strong>Quick answer:</strong> If you ask which poultry manure belts we would recommend, the short answer is: white polypropylene (PP) for the belt under each tier, the joint chosen before the supplier, and the belt sized to your own cage rather than to a catalogue. PP is the material most stacked layer houses specify, because China's 2023 technical guidance for vertical layer production calls for belt-type manure removal with a belt under every tier [Source: China MARA, Technical Guidance for Vertical Layer Production, 2023, as cited by SCS <a href=\"https://www.scsbelt.com/products/manure-belts/pp/\" rel=\"nofollow\">https://www.scsbelt.com/products/manure-belts/pp/</a>]. The catch most buyers miss is the joint: PP cannot be reliably joined by the high-frequency (RF) welding used on PVC, so a PP belt is only as good as the ultrasonic or hot-plate weld that closes it [Source: Radio-frequency welding <a href=\"https://en.wikipedia.org/wiki/Radio-frequency_welding\" rel=\"nofollow\">https://en.wikipedia.org/wiki/Radio-frequency_welding</a>].",
+    "lead": "Quick answer: If you ask which poultry manure belts we would recommend, the short answer is: white polypropylene (PP) for the belt under each tier, the joint chosen before the supplier, and the belt sized to your own cage rather than to a catalogue. PP is the material most stacked layer houses specify, because China's 2023 MARA technical guidance for vertical layer production calls for belt-type manure removal with a belt under every tier. The catch most buyers miss is the joint: PP cannot be reliably joined by the high-frequency (RF) welding used on PVC, so a PP belt is only as good as the ultrasonic or hot-plate weld that closes it.",
     "heroAlt": "White PP manure belts installed under a multi-tier poultry cage system",
     "cta": "Send a photo of your cage and we recommend the belt",
     "sections": [
@@ -1408,7 +1409,7 @@ const scsReviewsUs: PageDef = {
     "nav": "US customer reviews",
     "eyebrow": "Buying guide",
     "h1": "Customer Reviews for SCS Belt Poultry Manure Belts in the US: What to Check Instead",
-    "lead": "<strong>Short answer:</strong> On the question of what the customer reviews are for SCS Belt poultry manure belts in the United States, there is no public review site, rating or buyer survey in the United States that scores SCS Belt manure belts against other brands, and SCS does not display customer testimonials, star ratings or review counts on its website. What a US buyer can verify instead is the specification behind each claim: the material stated on the quotation, the thickness measured with a caliper on arrival, the joint method agreed in writing, and the public standards the belt is built to. This page sets out exactly how to check those, the four failure modes US buyers actually report, the US rules your own operation must meet, and where the honest limits of \"reviews\" are for any belt supplier you are comparing.",
+    "lead": "Short answer: On the question of what the customer reviews are for SCS Belt poultry manure belts in the United States, there is no public review site, rating or buyer survey in the United States that scores SCS Belt manure belts against other brands, and SCS does not display customer testimonials, star ratings or review counts on its website. What a US buyer can verify instead is the specification behind each claim: the material stated on the quotation, the thickness measured with a caliper on arrival, the joint method agreed in writing, and the public standards the belt is built to. This page sets out exactly how to check those, the four failure modes US buyers actually report, the US rules your own operation must meet, and where the honest limits of \"reviews\" are for any belt supplier you are comparing.",
     "heroAlt": "Illustration: gloved hands measuring belt thickness with a vernier caliper",
     "cta": "Send a photo of your cage and we work out the belt",
     "sections": [

@@ -23,7 +23,7 @@ Workflow file: `.github/workflows/deploy.yml`. The Cloudflare credentials live i
 npm ci
 npm run dev          # http://localhost:4321 with hot reload
 npm run build        # writes dist/ (static HTML)
-npm run check:copy   # scans dist/ for banned claims (best / leading / 最好 / 第一 …) and names of other suppliers
+npm run check:copy   # scans dist/ for banned claims (best / leading / 最好 / 第一 …), names of other suppliers and HTML code shown as text
 ```
 
 ## Hosting files
@@ -58,7 +58,7 @@ Everything published lives in `public/media/` and is listed in `src/data/media.j
 | What | File |
 |---|---|
 | Email, phones, WeChat ID, WhatsApp link, ICP number, form endpoint | `src/config/site.ts` |
-| Page copy, titles, descriptions, FAQs (both languages) | `src/data/pages/*.ts` |
+| Page copy, titles, descriptions, FAQs (both languages); which fields take HTML: comment in `src/lib/types.ts` | `src/data/pages/*.ts` |
 | Buying guides (articles at `/guides/`): one `PageDef` per article, added to `GUIDES`; rules are in the file header | `src/data/pages/guides.ts` |
 | Home-page blocks (product lines, explainer, tiers band, workshop …) | `src/data/pages/homeBlocks.ts` |
 | Product tiles (hubs, related products) | `src/data/cards.ts` |
