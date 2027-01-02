@@ -2286,9 +2286,8 @@ const eggByFlock: PageDef = {
       "paras": [
         "There is no reliable single figure for how long an egg collection belt lasts, and no public index that scores belts by flock type. Any page that gives a duration or a score without naming the test it came from should be treated as an opinion, not a rating. Your own measurements — egg condition at collection, belt tracking, and joint condition at the first flock change — are the closest thing to a rating the market will give you."
       ]
-    }
-  ],
-      {
+    },
+    {
       "type": "text",
       "eyebrow": "Sources",
       "h2": "Sources",
