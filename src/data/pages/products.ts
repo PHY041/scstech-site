@@ -455,6 +455,7 @@ export const egg: PageDef = {
           ['Joint', 'Confirmed per order', 'Sewn joint with ≥10 cm overlap (T/CAAA 152—2025 draft)'],
         ],
       },
+      { type: 'text', eyebrow: 'Guide', h2: 'Which belt fits your flock', paras: ['Belt choice follows the flock and the house — breeder, layer or pullet — not a catalogue width. The guide sets out the grade, joint type and tracking checks for each kind of flock.'] },
     ],
     faq: [
       { q: 'Can egg belts and manure belts be interchanged?', a: 'No. Both are polypropylene, but they carry different loads, are very different widths and use different joints (egg belts are usually sewn; manure belts welded).' },
@@ -483,6 +484,7 @@ export const egg: PageDef = {
           ['接头', '按订单确认', '缝合，重合不小于 10 厘米（T/CAAA 152—2025 征求意见稿）'],
         ],
       },
+      { type: 'text', eyebrow: '选型', h2: '哪种集蛋带适合您的鸡群', paras: ['选购跟着鸡群和笼具走——种鸡、商品蛋鸡、育成鸡——而不是目录上的宽度。选型指南按鸡群类型写了用料牌号、接头方式和跑偏检查。'] },
     ],
     faq: [
       { q: '集蛋带和清粪带能通用吗？', a: '不能。都是聚丙烯，但运的东西、宽度、接头都不同（集蛋带一般缝合，清粪带一般焊接）。' },

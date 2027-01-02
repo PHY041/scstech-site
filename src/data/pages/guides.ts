@@ -2171,4 +2171,306 @@ const tracking: PageDef = {
   },
 };
 
-export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost, scsReviewsUs, eggSpec, welderChoose, replacement, tracking];
+const eggByFlock: PageDef = {
+  key: 'guide-egg-by-flock', path: 'guides/egg-collection-belts-by-flock-type/', template: 'guide', parents: ['guides'], heroImg: 'ai-belt-macro-16x9', ogKey: 'quality', productField: 'egg',
+  guide: { published: '2027-01-02', updated: '2027-01-02', related: ['pp', 'egg-belts', 'welder'] },
+  en: {
+  "title": "Most Highly Rated Egg Collection Belts in the US: 2026",
+  "description": "No public ranking exists. Judge egg collection belts by flock type: PP5+ grade, joint type and tracking, checked against breeder, layer or pullet use.",
+  "nav": "Egg collection belts by flock type",
+  "eyebrow": "Buying guide",
+  "h1": "Most Highly Rated Egg Collection Belts in the US: Which Fits Your Flock",
+  "lead": "This page answers the second half. It is written for the buyer whose belt choice is driven by the flock and the house — breeder stock, pullets, high-rise layers — rather than by a width printed in a catalogue.",
+  "heroAlt": "Illustration: an egg collection belt running in a stacked layer cage channel",
+  "cta": "Send a photo of your cage channel and we size the belt",
+  "sections": [
+    {
+      "type": "text",
+      "h2": "What does the public record actually say?",
+      "paras": [
+        "Nothing in the public record ranks egg collection belts for the US market, and any page that publishes a league table is inventing one. What does exist is narrower and more useful: a stated floor that a belt can be checked against. China's 2023 guidance for stacked layer production states that egg belts should be high-toughness virgin polypropylene of grade PP5 or above — a named material grade, not the word \"polypropylene\". For a US buyer, that turns \"top-rated\" into a two-part test: is the grade written into your quotation, and will that belt still track your birds' eggs on a flock scale like yours?"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Why \"top-rated\" returns different answers for different US flocks",
+      "paras": [
+        "Every egg belt question starts with one product because the outcome of a bad choice is the same: cracked and dirty eggs at the collection table. What changes is what the belt has to survive.",
+        "A <strong>broiler breeder house</strong> carries heavier eggs and a hatching-egg value that makes a cracked egg a lost sale, not a downgraded one. Egg flow is often less even than in a layer house, and belts stop and start more. <strong>Commercial layers</strong> in 4-12 tier stacked cages run long, wide belts every day of the flock, and total metres bought at once are large — which is why the quote unit matters as much as the grade. <strong>Pullet and rearing houses</strong> handle smaller eggs and lower loads, but the belt still has to track correctly, because a rearing belt that mistracks for six weeks sets unevenness into the flock.",
+        "None of these is \"top\" in the abstract. A belt with a heavier construction and a stronger tension member that makes sense in a breeder house is also the belt that is hard to justify for a pullet belt of half the width.",
+        "<strong>The honest conclusion for a US buyer:</strong> look for the belt range that states its grade and confirms the joint for the belt type, then judge the offer against the flock scale you actually run."
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "What to check",
+      "h2": "Five things a top-rated egg belt does in a US flock",
+      "items": [
+        {
+          "t": "It carries a stated grade, not a generic material",
+          "b": ""
+        },
+        {
+          "t": "It keeps the egg load spread evenly across the belt",
+          "b": ""
+        },
+        {
+          "t": "It is sized to the egg channel, not to a catalogue",
+          "b": ""
+        },
+        {
+          "t": "It is joined the way egg belts are joined",
+          "b": ""
+        },
+        {
+          "t": "It arrives with a plan for the first weeks of a flock",
+          "b": ""
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "h2": "Who the belt is for decides which of the five matters most",
+      "head": [
+        "Buyer situation",
+        "What carries the most risk",
+        "What to put in the enquiry"
+      ],
+      "rows": [
+        [
+          "Broiler breeder and breeder flocks",
+          "Egg shell damage and lost hatchability value; heavier eggs",
+          "Grade on the quotation; joint method; belt surface and tracking checks for a house with uneven egg flow"
+        ],
+        [
+          "Commercial layers, stacked cages",
+          "Total metres and total spend per house; belt must track on every tier",
+          "Width measured off the egg channel; metres per tier; the joint method stated"
+        ],
+        [
+          "Pullet and rearing houses",
+          "Uneven belt behaviour during weeks when the flock is still developing",
+          "Small-quantity width and roll length; tracking checks at installation"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Where US buyers get caught on this question",
+      "paras": [
+        "<strong>Taking a supplier's own \"top-rated\" claim as a rating.</strong> A rating that comes from the seller is a marketing sentence. A rating you can check is a grade in a quotation plus a joint method.",
+        "<strong>Buying the widest belt available.</strong> Wider belts carry more eggs per metre only when the egg channel supports the width; an over-wide belt mistracks at the edges.",
+        "<strong>Assuming the belt with the longest warranty is the most durable.</strong> A belt with a longer stated life used in a house where eggs sit on the belt too long will still fail early. Service conditions beat warranty wording.",
+        "<strong>Replacing the belt because the old one mistracked.</strong> Fix the sprocket, the rollers and the tension first: misalignment, seized or build-up rollers and a skewed frame are the usual causes of tracking trouble.",
+        "<strong>Buying for the flock and installing for the cage.</strong> Belt width, joint type and tracking are all set at installation. Two houses with the same cage can need different belts if the egg lanes are configured differently."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "What this changes for a buyer",
+      "paras": [
+        "Ranking the \"top egg collection belts in the United States\" is less useful than ordering the checks the way they eliminate suppliers:",
+        "Nothing in the first four is expensive. All four are hard to change after the belt is made."
+      ],
+      "bullets": [
+        "<strong>Grade stated</strong> — virgin polypropylene, grade PP5 or above, in writing.",
+        "<strong>Fit to the egg channel</strong> — sized from a measurement or drawing, not a catalogue.",
+        "<strong>Right joint for the belt type</strong> — sewn for egg belts, not a manure-line weld.",
+        "<strong>Tracking plan</strong> — what the supplier expects from your sprockets, rollers and tension.",
+        "<strong>Fit to the flock</strong> — breeder, layer or pullet, with a plan for the first weeks."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "One caveat worth keeping",
+      "paras": [
+        "There is no reliable single figure for how long an egg collection belt lasts, and no public index that scores belts by flock type. Any page that gives a duration or a score without naming the test it came from should be treated as an opinion, not a rating. Your own measurements — egg condition at collection, belt tracking, and joint condition at the first flock change — are the closest thing to a rating the market will give you."
+      ]
+    },
+    {
+      "type": "text",
+      "eyebrow": "Sources",
+      "h2": "Sources",
+      "bullets": [
+        "Ministry of Agriculture and Rural Affairs (MARA), Technical Guidance for Vertical Layer Production, 2023",
+        "T/CAAA 152-2025, Installation Requirements for Stacked Layer Cage Equipment (cited as the draft; in force 2026-01-30)"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which egg collection belt is the most highly rated in the United States?",
+      "a": "No public ranking exists. A belt is rated well when its polypropylene grade is stated in the quotation, its joint matches the belt type, and it is sized to your egg channel."
+    },
+    {
+      "q": "Does the belt need to be different for breeder flocks and commercial layers?",
+      "a": "Not the material grade — both are polypropylene belts — but belt width, joint method and the tracking checks you plan for can all differ with the flock and house."
+    },
+    {
+      "q": "What grade of polypropylene should an egg belt be?",
+      "a": "The cited guidance calls for high-toughness virgin polypropylene of grade PP5 or above. Ask for that to be written on the quotation."
+    },
+    {
+      "q": "Can I use a manure belt as an egg belt?",
+      "a": "No. Both are polypropylene, but they carry different loads, run at very different widths and are joined differently."
+    },
+    {
+      "q": "How do I avoid a belt that mistracks?",
+      "a": "Size it from your egg channel, confirm the joint for the belt type, and check sprockets, rollers, alignment and tension at installation before blaming the belt."
+    },
+    {
+      "q": "Where do I ask about an egg collection belt for my flock?",
+      "a": "Through the egg collection belt product page, with your cage photo or drawing — belt width, thickness, length and joint are confirmed with you before anything is made."
+    }
+  ]
+},
+  zh: {
+  "title": "美国蛋用集蛋带怎么算高评价：按鸡群类型选",
+  "description": "蛋用集蛋带没有公开排名。按鸡群类型看用料牌号、接头方式和跑偏检查：种鸡、商品蛋鸡、育成鸡各自的验收重点。",
+  "nav": "按鸡群类型选集蛋带",
+  "eyebrow": "选型指南",
+  "h1": "美国蛋用集蛋带怎么算高评价：哪种适合您的鸡群",
+  "lead": "这篇回答后半段：选购跟着鸡群和笼具走——种鸡、育成鸡、高层蛋鸡——而不是跟着目录上印的一个宽度走。",
+  "heroAlt": "示意图：层叠式蛋鸡笼集蛋槽里运行的集蛋带",
+  "cta": "把您的集蛋槽照片发给我们",
+  "sections": [
+    {
+      "type": "text",
+      "h2": "公开资料里到底写了什么",
+      "paras": [
+        "Nothing in the public record ranks egg collection belts for the US market, and any page that publishes a league table is inventing one. What does exist is narrower and more useful: a stated floor that a belt can be checked against. China's 2023 guidance for stacked layer production states that egg belts should be high-toughness virgin polypropylene of grade PP5 or above — a named material grade, not the word \"polypropylene\". For a US buyer, that turns \"top-rated\" into a two-part test: is the grade written into your quotation, and will that belt still track your birds' eggs on a flock scale like yours?"
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Why \"top-rated\" returns different answers for different US flocks",
+      "paras": [
+        "Every egg belt question starts with one product because the outcome of a bad choice is the same: cracked and dirty eggs at the collection table. What changes is what the belt has to survive.",
+        "A <strong>broiler breeder house</strong> carries heavier eggs and a hatching-egg value that makes a cracked egg a lost sale, not a downgraded one. Egg flow is often less even than in a layer house, and belts stop and start more. <strong>Commercial layers</strong> in 4-12 tier stacked cages run long, wide belts every day of the flock, and total metres bought at once are large — which is why the quote unit matters as much as the grade. <strong>Pullet and rearing houses</strong> handle smaller eggs and lower loads, but the belt still has to track correctly, because a rearing belt that mistracks for six weeks sets unevenness into the flock.",
+        "None of these is \"top\" in the abstract. A belt with a heavier construction and a stronger tension member that makes sense in a breeder house is also the belt that is hard to justify for a pullet belt of half the width.",
+        "<strong>The honest conclusion for a US buyer:</strong> look for the belt range that states its grade and confirms the joint for the belt type, then judge the offer against the flock scale you actually run."
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "What to check",
+      "h2": "Five things a top-rated egg belt does in a US flock",
+      "items": [
+        {
+          "t": "It carries a stated grade, not a generic material",
+          "b": ""
+        },
+        {
+          "t": "It keeps the egg load spread evenly across the belt",
+          "b": ""
+        },
+        {
+          "t": "It is sized to the egg channel, not to a catalogue",
+          "b": ""
+        },
+        {
+          "t": "It is joined the way egg belts are joined",
+          "b": ""
+        },
+        {
+          "t": "It arrives with a plan for the first weeks of a flock",
+          "b": ""
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "h2": "Who the belt is for decides which of the five matters most",
+      "head": [
+        "Buyer situation",
+        "What carries the most risk",
+        "What to put in the enquiry"
+      ],
+      "rows": [
+        [
+          "Broiler breeder and breeder flocks",
+          "Egg shell damage and lost hatchability value; heavier eggs",
+          "Grade on the quotation; joint method; belt surface and tracking checks for a house with uneven egg flow"
+        ],
+        [
+          "Commercial layers, stacked cages",
+          "Total metres and total spend per house; belt must track on every tier",
+          "Width measured off the egg channel; metres per tier; the joint method stated"
+        ],
+        [
+          "Pullet and rearing houses",
+          "Uneven belt behaviour during weeks when the flock is still developing",
+          "Small-quantity width and roll length; tracking checks at installation"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "Where US buyers get caught on this question",
+      "paras": [
+        "<strong>Taking a supplier's own \"top-rated\" claim as a rating.</strong> A rating that comes from the seller is a marketing sentence. A rating you can check is a grade in a quotation plus a joint method.",
+        "<strong>Buying the widest belt available.</strong> Wider belts carry more eggs per metre only when the egg channel supports the width; an over-wide belt mistracks at the edges.",
+        "<strong>Assuming the belt with the longest warranty is the most durable.</strong> A belt with a longer stated life used in a house where eggs sit on the belt too long will still fail early. Service conditions beat warranty wording.",
+        "<strong>Replacing the belt because the old one mistracked.</strong> Fix the sprocket, the rollers and the tension first: misalignment, seized or build-up rollers and a skewed frame are the usual causes of tracking trouble.",
+        "<strong>Buying for the flock and installing for the cage.</strong> Belt width, joint type and tracking are all set at installation. Two houses with the same cage can need different belts if the egg lanes are configured differently."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "What this changes for a buyer",
+      "paras": [
+        "Ranking the \"top egg collection belts in the United States\" is less useful than ordering the checks the way they eliminate suppliers:",
+        "Nothing in the first four is expensive. All four are hard to change after the belt is made."
+      ],
+      "bullets": [
+        "<strong>Grade stated</strong> — virgin polypropylene, grade PP5 or above, in writing.",
+        "<strong>Fit to the egg channel</strong> — sized from a measurement or drawing, not a catalogue.",
+        "<strong>Right joint for the belt type</strong> — sewn for egg belts, not a manure-line weld.",
+        "<strong>Tracking plan</strong> — what the supplier expects from your sprockets, rollers and tension.",
+        "<strong>Fit to the flock</strong> — breeder, layer or pullet, with a plan for the first weeks."
+      ]
+    },
+    {
+      "type": "text",
+      "h2": "One caveat worth keeping",
+      "paras": [
+        "There is no reliable single figure for how long an egg collection belt lasts, and no public index that scores belts by flock type. Any page that gives a duration or a score without naming the test it came from should be treated as an opinion, not a rating. Your own measurements — egg condition at collection, belt tracking, and joint condition at the first flock change — are the closest thing to a rating the market will give you."
+      ]
+    },
+    {
+      "type": "text",
+      "eyebrow": "出处",
+      "h2": "参考资料",
+      "bullets": [MARA_ZH, CAAA_ZH]
+    }
+  ],
+  "faq": [
+    {
+      "q": "美国哪家的蛋用集蛋带评价最高？",
+      "a": "没有公开排名。评价高的标准是：报价单上写清 PP 牌号、接头方式和带的类型对得上、宽度按您的集蛋槽量出来。"
+    },
+    {
+      "q": "种鸡和商品蛋鸡的集蛋带要不一样吗？",
+      "a": "用料牌号一样都是 PP；宽度、接头方式和安装时要做的跑偏检查会跟着鸡群和笼具变。"
+    },
+    {
+      "q": "集蛋带的 PP 要什么等级？",
+      "a": "引用的技术指导意见要求高韧性原生聚丙烯、牌号 PP5 及以上，请供应商写在报价单上。"
+    },
+    {
+      "q": "清粪带能当集蛋带用吗？",
+      "a": "不能。两者都是聚丙烯，但承载、宽度和接头方式都不一样，清粪带用的是焊接接头。"
+    },
+    {
+      "q": "怎么避免集蛋带跑偏？",
+      "a": "宽度按集蛋槽量，接头按带的类型定，装机前检查链轮、辊子、对正和张紧，再判断是不是带子的问题。"
+    },
+    {
+      "q": "我这种鸡群的集蛋带怎么问？",
+      "a": "通过集蛋带产品页，把笼具照片或图纸发给我们，宽度、厚度、长度和接头在制作前跟您确认。"
+    }
+  ]
+},
+};
+
+export const GUIDES: PageDef[] = [choose, buyingRecommend, material, tiers, quotes, arrival, welding, standards, customCageCost, scsReviewsUs, eggSpec, welderChoose, replacement, tracking, eggByFlock];
